@@ -262,7 +262,7 @@ header.top .back{width:44px;padding:0;font-size:20px}
 <section class="view" id="vneu" hidden>
   <header class="top"><button class="menu" aria-label="Menü öffnen">☰</button><button class="back" data-own="1" data-to="online" aria-label="Zurück">←</button><h1>Lobby erstellen</h1></header>
   <div class="lob"><div class="card" style="max-width:520px;margin:0 auto">
-    <label class="f" style="display:flex;flex-direction:column;gap:6px;color:var(--mute);font-size:14px;margin-bottom:14px">Name der Lobby<input class="inp" id="n-name" maxlength="24"></label>
+    <label class="f" style="display:flex;flex-direction:column;gap:6px;color:var(--mute);font-size:14px;margin-bottom:14px">Name der Lobby<input class="inp" id="n-name" maxlength="24" placeholder="z. B. Pausenrunde" autocomplete="off"></label>
     <label style="display:flex;flex-direction:column;gap:6px;color:var(--mute);font-size:14px;margin-bottom:14px">Sichtbarkeit<div class="seg" id="n-vis"><button data-v="pub" aria-pressed="true">Öffentlich</button><button data-v="priv">Privat (Passwort)</button></div></label>
     <label id="n-pwl" hidden style="display:flex;flex-direction:column;gap:6px;color:var(--mute);font-size:14px;margin-bottom:14px">Passwort (3–30 Zeichen)<input class="inp" id="n-pw" maxlength="30" autocomplete="off"></label>
     <p class="hint" style="margin:0 0 12px">Bis zu 16 Leute. Welches Spiel gespielt wird, wählst du als OP in der Lobby.</p>
@@ -746,7 +746,7 @@ async function openOnline(){renderNick();$('#o-err').hidden=true;try{await net()
 
 /* --- Lobby erstellen --- */
 let nVis='pub';
-function openCreate(){if(!$('#n-name').value)$('#n-name').value=NICK+'s Lobby';$('#n-err').textContent=''}
+function openCreate(){$('#n-err').textContent=''}
 $('#n-vis').onclick=e=>{const b=e.target.closest('button');if(!b)return;nVis=b.dataset.v;$('#n-vis').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#n-pwl').hidden=nVis!=='priv'};
 $('#n-go').onclick=async()=>{const name=$('#n-name').value.trim(),pw=$('#n-pw').value,err=$('#n-err'),priv=nVis==='priv';
   if(!name)return err.textContent='Bitte gib der Lobby einen Namen.';if(badWord(name))return err.textContent='Bitte wähle einen anderen Namen.';
@@ -1033,7 +1033,7 @@ route();
 {const b=document.getElementById('gnw');let pos={side:'r',y:.72};try{Object.assign(pos,JSON.parse(localStorage.getItem('gnw.pos')||'{}'))}catch(e){}
  const S=58,M=8,place=()=>{const y=Math.min(innerHeight-S-M,Math.max(M,pos.y*innerHeight-S/2));b.style.top=y+'px';if(pos.side==='l'){b.style.left=M+'px';b.style.right='auto'}else{b.style.left='auto';b.style.right=M+'px'}};
  place();addEventListener('resize',place);
- const open=()=>{location.href='goodnotes://'};
+ const open=()=>{location.href='shortcuts://run-shortcut?name='+encodeURIComponent('Goodnotes')};
  let timer=null,drag=false,start=null;
  b.addEventListener('pointerdown',e=>{start={x:e.clientX,y:e.clientY};drag=false;try{b.setPointerCapture(e.pointerId)}catch(_){}
    timer=setTimeout(()=>{drag=true;b.classList.add('drag');try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}},350)});
