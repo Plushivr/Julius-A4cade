@@ -240,6 +240,37 @@ header.top .back{width:44px;padding:0;font-size:20px}
 .wbar .red{color:#ff6d86}.wbar .blue{color:#6d9fff}
 .clue{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px auto;max-width:600px}
 .clue input{flex:1;min-width:140px}.clue select{min-height:44px;border-radius:12px;background:var(--bg);border:1px solid var(--line);padding:0 10px;font-size:16px}
+.dset{margin-top:14px;display:grid;gap:12px}
+.dset>div{display:flex;flex-direction:column;gap:6px}
+.dset label{color:var(--mute);font-size:14px}
+.dumm{max-width:760px}
+.dtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:800}
+.dround{color:var(--vio);letter-spacing:.03em}
+.dclock{font-variant-numeric:tabular-nums;color:var(--mute)}.dclock.low{color:var(--pink)}
+.dstrip{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}
+.dp{background:var(--bg3);border-radius:12px;padding:7px 11px;display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid transparent;min-width:72px}
+.dp.me{border-color:var(--cyan)}
+.dp.fin{border-color:var(--vio);box-shadow:0 0 14px #b06bff66}
+.dp.out{opacity:.5}
+.dp .dn{font-size:13px;font-weight:700;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dp .dh{font-size:13px;letter-spacing:1px}
+.dq{font-size:clamp(20px,4vw,28px);font-weight:800;text-align:center;margin:10px auto 16px;max-width:640px;line-height:1.3}
+.dq.small{font-size:clamp(16px,3vw,20px);margin:4px auto 10px;color:var(--ink)}
+.dans{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.dans textarea{width:100%;border-radius:14px;background:var(--bg);border:2px solid var(--line);color:var(--ink);padding:12px;font:inherit;font-size:17px;resize:none;box-sizing:border-box}
+.dans textarea:focus{outline:none;border-color:var(--vio)}
+.dinfo{text-align:center;color:var(--mute);font-weight:600;margin:10px 0 4px}
+.dcount{text-align:center;color:var(--mute);font-size:14px;margin:6px 0 0}
+.dcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px;max-width:720px;margin:0 auto}
+.dcard{text-align:left;display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:14px;background:var(--bg3);border:2px solid var(--line);min-height:0;align-items:stretch}
+.dcard:not(:disabled){cursor:pointer}
+.dcard:not(:disabled):hover{border-color:var(--vio)}
+.dcard.picked{border-color:var(--vio);box-shadow:0 0 14px #b06bff66}
+.dcard.loser{border-color:var(--pink);background:#ff3d8122}
+.dcard .da{font-size:17px;font-weight:700;overflow-wrap:anywhere}
+.dcard .da i{color:var(--mute);font-weight:500}
+.dcard .dauthor{font-size:13px;color:var(--mute);font-weight:600}
+.dcards.reveal .dcard{opacity:1}
 </style>
 <section class="view" id="vonline" hidden>
   <header class="top"><button class="menu" aria-label="Menü öffnen">☰</button><button class="back" aria-label="Zurück">←</button><h1>Online Games</h1><span class="conn" title="Verbindung zum Server"></span></header>
@@ -708,7 +739,8 @@ const nickOk=n=>typeof n==='string'&&/^[A-Za-z0-9ÄÖÜäöüß_\- ]{2,16}$/.tes
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const CODECH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',MAXN=16;
 const OG=[{id:'chess',name:'Schach',ic:'♚',c:'#22d3ee'},{id:'ttt',name:'Tic-Tac-Toe',ic:'✕',c:'#ff3d81'},{id:'c4',name:'Vier gewinnt',ic:'●',c:'#ffd23f'},
-  {id:'ships',name:'Schiffe versenken',ic:'⚓',c:'#3ddc84'},{id:'words',name:'Agentenwörter',ic:'?',c:'#ff8a3d'}];
+  {id:'ships',name:'Schiffe versenken',ic:'⚓',c:'#3ddc84'},{id:'words',name:'Agentenwörter',ic:'?',c:'#ff8a3d'},{id:'dumm',name:'Der Dümmste fliegt',ic:'🤪',c:'#b06bff'}];
+const MULTI={words:1,dumm:1}; // Spiele, bei denen alle in der Lobby mitspielen (nicht 2er-Auswahl)
 const og=id=>OG.find(g=>g.id===id)||OG[0];
 let NET=null,UID=null,netP=null,NICK=load('arc.nick','');
 function makeNet(){if(window.__NETMOCK__)return window.__NETMOCK__();const F=window.FB;if(!F)throw new Error('nofb');
@@ -793,7 +825,7 @@ function openLobbyView(code){closeLobbyView();LB={code,lobby:null,members:null,m
     LB.unsubs.push(NET.on('lobbies/'+code,(v,err)=>{if(!LB||LB.code!==code||LB.leaving)return;if(!v){toast(err?'Kein Zugriff':'Die Lobby wurde geschlossen');location.hash='online';return}LB.lobby=v;renderLB()}));
     LB.unsubs.push(NET.on('members/'+code,(v,err)=>{if(!LB||LB.code!==code||LB.leaving)return;if(err||!v||!v[UID]){if(LB.members||err){LB.presence=false;toast('Du bist nicht mehr in der Lobby');location.hash='online'}return}LB.members=v;hostSync();renderLB()}));
     LB.unsubs.push(NET.on('match/'+code,v=>{if(!LB||LB.code!==code)return;const old=LB.match&&LB.match.id;LB.match=v||null;if(!v||v.id!==old){LB.g={};LB.done=new Set()}subsHidden();renderLB()}));
-    LB.tick=setInterval(()=>{if(LB&&LB.match&&LB.match.game==='chess')chessTick();if(LB&&LB.match&&LB.match.game==='words')wordsResolve()},300)}).catch(e=>netError(e))}
+    LB.tick=setInterval(()=>{if(!LB||!LB.match)return;if(LB.match.game==='chess')chessTick();if(LB.match.game==='words')wordsResolve();if(LB.match.game==='dumm'){dummTick();dummClock()}},300)}).catch(e=>netError(e))}
 function closeLobbyView(){if(!LB)return;LB.unsubs.forEach(u=>{try{u()}catch(_){}});Object.values(LB.sub).forEach(u=>{try{u()}catch(_){}});clearInterval(LB.tick);
   if(LB.presence&&NET&&LB.members&&LB.members[UID]&&!LB.leaving){const c=LB.code;NET.update({[`members/${c}/${UID}/on`]:false}).catch(()=>{});try{NET.discCancel(`members/${c}/${UID}/on`)}catch(_){}}LB=null}
 function subsHidden(){const m=LB.match;const want={};
@@ -818,16 +850,24 @@ function renderLB(){if(!LB||!LB.lobby||!LB.members)return;const L=LB.lobby,M=LB.
   $('#l-lobby').hidden=!!playing;$('#l-game').hidden=!playing;
   if(playing){renderGame();renderRes()}else{$('#l-res').hidden=true;renderLobbyPanel()}}
 function renderLobbyPanel(){const L=LB.lobby,M=LB.members,host=isHost(),g=L.game,ids=Object.keys(M).sort((x,y)=>(M[x].t||0)-(M[y].t||0));
-  const [pa,pb]=effPlayers(),two=g!=='words';
+  const [pa,pb]=effPlayers(),two=!MULTI[g];
   let h='';
   if(host)h+=`<div class="card"><h3>Spiel auswählen</h3><div class="picker">${OG.map(x=>`<button style="--c:${x.c}" data-pick="${x.id}" aria-pressed="${x.id===g}"><i>${x.ic}</i>${x.name}</button>`).join('')}</div>
-    ${g==='chess'?`<div style="margin-top:12px;color:var(--mute);font-size:14px">Bedenkzeit pro Spieler</div><div class="seg" id="l-tc" style="margin-top:6px">${[0,3,5,10,15].map(t=>`<button data-tc="${t}" aria-pressed="${(L.tc||0)===t}">${t?t+' Min':'Ohne'}</button>`).join('')}</div>`:''}</div>`;
+    ${g==='chess'?`<div style="margin-top:12px;color:var(--mute);font-size:14px">Bedenkzeit pro Spieler</div><div class="seg" id="l-tc" style="margin-top:6px">${[0,3,5,10,15].map(t=>`<button data-tc="${t}" aria-pressed="${(L.tc||0)===t}">${t?t+' Min':'Ohne'}</button>`).join('')}</div>`:''}
+    ${g==='dumm'?`<div class="dset">
+      <div><label>Leben pro Spieler</label><div class="seg">${[1,2,3,4,5].map(t=>`<button data-dl="${t}" aria-pressed="${(L.dl||3)===t}">${t}</button>`).join('')}</div></div>
+      <div><label>Zeit zum Antworten</label><div class="seg">${[15,30,45,60,90].map(t=>`<button data-dta="${t}" aria-pressed="${(L.dta||30)===t}">${t}s</button>`).join('')}</div></div>
+      <div><label>Zeit zum Abstimmen</label><div class="seg">${[15,20,30,45].map(t=>`<button data-dtv="${t}" aria-pressed="${(L.dtv||20)===t}">${t}s</button>`).join('')}</div></div>
+      <div><label>Sich selbst wählen</label><div class="seg">${[['Aus',0],['Erlaubt',1]].map(([n,v])=>`<button data-dself="${v}" aria-pressed="${(L.dself?1:0)===v}">${n}</button>`).join('')}</div></div>
+    </div>`:''}</div>`;
   h+=`<div class="card"><h3>In der Lobby · ${ids.length}/${MAXN}</h3>
     ${two?`<p class="hint" style="margin:0 0 10px">${host?'Tippe bei zwei Leuten auf „Spieler 1“ bzw. „Spieler 2“. Alle anderen schauen zu.':'Der OP wählt, wer spielt. Alle anderen schauen zu.'}</p>`
+      :g==='dumm'?`<p class="hint" style="margin:0 0 10px">Alle in der Lobby spielen mit (mindestens 3). Der OP startet das Spiel und führt durch die Runden.</p>`
       :`<p class="hint" style="margin:0 0 10px">Jeder wählt selbst Team und Rolle. Pro Team genau ein Chef (gibt Hinweise) und mindestens ein Agent (rät). Mindestens 4 Spieler.</p>`}
     <div class="mems">${ids.map(id=>{const x=M[id],me=id===UID,isOp=id===L.host;let tags='',ctl='';
       if(two){if(id===pa)tags+=`<span class="badge" style="color:var(--pink)">Spieler 1</span>`;if(id===pb)tags+=`<span class="badge" style="color:var(--cyan)">Spieler 2</span>`;
         if(host)ctl+=`<button data-pa="${id}" aria-pressed="${id===pa}">Spieler 1</button><button data-pb="${id}" aria-pressed="${id===pb}">Spieler 2</button>`}
+      else if(g==='dumm'){tags+=`<span class="badge" style="color:var(--vio)">spielt mit</span>`}
       else{if(x.team)tags+=`<span class="badge" style="color:${x.team==='red'?'#ff6d86':'#6d9fff'}">${tname(x.team)} · ${x.role==='s'?'Chef':'Agent'}</span>`;else tags+=`<span class="badge">schaut zu</span>`;
         if(me)ctl+=`<button data-team="red" aria-pressed="${x.team==='red'}">Rot</button><button data-team="blue" aria-pressed="${x.team==='blue'}">Blau</button><button data-role="a" aria-pressed="${x.role==='a'}">Agent</button><button data-role="s" aria-pressed="${x.role==='s'}">Chef</button>${x.team?'<button data-team="">Zuschauen</button>':''}`}
       if(host&&!me)ctl+=`<button data-kick="${id}" style="color:var(--pink)">Entfernen</button>`;
@@ -836,13 +876,19 @@ function renderLobbyPanel(){const L=LB.lobby,M=LB.members,host=isHost(),g=L.game
     <div class="row">${host?`<button class="p grow" id="l-start" style="min-height:56px;font-size:18px">Spiel starten</button>`:`<div class="grow hint" style="text-align:center;margin:0;align-self:center">Warte, bis der OP das Spiel startet …</div>`}<button id="l-leave">${host?'Lobby schließen':'Lobby verlassen'}</button></div>
     <p id="l-why" style="color:var(--pink);margin:8px 0 0"></p></div>`;
   $('#l-lobby').innerHTML=h;const why=startProblem();if(host&&why){$('#l-why').textContent=why}}
-function startProblem(){const L=LB.lobby,M=LB.members;if(L.game!=='words'){const[a,b]=effPlayers();return a&&b?'':'Für dieses Spiel braucht es 2 Leute in der Lobby.'}
+function startProblem(){const L=LB.lobby,M=LB.members;
+  if(L.game==='dumm')return Object.keys(M).length>=3?'':'„Der Dümmste fliegt“ braucht mindestens 3 Spieler in der Lobby.';
+  if(L.game!=='words'){const[a,b]=effPlayers();return a&&b?'':'Für dieses Spiel braucht es 2 Leute in der Lobby.'}
   const r=Object.values(M).filter(x=>x.team&&x.role);const c=(t,ro)=>r.filter(x=>x.team===t&&x.role===ro).length;
   if(r.length<4)return'Agentenwörter braucht mindestens 4 Spieler mit Team und Rolle.';
   for(const t of['red','blue']){if(c(t,'s')!==1)return`Team ${tname(t)} braucht genau einen Chef.`;if(c(t,'a')<1)return`Team ${tname(t)} braucht mindestens einen Agenten.`}return''}
 $('#l-lobby').onclick=async e=>{const t=e.target.closest('button');if(!t||!LB)return;const c=LB.code,d=t.dataset;
   if(d.pick&&isHost())return NET.update({[`lobbies/${c}/game`]:d.pick}).catch(()=>{});
   if(d.tc&&isHost())return NET.update({[`lobbies/${c}/tc`]:+d.tc}).catch(()=>{});
+  if(d.dl&&isHost())return NET.update({[`lobbies/${c}/dl`]:+d.dl}).catch(()=>{});
+  if(d.dta&&isHost())return NET.update({[`lobbies/${c}/dta`]:+d.dta}).catch(()=>{});
+  if(d.dtv&&isHost())return NET.update({[`lobbies/${c}/dtv`]:+d.dtv}).catch(()=>{});
+  if(d.dself!==undefined&&isHost())return NET.update({[`lobbies/${c}/dself`]:d.dself==='1'}).catch(()=>{});
   if(d.pa&&isHost()){const p={[`lobbies/${c}/pa`]:d.pa};if(LB.lobby.pb===d.pa)p[`lobbies/${c}/pb`]=effPlayers()[0]===d.pa?(Object.keys(LB.members).find(i=>i!==d.pa)):effPlayers()[0];return NET.update(p).catch(()=>{})}
   if(d.pb&&isHost()){const p={[`lobbies/${c}/pb`]:d.pb};if(effPlayers()[0]===d.pb)p[`lobbies/${c}/pa`]=Object.keys(LB.members).find(i=>i!==d.pb);return NET.update(p).catch(()=>{})}
   if(d.team!==undefined){const me=LB.members[UID];const p=d.team?{team:d.team,role:me.role||'a'}:{team:null,role:null};return NET.update({[`members/${c}/${UID}/team`]:p.team,[`members/${c}/${UID}/role`]:p.role}).catch(()=>{})}
@@ -867,20 +913,27 @@ async function startGame(){if(!isHost())return;const why=startProblem();if(why)r
   const m={id:NET.key(),game:g,start:NET.TS};
   if(g==='words'){const roles={};for(const[id,x]of Object.entries(M))if(x.team&&x.role)roles[id]={team:x.team,role:x.role,name:x.name};
     const first=Math.random()<.5?'red':'blue';m.w={first,turn:first,left:0,words:shuffle([...new Set(WORDS)]).slice(0,25),roles}}
+  else if(g==='dumm'){const ids=Object.keys(M).sort((x,y)=>(M[x].t||0)-(M[y].t||0)),dl=L.dl||3,lives={},names={};
+    ids.forEach(id=>{lives[id]=dl;names[id]=M[id].name});
+    const qorder=shuffle([...Array(DQ.length).keys()]);
+    m.d={phase:'answer',round:1,fin:false,qorder,qp:0,qi:qorder[0],lives,order:ids,names,self:!!L.dself,deadline:NET.now()+(L.dta||30)*1000}}
   else{const[a,b]=effPlayers();m.players={a:{uid:a,name:M[a].name},b:{uid:b,name:M[b].name}};m.turn='a';if(g==='ships')m.phase='setup';if(g==='chess')m.tc=L.tc||0}
   try{await NET.update({['match/'+c]:m,['hidden/'+c]:null,[`lobbies/${c}/status`]:'playing'})}catch(e){toast('Start ging nicht: '+e.message)}}
-function resultLine(m){const r=m.result;if(!r)return'';const col=myCol();
+function resultLine(m){if(m.game==='dumm'){const D=m.d;if(!D||D.phase!=='over')return'';const w=D.winner;
+    return w?(w===UID?'🏆 Du hast gewonnen! Du bist der Schlauste.':`🏆 ${esc(D.names[w]||'?')} gewinnt „Der Dümmste fliegt“!`):'Spiel beendet.'}
+  const r=m.result;if(!r)return'';const col=myCol();
   if(m.game==='words'){const mine=m.w&&m.w.roles&&m.w.roles[UID];const w=tname(r.winner);return(r.type==='assassin'?'Attentäter aufgedeckt! ':'')+(mine?(mine.team===r.winner?`Team ${w} gewinnt – ihr habt gewonnen! 🎉`:`Team ${w} gewinnt.`):`Team ${w} gewinnt!`)}
   if(!r.winner)return({draw:'Unentschieden!',stalemate:'Patt – unentschieden.',insufficient:'Remis – zu wenig Material.',threefold:'Remis – Stellungswiederholung.',fifty:'Remis – 50-Züge-Regel.'}[r.type]||'Unentschieden!');
   const wn=esc(m.players[r.winner].name);const why={mate:'Schachmatt! ',resign:'Aufgegeben. ',timeout:'Zeit abgelaufen. '}[r.type]||'';
   return why+(col?(col===r.winner?'Du gewinnst! 🎉':`${wn} gewinnt.`):`${wn} gewinnt!`)}
-function renderRes(){const m=LB.match,box=$('#l-res');if(!m||!m.result){box.hidden=!isHost();box.innerHTML=isHost()?`<div class="row" style="justify-content:center;margin:0 16px 12px"><button id="l-abort">Spiel abbrechen</button></div>`:'';return}
+function renderRes(){const m=LB.match,box=$('#l-res');const over=m&&(m.result||(m.game==='dumm'&&m.d&&m.d.phase==='over'));
+  if(!over){box.hidden=!isHost();box.innerHTML=isHost()?`<div class="row" style="justify-content:center;margin:0 16px 12px"><button id="l-abort">Spiel abbrechen</button></div>`:'';return}
   box.hidden=false;box.innerHTML=`<div class="resbar"><span>${resultLine(m)}</span>${isHost()?'<button class="p" id="l-again">Nochmal</button><button id="l-tolobby">Zur Lobby</button>':'<small class="hint" style="margin:0">Der OP entscheidet, wie es weitergeht.</small>'}</div>`}
 $('#l-res').onclick=async e=>{const t=e.target.closest('button');if(!t||!LB||!isHost())return;const c=LB.code;
   if(t.id==='l-again')return startGame();
   if(t.id==='l-tolobby')return NET.update({[`lobbies/${c}/status`]:'lobby'}).catch(()=>{});
   if(t.id==='l-abort'){const ok=await choose('Spiel abbrechen?','Alle kommen zurück in die Lobby.',[['Weiterspielen',false],['Abbrechen',true,1]]);if(ok)NET.update({[`lobbies/${c}/status`]:'lobby'}).catch(()=>{})}};
-function renderGame(){const m=LB.match;({chess:chessView,ttt:tttView,c4:c4View,ships:shipsView,words:wordsView}[m.game]||(()=>{}))(m)}
+function renderGame(){const m=LB.match;({chess:chessView,ttt:tttView,c4:c4View,ships:shipsView,words:wordsView,dumm:dummView}[m.game]||(()=>{}))(m)}
 const sortedMoves=m=>Object.keys(m.moves||{}).sort().map(k=>m.moves[k]);
 function vsBar(m,turnCol,labels){const P=m.players;return`<div class="vs"><span class="${turnCol==='a'&&!m.result?'on':''}">${labels[0]} ${esc(P.a.name)}${P.a.uid===UID?' (du)':''}</span><span>vs</span><span class="${turnCol==='b'&&!m.result?'on':''}">${labels[1]} ${esc(P.b.name)}${P.b.uid===UID?' (du)':''}</span></div>`}
 function turnText(m,turn){const col=myCol();if(m.result)return'';return col?(turn===col?'Du bist dran!':'Gegner ist dran …'):esc(m.players[turn].name)+' ist dran'}
@@ -1017,6 +1070,83 @@ function wordsResolve(){const m=LB&&LB.match;if(!m||m.game!=='words'||m.result||
   else if(color===W.turn&&W.left-1>0)p[`match/${c}/w/left`]=W.left-1;
   else{p[`match/${c}/w/turn`]=oteam(W.turn);p[`match/${c}/w/clue`]=null;p[`match/${c}/w/left`]=0}
   NET.update(p).catch(()=>{})}
+
+/* ---------- Der Dümmste fliegt ---------- */
+const DQ=['Wie heißt die Hauptstadt von Australien?','Wie viele Beine hat eine Spinne?','In welchem Land steht der Eiffelturm?','Welches ist das größte Säugetier der Welt?','Wie viele Tage hat ein Schaltjahr?','Woraus besteht Wasser chemisch?','Wie heißt der größte Planet unseres Sonnensystems?','Welche Farbe entsteht, wenn man Blau und Gelb mischt?','Wie viele Kontinente gibt es?','Wer malte die Mona Lisa?','Wie viele Minuten hat ein Fußballspiel regulär?','Welches Tier ist das schnellste an Land?','Wie heißt der längste Fluss der Welt?','In welchem Jahr fiel die Berliner Mauer?','Wie viele Zähne hat ein erwachsener Mensch normalerweise?','Welches Gas atmen Pflanzen tagsüber ein?','Wie heißt die Währung in Japan?','Welcher Planet ist der Sonne am nächsten?','Wie viele Saiten hat eine normale Gitarre?','Welches Organ pumpt das Blut durch den Körper?','Wie heißt das höchste Gebirge der Welt?','Wie viele Bundesländer hat Deutschland?','Welches Element hat das Kürzel O?','Wie nennt man ein Dreieck mit drei gleich langen Seiten?','Wer schrieb „Faust“?','Wie viele Farben hat ein Regenbogen?','Welches Tier legt die größten Eier?','Wie heißt die Hauptstadt von Italien?','Wie viele Sekunden hat eine Stunde?','Welcher Ozean ist der größte?','Wie viele Spieler stehen bei einer Fußballmannschaft auf dem Feld?','Was misst man mit einem Thermometer?','Wie heißt der kleinste Planet unseres Sonnensystems?','Welches Metall ist bei Zimmertemperatur flüssig?','Wie viele Ecken hat ein Würfel?','In welchem Erdteil liegt Ägypten?','Wie nennt man ein Baby-Hund?','Welche Blutgruppe ist der Universalspender?','Wie viele Buchstaben hat das deutsche Alphabet?','Wer hat die Relativitätstheorie aufgestellt?','Wie heißt die Hauptstadt von Spanien?','Welches Tier wird König der Tiere genannt?','Wie viele Herzen hat ein Oktopus?','Welcher Monat hat nur 28 oder 29 Tage?','Wie nennt man gefrorenes Wasser?','Wie viele Planeten hat unser Sonnensystem?','Welche Sportart spielt man in Wimbledon?','Wie heißt das Fabelwesen mit einem Horn auf der Stirn?','Welches Vitamin steckt vor allem in Zitronen?','Wie viele Streifen hat die US-Flagge?','Was ist schwerer: ein Kilo Federn oder ein Kilo Steine?','Wie nennt man einen Arzt für Tiere?','Welcher Vogel kann nicht fliegen, aber gut schwimmen?','Wie heißt die längste Mauer der Welt?','Welches Land hat die meisten Einwohner?','Wie viele Beine hat ein Insekt?','Welcher Fluss fließt durch Paris?','Was ist der höchste Berg Deutschlands?','Wie nennt man die Lehre von den Sternen?','Welche Zahl kommt nach 999?','Wie viele Räder hat ein normales Motorrad?','Welches Tier ist bekannt für sein gutes Gedächtnis?','In welchem Land wurde die Pizza erfunden?','Wie heißt das Gegenteil von „Tag“?','Welcher Stoff macht Blätter grün?','Wie viele Karten hat ein Skatblatt?','Wer war der erste Mensch auf dem Mond?','Wie viele Grad hat ein rechter Winkel?','Welches Tier hat einen Rüssel?','Wie heißt die Hauptstadt von Griechenland?','Was passiert mit Wasser bei 100 Grad Celsius?','Wie viele Zwerge hatte Schneewittchen?','Welches Instrument hat schwarze und weiße Tasten?','Wie nennt man einen Wissenschaftler, der Dinosaurier erforscht?','Welche Farbe hat Chlorophyll?','Wie heißt der nächste Stern zur Erde?','Wie viele Ringe hat das olympische Symbol?','Welches Land ist für seine Pyramiden berühmt?','Wie nennt man ein Wort, das vorwärts und rückwärts gleich ist?','Wie viele Beine hat ein Tausendfüßler ungefähr – rate einfach!','Welches Tier würdest du mitnehmen, wenn du eine einsame Insel hättest, und warum?','Wenn du einen Tag unsichtbar wärst – was wäre das Erste, das du tust?','Erfinde eine neue Pizza-Sorte und gib ihr einen Namen.','Welches Schulfach würdest du abschaffen und wodurch ersetzen?','Wofür würdest du eine Zeitmaschine benutzen?','Welcher Superheld wärst du am liebsten und warum?','Wie würdest du einem Außerirdischen ein Butterbrot erklären?','Was wäre ein richtig schlechter Name für ein Haustier?','Welche Erfindung fehlt der Welt noch dringend?'];
+
+function dnames(id){const D=LB.match&&LB.match.d;return esc((D&&D.names&&D.names[id])||(LB.members&&LB.members[id]&&LB.members[id].name)||'?')}
+function dummClock(){const D=LB&&LB.match&&LB.match.d;const el=$('#d-clock');if(!D||!el)return;
+  if(['answer','vote','fanswer','fvote'].includes(D.phase)&&D.deadline){const s=Math.max(0,Math.ceil((D.deadline-NET.now())/1000));el.textContent='⏱ '+s+' s';el.classList.toggle('low',s<=5)}else el.textContent=''}
+
+function dummView(m){const D=m.d;if(!D){$('#l-game').innerHTML='';return}
+  const host=isHost(),me=UID,phase=D.phase;
+  const aliveIds=D.order.filter(id=>D.lives[id]>0),eliminated=D.order.filter(id=>D.lives[id]<=0);
+  const finalePhase=['fanswer','fvote','freveal'].includes(phase);
+  const answerers=finalePhase?(D.finalists||[]):aliveIds;
+  const voters=phase==='fvote'?eliminated:aliveIds;
+  const iAmAnswerer=answerers.includes(me),iAmVoter=voters.includes(me);
+  const ans=D.ans||{},votes=D.votes||{};
+  if(!(phase==='answer'||phase==='fanswer')||ans[me]!==undefined)LB.g.dAns='';
+  const strip=`<div class="dstrip">${D.order.map(id=>{const lv=D.lives[id],out=lv<=0,isF=finalePhase&&(D.finalists||[]).includes(id);
+    return`<div class="dp ${id===me?'me':''} ${out?'out':''} ${isF?'fin':''}"><span class="dn">${dnames(id)}${id===me?' (du)':''}</span><span class="dh">${out?'💀':'❤️'.repeat(Math.min(lv,6))}</span></div>`}).join('')}</div>`;
+  const q=DQ[D.qi]||'';
+  let h=`<div class="gpanel dumm"><div class="dtop"><span class="dround">${finalePhase?'🔥 FINALE':'Runde '+D.round}</span><span class="dclock" id="d-clock"></span></div>${strip}`;
+  if(phase==='answer'||phase==='fanswer'){h+=`<div class="dq">${esc(q)}</div>`;
+    if(iAmAnswerer){if(ans[me]!==undefined)h+=`<p class="dinfo">✓ Deine Antwort ist abgegeben. Warte auf die anderen …</p>`;
+      else h+=`<div class="dans"><textarea id="d-input" maxlength="200" rows="2" placeholder="Deine Antwort …"></textarea><button class="p" id="d-send">Antwort abgeben</button></div>`}
+    else h+=`<p class="dinfo">${finalePhase?'Die beiden Finalisten antworten …':'Du bist ausgeschieden – lehn dich zurück und schau zu.'}</p>`;
+    const done=answerers.filter(id=>ans[id]!==undefined).length;h+=`<p class="dcount">${done}/${answerers.length} haben geantwortet</p>`}
+  else if(phase==='vote'||phase==='fvote'){h+=`<div class="dq small">${esc(q)}</div><p class="dinfo">${phase==='fvote'?'Ausgeschiedene stimmen ab: Wer war dümmer?':'Wer hatte die dümmste Antwort? Tippe drauf!'}</p>`;
+    h+=`<div class="dcards">${answerers.map(id=>{const a=ans[id],mine=id===me,canVote=iAmVoter&&votes[me]===undefined&&(D.self||!mine),voted=votes[me]===id;
+      return`<button class="dcard ${voted?'picked':''}" data-vote="${id}" ${canVote?'':'disabled'}><span class="da">${a&&a.trim()?esc(a):'<i>— keine Antwort —</i>'}</span><span class="dauthor">${dnames(id)}${mine?' (du)':''}</span></button>`}).join('')}</div>`;
+    if(!iAmVoter)h+=`<p class="dinfo">${phase==='fvote'?'Du bist im Finale – die Ausgeschiedenen entscheiden.':'Du bist raus und stimmst diese Runde nicht mit ab.'}</p>`;
+    else if(votes[me]!==undefined)h+=`<p class="dinfo">✓ Deine Stimme ist abgegeben.</p>`;
+    const dv=voters.filter(id=>votes[id]!==undefined).length;h+=`<p class="dcount">${dv}/${voters.length} haben abgestimmt</p>`}
+  else if(phase==='reveal'||phase==='freveal'){const t=D.tally||{counts:{},losers:[]};h+=`<div class="dq small">${esc(q)}</div>`;
+    const revIds=D.order.filter(id=>t.counts&&t.counts[id]!==undefined);
+    h+=`<div class="dcards reveal">${revIds.map(id=>{const a=ans[id],n=(t.counts&&t.counts[id])||0,lost=(t.losers||[]).includes(id);
+      return`<div class="dcard ${lost?'loser':''}"><span class="da">${a&&a.trim()?esc(a):'<i>— keine Antwort —</i>'}</span><span class="dauthor">${dnames(id)} · ${n} Stimme${n===1?'':'n'}${lost?' · −1 ❤️':''}</span></div>`}).join('')}</div>`;
+    const lost=(t.losers||[]).map(id=>dnames(id)).join(', ');h+=`<p class="dinfo">${lost?lost+' verliert ein Leben.':'Niemand verliert ein Leben.'}</p>`;
+    if(host)h+=`<div class="row" style="justify-content:center"><button class="p" id="d-next">Weiter</button></div>`;else h+=`<p class="dcount">Der OP klickt auf „Weiter“ …</p>`}
+  else if(phase==='over'){h+=`<div class="dq">${resultLine(m)}</div>`}
+  $('#l-game').innerHTML=h+'</div>';
+  const inp=$('#d-input');if(inp){inp.value=LB.g.dAns||'';inp.oninput=()=>LB.g.dAns=inp.value;inp.onfocus=()=>LB.g.dFoc=1;inp.onblur=()=>LB.g.dFoc=0;
+    if(LB.g.dFoc){inp.focus();try{inp.setSelectionRange(inp.value.length,inp.value.length)}catch(_){}}}
+  const send=$('#d-send');if(send)send.onclick=()=>{const v=(LB.g.dAns||$('#d-input').value||'').trim();if(!v)return toast('Schreib zuerst eine Antwort');if(badWord(v))return toast('Bitte eine andere Antwort');
+    send.disabled=true;LB.g.dFoc=0;NET.update({[`match/${LB.code}/d/ans/${UID}`]:v.slice(0,200)}).then(()=>LB.g.dAns='').catch(()=>{toast('Ging nicht');send.disabled=false})};
+  $('#l-game').querySelectorAll('[data-vote]').forEach(b=>b.onclick=()=>{if(b.disabled)return;NET.update({[`match/${LB.code}/d/votes/${UID}`]:b.dataset.vote}).catch(()=>toast('Ging nicht'))});
+  const nx=$('#d-next');if(nx)nx.onclick=()=>{nx.disabled=true;dummNext()};
+  dummClock()}
+
+function dummTick(){if(!LB||!isHost()||!LB.match||LB.match.game!=='dumm')return;const m=LB.match,D=m.d,c=LB.code;if(!D||D.phase==='over')return;
+  const now=NET.now(),L=LB.lobby||{},aliveIds=D.order.filter(id=>D.lives[id]>0);
+  if(D.phase==='answer'||D.phase==='fanswer'){const answerers=D.phase==='fanswer'?(D.finalists||[]):aliveIds,ans=D.ans||{};
+    if(answerers.length&&(answerers.every(id=>ans[id]!==undefined)||now>(D.deadline||0))){if(LB.dbusy)return;LB.dbusy=1;
+      NET.update({[`match/${c}/d/phase`]:D.phase==='fanswer'?'fvote':'vote',[`match/${c}/d/deadline`]:NET.now()+(L.dtv||20)*1000}).catch(()=>{}).finally(()=>LB.dbusy=0)}}
+  else if(D.phase==='vote'||D.phase==='fvote'){const voters=D.phase==='fvote'?D.order.filter(id=>D.lives[id]<=0):aliveIds,votes=D.votes||{};
+    if(now>(D.deadline||0)||(voters.length&&voters.every(id=>votes[id]!==undefined))){if(LB.dbusy)return;LB.dbusy=1;dummTally().catch(()=>{}).finally(()=>LB.dbusy=0)}}}
+
+function dummTally(){const m=LB.match,D=m.d,c=LB.code,finale=D.phase==='fvote';
+  const aliveIds=D.order.filter(id=>D.lives[id]>0),candidates=finale?(D.finalists||[]):aliveIds,voters=finale?D.order.filter(id=>D.lives[id]<=0):aliveIds,votes=D.votes||{};
+  const counts={};candidates.forEach(id=>counts[id]=0);
+  voters.forEach(v=>{const t=votes[v];if(t!=null&&counts[t]!=null&&(D.self||t!==v))counts[t]++});
+  let max=-1;candidates.forEach(id=>{if(counts[id]>max)max=counts[id]});
+  let losers=candidates.filter(id=>counts[id]===max&&max>0);
+  if(!losers.length&&candidates.length)losers=[candidates[Math.floor(Math.random()*candidates.length)]];
+  if(finale&&losers.length>1)losers=[losers[Math.floor(Math.random()*losers.length)]];
+  const lives=Object.assign({},D.lives);losers.forEach(id=>{lives[id]=Math.max(0,(lives[id]||0)-1)});
+  const stillAlive=D.order.filter(id=>lives[id]>0);
+  const p={[`match/${c}/d/lives`]:lives,[`match/${c}/d/tally`]:{counts,losers},[`match/${c}/d/phase`]:finale?'freveal':'reveal'};
+  if(stillAlive.length<=1){p[`match/${c}/d/phase`]='over';p[`match/${c}/d/winner`]=stillAlive[0]||null}
+  return NET.update(p)}
+
+function dummNext(){if(!isHost())return Promise.resolve();const m=LB.match,D=m.d,c=LB.code,L=LB.lobby||{};
+  const aliveIds=D.order.filter(id=>D.lives[id]>0),qp=(D.qp+1)%D.qorder.length;
+  const p={[`match/${c}/d/ans`]:null,[`match/${c}/d/votes`]:null,[`match/${c}/d/tally`]:null,[`match/${c}/d/qp`]:qp,[`match/${c}/d/qi`]:D.qorder[qp],[`match/${c}/d/deadline`]:NET.now()+(L.dta||30)*1000};
+  if(D.fin)p[`match/${c}/d/phase`]='fanswer';
+  else if(aliveIds.length<=2){p[`match/${c}/d/fin`]=true;p[`match/${c}/d/finalists`]=aliveIds;p[`match/${c}/d/phase`]='fanswer'}
+  else{p[`match/${c}/d/round`]=(D.round||1)+1;p[`match/${c}/d/phase`]='answer'}
+  return NET.update(p).catch(()=>{})}
 
 route();
 }
