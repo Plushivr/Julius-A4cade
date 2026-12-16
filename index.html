@@ -278,7 +278,7 @@ header.top .back{width:44px;padding:0;font-size:20px}
   <div class="lob">
     <div class="card" id="o-err" hidden></div>
     <div class="card" id="o-nickcard" hidden><h3>Wähle deinen Benutzernamen</h3>
-      <div class="row" style="margin-top:0"><input class="inp" id="o-nick" maxlength="16" placeholder="z. B. Julius" autocomplete="off" style="flex:1;width:auto"><button id="o-nicksave" class="p">Weiter</button></div>
+      <div class="row" style="margin-top:0"><input class="inp" id="o-nick" maxlength="16" placeholder="z. B. Pixelheld" autocomplete="off" style="flex:1;width:auto"><button id="o-nicksave" class="p">Weiter</button></div>
       <p class="hint">2–16 Zeichen: Buchstaben, Zahlen, Leerzeichen, - und _. Andere sehen nur diesen Namen, nie deine E-Mail.</p></div>
     <div id="o-main" hidden>
       <p style="text-align:center;color:var(--mute);margin:4px 0 18px">Du spielst als <b id="o-me" style="color:var(--ink)"></b> · <button id="o-rename" style="min-height:32px;font-size:13px;padding:0 10px">Ändern</button></p>
@@ -1267,7 +1267,7 @@ function renderKonto(){const box=$('#k-body'),L=kMode==='login';
       <label class="fl">Passwort<input class="inp" id="k-pw" type="password" autocomplete="current-password"></label>
       <p class="kerr" id="k-err"></p><button class="p" id="k-go" style="width:100%;min-height:54px;font-size:18px">Anmelden</button>
       <p class="hint">Du spielst gerade als Gast. Mit Konto bekommst du ein Profil, Freunde und später Chats.</p>`
-    :`<label class="fl">Benutzername<div class="srch"><span>@</span><input class="inp" id="k-u" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="z. B. julius_09"></div><small id="k-uok" class="hint" style="margin:0"></small></label>
+    :`<label class="fl">Benutzername<div class="srch"><span>@</span><input class="inp" id="k-u" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="z. B. pixelheld_09"></div><small id="k-uok" class="hint" style="margin:0"></small></label>
       <label class="fl">Anzeigename<input class="inp" id="k-dn" maxlength="24" placeholder="So sehen dich andere" value="${esc(nickOk(NICK)?NICK:'')}"></label>
       <label class="fl">Passwort (mind. 6 Zeichen)<input class="inp" id="k-pw" type="password" autocomplete="new-password"></label>
       <label class="fl">Passwort wiederholen<input class="inp" id="k-pw2" type="password" autocomplete="new-password"></label>
