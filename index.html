@@ -281,7 +281,7 @@ header.top .back{width:44px;padding:0;font-size:20px}
       <div class="row" style="margin-top:0"><input class="inp" id="o-nick" maxlength="16" placeholder="z. B. Pixelheld" autocomplete="off" style="flex:1;width:auto"><button id="o-nicksave" class="p">Weiter</button></div>
       <p class="hint">2–16 Zeichen: Buchstaben, Zahlen, Leerzeichen, - und _. Andere sehen nur diesen Namen, nie deine E-Mail.</p></div>
     <div id="o-main" hidden>
-      <p style="text-align:center;color:var(--mute);margin:4px 0 18px">Du spielst als <b id="o-me" style="color:var(--ink)"></b> · <button id="o-rename" style="min-height:32px;font-size:13px;padding:0 10px">Ändern</button></p>
+      <p style="text-align:center;color:var(--mute);margin:4px 0 18px">Du spielst als <b id="o-me" style="color:var(--ink)"></b> · <button id="o-rename" style="min-height:32px;font-size:13px;padding:0 10px">Ändern</button><small id="o-hint" hidden style="display:block;margin-top:4px">(dein Benutzername)</small></p>
       <div class="home3">
         <button style="--c:#ff3d81" data-go="online-neu">Lobby erstellen</button>
         <button style="--c:#22d3ee" data-go="online-code">Lobby joinen</button>
@@ -952,14 +952,14 @@ const FIREBASE_CONFIG={apiKey:'AIzaSyCJN6Ad-O3pP9iuzd4sZ0vIbtlt5qy9fW8',authDoma
 const BAD=['arsch','fick','fotze','hure','nazi','hitler','nutte','wichs','spast','schwuchtel','neger','nigg','fuck','shit','bitch','cunt','porn','missgeburt','hurensohn','kanake','schlampe','titten','pimmel','vagina','penis','behindert','siegheil','opfer','kys','suicide','selbstmord'];
 const clean=s=>s.toLowerCase().replace(/[\s_\-.,!?0-9]/g,'').replace(/[äöü]/g,c=>({ä:'a',ö:'o',ü:'u'})[c]);
 const badWord=s=>BAD.some(w=>clean(s).includes(w));
-const nickOk=n=>typeof n==='string'&&/^[A-Za-z0-9ÄÖÜäöüß_\- ]{2,16}$/.test(n)&&n.trim()===n&&!badWord(n);
+const nickOk=n=>typeof n==='string'&&/^[A-Za-z0-9ÄÖÜäöüß_\- ]{2,20}$/.test(n)&&n.trim()===n&&!badWord(n);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const CODECH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',MAXN=16;
 const OG=[{id:'chess',name:'Schach',ic:'♚',c:'#22d3ee'},{id:'ttt',name:'Tic-Tac-Toe',ic:'✕',c:'#ff3d81'},{id:'c4',name:'Vier gewinnt',ic:'●',c:'#ffd23f'},
   {id:'ships',name:'Schiffe versenken',ic:'⚓',c:'#3ddc84'},{id:'words',name:'Agentenwörter',ic:'?',c:'#ff8a3d'},{id:'dumm',name:'Der Dümmste fliegt',ic:'🤪',c:'#b06bff'}];
 const MULTI={words:1,dumm:1}; // Spiele, bei denen alle in der Lobby mitspielen (nicht 2er-Auswahl)
 const og=id=>OG.find(g=>g.id===id)||OG[0];
-let DIAG=false,NET=null,UID=null,netP=null,NICK=load('arc.nick','');
+let DIAG=false,NET=null,UID=null,netP=null,NICK=load('arc.acct',null)||load('arc.nick','');
 function makeNet(){if(window.__NETMOCK__)return window.__NETMOCK__();const F=window.FB;if(!F)throw new Error('nofb');
   const app=F.initializeApp(FIREBASE_CONFIG),auth=F.getAuth(app);if(load('arc.lp',0)&&F.forceLongPolling){try{F.forceLongPolling()}catch(_){}}const db=F.getDatabase(app);let off=0;const R=p=>p?F.ref(db,p):F.ref(db);
   const DOM='@a4cade.example.com';let authCbs=[];const emit=()=>authCbs.forEach(f=>{try{f()}catch(_){}});
@@ -1002,7 +1002,7 @@ function choose(title,text,opts){return modal((b,done)=>{b.innerHTML=`<h3>${esc(
 const other=c=>c==='a'?'b':'a',oteam=t=>t==='red'?'blue':'red',tname=t=>t==='red'?'Rot':'Blau';
 
 /* --- Startbildschirm Online --- */
-function renderNick(){const has=nickOk(NICK);$('#o-nickcard').hidden=has;$('#o-main').hidden=!has;$('#o-me').textContent=NICK;if(!has)$('#o-nick').value=NICK||''}
+function renderNick(){const ac=load('arc.acct',null);if(ac)NICK=ac;$('#o-rename').hidden=!!ac;$('#o-hint').hidden=!ac;const has=nickOk(NICK);$('#o-nickcard').hidden=has;$('#o-main').hidden=!has;$('#o-me').textContent=NICK;if(!has)$('#o-nick').value=NICK||''}
 $('#o-nicksave').onclick=()=>{const n=$('#o-nick').value.trim();if(!nickOk(n))return toast(badWord(n)?'Bitte wähle einen anderen Namen':'2–16 Zeichen: Buchstaben, Zahlen, Leerzeichen, - und _');NICK=n;store('arc.nick',n);renderNick()};
 $('#o-nick').onkeydown=e=>{if(e.key==='Enter')$('#o-nicksave').click()};
 $('#o-rename').onclick=()=>{$('#o-nickcard').hidden=false;$('#o-main').hidden=true;$('#o-nick').value=NICK;$('#o-nick').focus()};
@@ -1441,8 +1441,8 @@ function badge(){const n=ME?Object.keys(REQ).length+unseen()+chatCount():0;docum
 
 /* Sitzung */
 function socialSync(){socP=(async()=>{await net();subU.forEach(u=>{try{u()}catch(_){}});subU=[];REQ={};
-    const n=NET.acct();NOTIF={};CHATS={};if(!n){ME=null;store('arc.acct',null);badge();tbAvatar();return}
-    ME={uid:UID,n,card:null,admin:false,banned:false};store('arc.acct',n);
+    const n=NET.acct();NOTIF={};CHATS={};if(!n){ME=null;store('arc.acct',null);NICK=load('arc.nick','');badge();tbAvatar();return}
+    ME={uid:UID,n,card:null,admin:false,banned:false};store('arc.acct',n);NICK=n;if(curR==='online')renderNick();
     ME.admin=(await getS('admins/'+UID))===true;
     let card=await getS('cards/'+UID);
     if(!card){const dn=nickOk(NICK)?NICK:n;const p={['cards/'+UID]:{u:n,n:dn,v:'all',m:'all',o:true},['profiles/'+UID]:{bio:'',since:NET.TS}};
@@ -1495,7 +1495,7 @@ async function doRegister(){const n=$('#k-u').value.trim(),dn=$('#k-dn').value.t
   b.disabled=true;try{if(await getS('unames/'+n)){b.disabled=false;return err.textContent='Dieser Benutzername ist schon vergeben.'}
     UID=await NET.register(n,pw);
     try{await NET.update({['unames/'+n]:UID,['cards/'+UID]:{u:n,n:dn,v:'all',m:'all',o:true},['profiles/'+UID]:{bio:'',since:NET.TS}})}catch(e){toast('Profil wird beim nächsten Öffnen angelegt')}
-    if(nickOk(dn)){NICK=dn;store('arc.nick',dn)}kMode='login';await socialSync();toast('Konto erstellt! Willkommen, @'+n);location.hash='u-'+n}catch(e){err.textContent=aerr(e)}b.disabled=false}
+    kMode='login';await socialSync();toast('Konto erstellt! Willkommen, @'+n);location.hash='u-'+n}catch(e){err.textContent=aerr(e)}b.disabled=false}
 
 /* Profil */
 async function openProfil(n){const box=$('#p-body'),tok=++PTOK;$('#p-title').textContent='@'+n;box.innerHTML='<div class="empty">Lade …</div>';
@@ -1891,7 +1891,7 @@ const STURM=(()=>{
   // Welt: x von -RW bis RW, z von 0 (Kanone) nach vorne
   const RW=5,RL=128,FRONT=50,GZ=[17],WOFF=3.2,SPZ=0,MAXS=1200,MAXE=3600,MAXBOSS=4;
   const ER=[0.32,0.75,1.25],ESC=[1,2,3.4],EH=[1,4,10],DROP=[1,6,30],BASEHP=20;
-  let T=null,loadP=null,ok3d=false,R,scene,cam,ray,gplane,wrap,W=0,H=0,meshB,meshR,meshBoss,meshSh,cannon,barrel,debrisM,bars=[],flashEl;
+  let capB=1200,T=null,loadP=null,ok3d=false,R,scene,cam,ray,gplane,wrap,W=0,H=0,meshB,meshR,meshBoss,meshSh,cannon,barrel,debrisM,bars=[],flashEl;
   let raf=0,last=0,mode='menu',t=0,shake=0,fps=60;
   let px=0,tx=0,press=false,sol=[],ene=[],gates=[],debris=[],runT=0,eAcc=0,clump=10,bigT=20,bossT=100,wallT=0,minT=60,hp=BASEHP,kills=0,runCoins=0,spawnAcc=0,uid=0,recoil=0,bannerT=0;
   function loadThree(){if(window.THREE)return Promise.resolve();if(loadP)return loadP;
@@ -1926,10 +1926,10 @@ const STURM=(()=>{
 }
     // Soldaten (Instancing)
     const mat=new T.MeshLambertMaterial({vertexColors:true});
-    meshB=new T.InstancedMesh(soldierGeo({p:'#1f2b58',b:'#2f6fe0',h:'#3d8bff'}),mat,MAXS);
+    meshB=new T.InstancedMesh(soldierGeo({p:'#1f2b58',b:'#2f6fe0',h:'#3d8bff'}),mat,capB);
     meshR=new T.InstancedMesh(soldierGeo({p:'#5a1a1a',b:'#d32f2f',h:'#ff3b3b'}),mat,MAXE);
     meshBoss=new T.InstancedMesh(soldierGeo({p:'#2c0c0c',b:'#7a1010',h:'#ffcc33',crown:1}),mat,MAXBOSS);
-    meshSh=new T.InstancedMesh(new T.CircleGeometry(.36,14),new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.18,depthWrite:false}),MAXS+MAXE+MAXBOSS);
+    meshSh=new T.InstancedMesh(new T.CircleGeometry(.36,14),new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.18,depthWrite:false}),capB+MAXE+MAXBOSS);
     for(const m of[meshB,meshR,meshBoss,meshSh]){m.instanceMatrix.setUsage(T.DynamicDrawUsage);m.count=0;m.frustumCulled=false;scene.add(m)}
     // Trümmer
     debrisM=new T.InstancedMesh(new T.BoxGeometry(.35,.35,.35),new T.MeshLambertMaterial({color:'#ffcf2e'}),80);debrisM.count=0;debrisM.frustumCulled=false;scene.add(debrisM);
@@ -1980,7 +1980,9 @@ const STURM=(()=>{
     for(let i=0;i<26&&debris.length<80;i++)debris.push({x:cx+(Math.random()-.5)*(q.x1-q.x0-.6),y:.4+Math.random()*2,z:w.z+(Math.random()-.5)*1.4,vx:(Math.random()-.5)*6,vy:3+Math.random()*5,vz:Math.random()*4,r:Math.random()*6,t:1});
     const c=Math.round(3+lvl()*1.5);S.coins+=c;runCoins+=c;shake=Math.min(1,shake+.5);wallT=10}
   /* ---------- Einheiten ---------- */
-  function addSol(x,z,g,vx){if(sol.length>=MAXS)return;sol.push({x:Math.max(-RW+.35,Math.min(RW-.35,x)),z,g,vx:vx||0,hp:sHP(),atk:sATK(),cd:0,id:uid++,hold:false})}
+  function addSol(x,z,g,vx,w){w=w||1;if(sol.length>=MAXS){for(let k=0;k<24;k++){const o=sol[(Math.random()*sol.length)|0];if(o&&o.hp>0&&o.g>=g&&(k>8||o.g===g)){o.hp+=o.u*w;return}}}
+    const u=sHP();sol.push({x:Math.max(-RW+.35,Math.min(RW-.35,x)),z,g,vx:vx||0,u,hp:u*w,atk:sATK(),cd:0,id:uid++,hold:false})}
+  const cnt=s=>Math.max(1,Math.ceil(s.hp/s.u-1e-9)),army=()=>{let n=0;for(const s of sol)if(s.hp>0)n+=cnt(s);return n};
   let carry=0;
   function volley(n){const R0=.34*Math.sqrt(n)+.25;for(let i=0;i<n;i++){const a=i*2.399963+Math.random()*.3,r=R0*Math.sqrt((i+.5)/n),dx=Math.cos(a)*r,dz=Math.sin(a)*r*.7;
       addSol(px+dx,SPZ+3+R0*.7+dz,0,dx*2.6+(Math.random()-.5)*.6)}}
@@ -1996,7 +1998,7 @@ const STURM=(()=>{
   const nextClump=()=>Math.round(25+Math.random()*(25+lvl()*5));
   function spawnClump(n){const cx=(Math.random()*2-1)*(RW-1.6),cz=RL+Math.random()*4,sp=Math.sqrt(n)*.9;for(let i=0;i<n;i++)spawnEnemy(0,cx+(Math.random()-.5)*3.4,cz+Math.random()*sp)}
   function banner(s){const b=$('#st-banner');b.textContent=s;b.classList.remove('on');void b.offsetWidth;b.classList.add('on')}
-  function newRun(){sol=[];ene=[];debris=[];runT=0;eAcc=0;carry=0;clump=nextClump();bigT=20;bossT=100;wallT=0;minT=60;hp=BASEHP;kills=0;runCoins=0;spawnAcc=0;rollGates();for(let i=0;i<3;i++){const n=14+Math.floor(Math.random()*6),cx=(Math.random()*2-1)*(RW-1.6),cz=92+i*12;for(let j=0;j<n;j++)spawnEnemy(0,cx+(Math.random()-.5)*3.4,cz+Math.random()*4)}mode='play';hud();showPanel(null);banner('Los geht’s!')}
+  function newRun(){S.coins=0;S.up={rate:0,per:0,str:0};upSig='';sol=[];ene=[];debris=[];runT=0;eAcc=0;carry=0;clump=nextClump();bigT=20;bossT=100;wallT=0;minT=60;hp=BASEHP;kills=0;runCoins=0;spawnAcc=0;rollGates();for(let i=0;i<3;i++){const n=14+Math.floor(Math.random()*6),cx=(Math.random()*2-1)*(RW-1.6),cz=92+i*12;for(let j=0;j<n;j++)spawnEnemy(0,cx+(Math.random()-.5)*3.4,cz+Math.random()*4)}mode='play';hud();showPanel(null);banner('Los geht’s!')}
   /* ---------- Logik ---------- */
   function update(dt){t+=dt;shake=Math.max(0,shake-dt*3);recoil=Math.max(0,recoil-dt*6);
     px+=(tx-px)*Math.min(1,dt*14);
@@ -2013,18 +2015,18 @@ const STURM=(()=>{
     const newS=[];
     for(const s of sol){if(s.hp<=0)continue;if(!s.hold){const lim=FRONT-(s.id%11)*.5;if(s.z<lim||s.eng)s.z=s.eng?s.z+5.6*dt:Math.min(lim,s.z+5.6*dt)}s.hold=false;if(s.vx){s.x+=s.vx*dt;s.vx*=Math.exp(-3*dt);if(Math.abs(s.vx)<.05)s.vx=0;s.x=Math.max(-RW+.35,Math.min(RW-.35,s.x))}if(s.cd>0)s.cd-=dt;
       if(s.g<GZ.length){const gz=GZ[s.g],w=gates.find(q=>q.z===gz&&q.wall&&q.wall.hp>0&&s.x>=q.x0&&s.x<=q.x1);
-        if(w&&s.z>=w.wall.z-.85){w.wall.hp-=s.atk;s.hp=0;if(w.wall.hp<=0)breakWall(w);continue}
+        if(w&&s.z>=w.wall.z-.85){w.wall.hp-=s.atk*cnt(s);s.hp=0;if(w.wall.hp<=0)breakWall(w);continue}
         if(s.z>=gz){s.g++;const q=gates.find(q=>q.z===gz&&s.x>=q.x0&&s.x<=q.x1);
-          if(q){if(q.t==='mul'){for(let i=1;i<q.v;i++){const a=Math.random()*Math.PI*2,r=.35+Math.sqrt(Math.random())*Math.min(2.2,.5+q.v*.12);newS.push([s.x+Math.cos(a)*r,s.z-Math.abs(Math.sin(a))*r*.7,s.g,Math.cos(a)*2.2])}}
-            else if(q.t==='div'){if(Math.random()<1-1/q.v){s.hp=0;continue}}
+          if(q){if(q.t==='mul'){for(let i=1;i<q.v;i++){const a=Math.random()*Math.PI*2,r=.35+Math.sqrt(Math.random())*Math.min(2.2,.5+q.v*.12);newS.push([s.x+Math.cos(a)*r,s.z-Math.abs(Math.sin(a))*r*.7,s.g,Math.cos(a)*2.2,cnt(s)])}}
+            else if(q.t==='div'){const c=cnt(s);if(c>1){const k=Math.round(c/q.v);if(k<1){s.hp=0;continue}s.hp=s.u*k}else if(Math.random()<1-1/q.v){s.hp=0;continue}}
             else if(q.t==='add'&&q.cd<=0){for(let i=0;i<q.v;i++)newS.push([s.x+(Math.random()-.5)*1.6,s.z-Math.random()*1.4,s.g]);q.cd=4;q.lb.set('⏳')}
-            else if(q.t==='sub'&&q.cd<=0){s.hp=0;if(--q.left<=0){q.cd=4;q.lb.set('⏳')}else q.lb.set('−'+q.left);continue}}}}
+            else if(q.t==='sub'&&q.cd<=0){const c=cnt(s);s.hp=c>1?s.hp-s.u:0;if(--q.left<=0){q.cd=4;q.lb.set('⏳')}else q.lb.set('−'+q.left);if(s.hp<=0)continue}}}}
       const free=s.g>=GZ.length;let best=null,bd=1e9;
       near(s.z+3,e=>{const dz=e.z-s.z,dx=e.x-s.x;if(dz>-1&&dz<(free?14:4)&&Math.abs(dx)<(free?6:1.4)){const d=dz*dz+dx*dx;if(d<bd){bd=d;best=e}}});
       if(!best&&free)for(const e of ene){const dz=e.z-s.z;if(dz>-1&&dz<30){const d=dz*dz+(e.x-s.x)**2;if(d<bd){bd=d;best=e}}}
       s.eng=!!(best&&best.z-s.z<3);if(best){const dx=best.x-s.x;s.x+=Math.sign(dx)*Math.min(Math.abs(dx),4*dt)}
-      near(s.z,e=>{if(e.hp<=0)return;const r=.3+ER[e.type];if(Math.abs(e.z-s.z)<r&&Math.abs(e.x-s.x)<r){s.hold=true;e.hold=true;if(s.cd<=0){e.hp-=s.atk;s.hp-=e.atk;s.cd=.3;if(e.hp<=0)kill(e)}return s.hp<=0}})}
-    for(const[x,z,gg,vx]of newS)addSol(x,z,gg,vx);
+      near(s.z,e=>{if(e.hp<=0)return;const r=.3+ER[e.type];if(Math.abs(e.z-s.z)<r&&Math.abs(e.x-s.x)<r){s.hold=true;e.hold=true;if(s.cd<=0){e.hp-=s.atk*cnt(s);s.hp-=e.atk;s.cd=.3;if(e.hp<=0)kill(e)}return s.hp<=0}})}
+    for(const[x,z,gg,vx,w]of newS)addSol(x,z,gg,vx,w);
     sol=sol.filter(s=>s.hp>0&&s.z<RL+4);sep(sol,.6,dt);
     const sg=new Map();for(const s of sol){const k=Math.floor(s.z/2);let a=sg.get(k);if(!a)sg.set(k,a=[]);a.push(s)}
     for(const e of ene){if(e.hp<=0)continue;if(!e.hold)e.z-=e.spd*dt;
@@ -2038,7 +2040,12 @@ const STURM=(()=>{
   function kill(e){kills++;const c=e.type?DROP[e.type]:(Math.random()<.3?1:0);S.coins+=c;runCoins+=c;if(e.type)shake=Math.min(1,shake+.4)}
   /* ---------- Zeichnen ---------- */
   const D=()=>draw.d||(draw.d=new T.Object3D());
-  function draw(){if(!ok3d)return;const d=D();let nb=0,nr=0,nx=0,ns=0;
+  const fmtN=n=>n<1e4?String(n):n<1e6?(n/1e3).toFixed(n<1e5?1:0).replace('.',',')+' Tsd.':n<1e9?(n/1e6).toFixed(1).replace('.',',')+' Mio.':(n/1e9).toFixed(1).replace('.',',')+' Mrd.';
+  function grow(){const n=Math.max(capB*2,sol.length+256);
+    const nb=new T.InstancedMesh(meshB.geometry,meshB.material,n),ns=new T.InstancedMesh(meshSh.geometry,meshSh.material,n+MAXE+MAXBOSS);
+    for(const[o,m]of[[meshB,nb],[meshSh,ns]]){m.instanceMatrix.setUsage(T.DynamicDrawUsage);m.count=0;m.frustumCulled=false;m.renderOrder=o.renderOrder;scene.remove(o);o.dispose();scene.add(m)}
+    meshB=nb;meshSh=ns;capB=n}
+  function draw(){if(!ok3d)return;if(sol.length>capB)grow();const d=D();let nb=0,nr=0,nx=0,ns=0;
     for(const s of sol){const bob=Math.abs(Math.sin(t*11+s.id))*.08;d.position.set(s.x,bob,s.z);d.rotation.set(0,0,Math.sin(t*11+s.id)*.1);d.scale.setScalar(1);d.updateMatrix();meshB.setMatrixAt(nb++,d.matrix);
       d.position.set(s.x,.02,s.z);d.rotation.set(-Math.PI/2,0,0);d.updateMatrix();meshSh.setMatrixAt(ns++,d.matrix)}
     let bi=0;
@@ -2057,7 +2064,7 @@ const STURM=(()=>{
   function loop(now){raf=requestAnimationFrame(loop);const dt=Math.min(.05,(now-(last||now))/1000);last=now;if(dt>0)fps=fps*.95+(1/dt)*.05;
     if(mode==='play'){update(dt);hud()}else t+=dt;draw()}
   let hudT=0;function hud(){const n=performance.now();if(n-hudT<120&&mode==='play')return;hudT=n;
-    $('#st-wave').textContent='⏱ '+fmtT(runT);$('#st-kills').textContent=kills+' 💀';$('#st-coins').textContent=S.coins+' 🪙';$('#st-army').textContent=sol.length+' 🪖';
+    $('#st-wave').textContent='⏱ '+fmtT(runT);$('#st-kills').textContent=kills+' 💀';$('#st-coins').textContent=S.coins+' 🪙';$('#st-army').textContent=fmtN(army())+' 🪖';
     $('#st-hp').style.width=Math.max(0,hp/BASEHP*100)+'%';$('#st-hpt').textContent=Math.max(0,hp)+' / '+BASEHP;upbar()}
   const UPN={rate:'Tempo',per:'Mehr Soldaten',str:'Stärke'};let upSig='';
   function upbar(){const bar=$('#st-upbar');if(!bar)return;const sig=S.coins+'|'+S.up.rate+S.up.per+S.up.str;if(sig===upSig)return;upSig=sig;
@@ -2067,8 +2074,8 @@ const STURM=(()=>{
       b.querySelector('small').textContent='Stufe '+l+(mx?'':' → '+(l+1));b.querySelector('em').textContent=mx?'MAX':c+' 🪙'}}
   function buy(k){const u=UPG.find(x=>x.k===k),l=S.up[k],c=u.cost(l);if(l>=u.max)return toast(u.name+' ist schon auf Maximum');if(S.coins<c)return toast('Dir fehlen noch '+(c-S.coins)+' 🪙');
     S.coins-=c;S.up[k]++;save();upSig='';hudT=0;hud();const b=$('#st-upbar [data-ub="'+k+'"]');if(b){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}}
-  function gameOver(){mode='over';const rec=runT>S.bestT;if(rec){S.bestT=Math.floor(runT);S.bestK=kills}save();hudT=0;hud();
-    showPanel(`<h2>${rec?'🏆 Neuer Rekord!':'Durchgebrochen!'}</h2><p class="st-big">⏱ ${fmtT(runT)}</p><p>${kills} Gegner besiegt · +${runCoins} 🪙</p><p class="hint">Rekord: ${fmtT(S.bestT)} überlebt (${S.bestK} Gegner)</p>
+  function gameOver(){mode='over';const rec=runT>S.bestT;if(rec){S.bestT=Math.floor(runT);S.bestK=kills}S.coins=0;S.up={rate:0,per:0,str:0};upSig='';save();hudT=0;hud();
+    showPanel(`<h2>${rec?'🏆 Neuer Rekord!':'Durchgebrochen!'}</h2><p class="st-big">⏱ ${fmtT(runT)}</p><p>${kills} Gegner besiegt · ${runCoins} 🪙 gesammelt</p><p class="hint">Münzen und Upgrades sind jetzt wieder auf null.</p><p class="hint">Rekord: ${fmtT(S.bestT)} überlebt (${S.bestK} Gegner)</p>
       <div class="st-btns"><button class="p" data-st="play">Nochmal</button><button data-st="menu">Menü</button></div>`)}
   function showPanel(html){const p=$('#st-panel');if(!html){p.hidden=true;p.innerHTML='';return}p.innerHTML='<div class="st-card">'+html+'</div>';p.hidden=false}
   function menu(){mode='menu';sol=[];ene=[];debris=[];runT=0;rollGates();hudT=0;hud();
