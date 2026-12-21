@@ -406,6 +406,7 @@ header.top .back{width:44px;padding:0;font-size:20px}
 #drawer.open .shade{opacity:1}
 #drawer nav{position:absolute;top:0;bottom:0;left:0;width:min(300px,85vw);background:var(--bg2);border-right:2px solid var(--vio);padding:16px;display:flex;flex-direction:column;gap:6px;transform:translateX(-100%);transition:transform .2s;box-shadow:4px 0 30px #8b7bff44}
 #drawer.open nav{transform:none}
+#drawer nav{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(32px + env(safe-area-inset-bottom))}#drawer nav>*{flex-shrink:0}#drawer nav .dclose{color:var(--mute);font-size:15px;min-height:40px}
 #drawer nav h2{font-size:13px;color:var(--mute);margin:16px 8px 4px;letter-spacing:.04em}
 #drawer nav button,#drawer nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;border:0;background:none;font-size:17px;text-align:left;color:var(--ink);text-decoration:none;font-weight:600}
 #drawer nav button[aria-current=true]{background:var(--bg3);color:var(--cyan)}
@@ -547,7 +548,7 @@ body.hasbar #toast{bottom:calc(76px + env(safe-area-inset-bottom))}
   <button data-tab="inbox" aria-label="Nachrichten"><svg viewBox="0 0 24 24"><path class="o" d="M21.5 2.5 2.8 9.6l7.4 3.3 3.3 7.4z"/><path class="l" d="m10.2 12.9 6.4-5.5"/></svg><em class="sbadge tb" hidden></em></button>
   <button data-tab="me" aria-label="Profil"><span id="tb-av"></span></button>
 </nav>
-<div id="drawer" aria-hidden="true"><div class="shade"></div><nav>
+<div id="drawer" aria-hidden="true"><div class="shade"></div><nav><button class="dclose" aria-label="Menü schließen" onclick="document.querySelector('#drawer .shade').click()">✕ Menü schließen</button>
   <button data-go="start">⌂ A4cade Start</button>
   <h2>OFFLINE</h2>
   <button data-go="2048">2048</button>
