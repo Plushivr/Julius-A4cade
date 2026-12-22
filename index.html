@@ -72,7 +72,7 @@ html.fx .game:not([disabled]):hover::after{opacity:1}
 html.fx .game .ic{animation:orbit 5s ease-in-out infinite;animation-delay:calc(var(--d,0ms) * 3)}
 @keyframes orbit{25%{transform:translate(2px,-4px) rotate(-4deg)}75%{transform:translate(-2px,-2px) rotate(3deg)}}
 html.fx h2.sec{position:relative}html.fx h2.sec::after{content:"";position:absolute;left:0;bottom:-7px;height:2px;width:40px;border-radius:2px;background:linear-gradient(90deg,#ffb15a,#a58bff);box-shadow:0 0 10px #ff8a3d;animation:line 3s ease-in-out infinite alternate}
-@keyframes line{to{width:120px}}
+@keyframes line{to{transform:scaleX(3)}}html.fx h2.sec::after{transform-origin:left}
 html.fx button{transition:transform .14s,background .2s,box-shadow .2s,border-color .2s}html.fx button:not(:disabled):active{transform:scale(.95)}
 html.fx button.p{position:relative;overflow:hidden}
 html.fx button.p::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff70 50%,transparent 65%);transform:translateX(-120%);animation:btnshine 4.5s ease-in-out infinite;pointer-events:none}
@@ -96,6 +96,11 @@ html.fx .bhspace{height:clamp(240px,44vh,520px)}html.fx #start h2.sec:first-of-t
 @media(min-width:900px) and (orientation:landscape){#start{padding-left:4vw;padding-right:4vw}}
 
 
+
+/* Kein Weichzeichnen über dem bewegten Hintergrund: das bremst iPads aus */
+html.fx *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#bh{will-change:transform;transform:translateZ(0)}
+html.fx header.top,html.fx #tabbar{background:rgba(5,4,12,.93)!important}
 /* ---------- Einheitliche Bedienelemente im Space-Look ---------- */
 ::selection{background:#ff7a2f66;color:#fff}
 *{scrollbar-color:#ff9a4a55 transparent}
@@ -131,7 +136,32 @@ input[type=checkbox],input[type=range]{accent-color:#ff8a3d}
 #b48 .cell{background:rgba(255,255,255,.06)!important}
 #board,.board{box-shadow:0 0 0 2px #ffb15a,0 0 34px #ff7a2f40,0 20px 50px #000b!important}
 .sq.l{background:#ecdfcb!important}.sq.d{background:#9a6644!important}
-.sq.last{background-image:linear-gradient(#ffd27a66,#ffd27a66)}
+.sq.last.l{background:#f7dc6a!important}.sq.last.d{background:#dba52c!important}.sq.sel.l,.sq.sel.d{background:#ffcf4a!important;box-shadow:none!important}
+.sq.l .co{color:#9a6644!important;opacity:1}.sq.d .co{color:#ecdfcb!important;opacity:1}
+#board,.board{container-type:inline-size}@supports(width:1cqw){#board .sq,.board .sq{font-size:10.6cqw}}
+.brow{display:flex;gap:6px}.brow #board{flex:1;min-width:0}
+.pl{display:flex;flex-direction:column;min-width:0;gap:1px;font-weight:700}.cap{min-height:18px;font-size:16px;line-height:18px;font-family:"Apple Symbols","Segoe UI Symbol","DejaVu Sans",sans-serif;display:flex;align-items:center;flex-wrap:wrap}
+.cap .cp{font-style:normal;letter-spacing:-.28em;margin-right:.42em}.cap .cp.w{color:#fff}.cap .cp.b{color:#0b0912;text-shadow:0 0 1px #fff,0 0 1px #fff,0 0 2px #fff}.cap em{font:700 13px -apple-system,sans-serif;color:var(--mute)}
+.mlist{grid-template-columns:auto 1fr 1fr!important;gap:2px 6px!important;align-items:center}.mlist .mn{color:var(--mute);font-size:13px;min-width:1.8em}.mlist button{min-height:32px;padding:2px 9px;text-align:left;justify-content:flex-start;border:0;background:transparent;border-radius:7px;font-weight:700;font-size:15px}.mlist button.on{background:#ffb15a3d;box-shadow:inset 0 0 0 1px #ffb15a}
+.anav{margin:10px 0}.anav[hidden]{display:none}
+.promo.col{display:block;background:rgba(1,1,4,.35)!important;-webkit-backdrop-filter:none;backdrop-filter:none}.promo.col>div{position:fixed;padding:0;border-radius:8px;overflow:hidden;box-shadow:0 0 0 2px #ffb15a,0 14px 40px #000c!important;border:0!important;background:#f4ead9!important}.promo.col>div>span{display:none}.promo.col .pp{flex-direction:column;gap:0;margin:0}.promo.col .pp button{border-radius:0;border:0;padding:0;min-height:0;line-height:1}
+.pp button.pc.w{color:#fff!important;-webkit-text-stroke:1.5px #1a1530}.pp button.pc.b{color:#1a1530!important}.pp button:hover{background:#ffc98a!important}
+.gpanel{background:rgba(6,5,14,.66);border-radius:20px;border:1px solid #ffffff12}
+html:not(.fx) body:not(:has(#start:not([hidden]))),html.bh-fb body:not(:has(#start:not([hidden]))){background:linear-gradient(#020205cc,#020205cc),#020205 var(--bhimg,url(bh/bh2k.webp)) center 22%/cover no-repeat fixed}
+.dround{color:#ffc27a!important}.dp.fin{border-color:#ffb15a!important;box-shadow:0 0 14px #ff7a2f66!important}.dp.me{border-color:#ffffff66!important}.ctl button[aria-pressed=true]{background:var(--hot)!important;color:#1d0700!important}
+body:has(#gboard) #l-banner{display:none}body:has(#gboard) #l-res{margin-top:10px}#l-game .bwrap{width:min(94vw,calc(100dvh - 300px),640px)}
+.cap .cp{font-size:18px}
+/* Analyse */
+.anav button{padding:0 4px}.anav .pl2{white-space:nowrap;font-size:14px;flex:1.8}
+.evbar{width:26px;height:auto!important;margin:0!important;border-radius:6px!important;background:#1c1826!important;flex:none}.evbar i{left:0!important;right:0!important;top:auto!important;bottom:0;width:100%!important;background:#f7f2ea!important;transition:height .4s!important}.evbar.flip i{top:0!important;bottom:auto}
+.evbar span{top:auto!important;bottom:5px;transform:translateX(-50%)!important;mix-blend-mode:normal!important;font-size:10px!important}.evbar.up span{bottom:auto;top:5px!important}.evbar.dk span{color:#1c1826!important}
+.coach{display:flex;gap:12px;align-items:flex-start;background:#f7f0e4;color:#1d1626;border-radius:14px;padding:12px 14px;margin-bottom:12px;position:relative}.coach .ci{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 17px -apple-system,sans-serif;flex:none}.coach .ct{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;font-size:14.5px;line-height:1.35}.coach .ct b{font-size:16px}.coach .ev{font:800 13px -apple-system,sans-serif;border-radius:6px;padding:4px 8px;background:#fff;border:1px solid #0002}.coach .ev.bl{background:#1c1826;color:#fff}
+.agraph{display:block;width:100%;height:92px;border-radius:10px;background:#2a2536;cursor:pointer;margin-bottom:12px;touch-action:none}
+.atbl{display:grid;grid-template-columns:1fr auto 34px auto;gap:7px 12px;align-items:center;margin-bottom:14px;font-variant-numeric:tabular-nums}.atbl .lb{font-weight:600;font-size:14.5px}.atbl .nm{font-weight:800;text-align:center;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}.atbl .v{text-align:center;font-weight:800;min-width:56px}.atbl .ic{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:#fff;font:800 12px -apple-system,sans-serif;justify-self:center}
+.atbl .ac{border-radius:8px;padding:8px 6px;font-size:20px;background:#f7f2ea;color:#1c1826}.atbl .ac.bl{background:#3a3448;color:#fff}.atbl hr{grid-column:1/-1;width:100%;border:0;border-top:1px solid #ffffff1a;margin:2px 0}.atbl .ph{justify-self:center}
+.aline{font-size:13.5px;color:var(--mute);margin:-4px 0 10px;overflow-wrap:anywhere}.aline b{color:#8fe3b0}.aopen{font-size:13.5px;color:#ffc27a;margin:0 0 10px;font-weight:600}
+.am i{width:20px;min-width:20px!important;height:20px!important;padding:0!important}.anav .pl2{flex:1.4}
+@media(max-width:900px){#ana .amoves{max-height:180px}}
 h3{color:#fff3e4}.hint{color:var(--mute)}
 </style>
 </head>
@@ -211,7 +241,7 @@ header.top .back{width:44px;padding:0;font-size:20px}
 
 #board{position:relative}
 #board .arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
-.abadge{position:absolute;top:2px;right:2px;min-width:22px;height:22px;padding:0 4px;border-radius:11px;color:#fff;font:800 12px/22px -apple-system,sans-serif;text-align:center;z-index:4;box-shadow:0 1px 3px #0007;pointer-events:none}
+.abadge{position:absolute;transform:translate(-72%,-28%);width:26px;height:26px;padding:0;border-radius:50%;color:#fff;font:800 13px/26px -apple-system,sans-serif;text-align:center;z-index:4;box-shadow:0 1px 3px #0007;pointer-events:none}
 .evbar{position:relative;height:22px;border-radius:8px;background:#1a1530;overflow:hidden;margin:6px 0;border:1px solid var(--line)}.evbar[hidden]{display:none}
 .evbar i{position:absolute;left:0;top:0;bottom:0;background:#f4f1ff;transition:width .35s}.evbar.flip i{left:auto;right:0}
 .evbar span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 12px/1 -apple-system,sans-serif;color:#fff;mix-blend-mode:difference}
@@ -266,10 +296,9 @@ header.top .back{width:44px;padding:0;font-size:20px}
   <header class="top"><button class="menu" aria-label="Menü öffnen">☰</button><button class="back" aria-label="Zurück zur Übersicht">←</button><h1>Schach</h1></header>
   <div class="ch">
     <div class="bwrap">
-      <div class="clock" id="clkT"><span id="nameT">Computer</span><b id="timeT">–</b></div>
-      <div id="evbar" class="evbar" hidden><i></i><span></span></div>
-      <div id="board" role="grid" aria-label="Schachbrett"></div>
-      <div class="clock" id="clkB"><span id="nameB">Du</span><b id="timeB">–</b></div>
+      <div class="clock" id="clkT"><span class="pl"><span id="nameT">Computer</span><small class="cap" id="capT"></small></span><b id="timeT">–</b></div>
+      <div class="brow"><div id="evbar" class="evbar" hidden><i></i><span></span></div><div id="board" role="grid" aria-label="Schachbrett"></div></div>
+      <div class="clock" id="clkB"><span class="pl"><span id="nameB">Du</span><small class="cap" id="capB"></small></span><b id="timeB">–</b></div>
     </div>
     <div>
       <div class="panel" id="setup">
@@ -285,6 +314,7 @@ header.top .back{width:44px;padding:0;font-size:20px}
       <div class="panel" id="play" hidden>
         <div id="status"></div>
         <div id="moves" class="mlist"></div>
+        <div class="anav" id="c-nav" hidden></div>
         <div class="row">
           <button id="c-undo">↶ Zug zurück</button>
           <button id="c-flip">⇅ Drehen</button>
@@ -294,10 +324,9 @@ header.top .back{width:44px;padding:0;font-size:20px}
         <button id="c-ana" class="anabtn" hidden>🔍 Partie analysieren</button>
         <p class="hint">Figur antippen, dann das Zielfeld – oder die Figur ziehen. Punkte zeigen, wohin sie ziehen kann.</p>
       </div>
-      <div class="panel" id="ana" hidden><div class="ahead"><h3>Partie-Analyse</h3><button id="a-close">← Zurück</button></div><div id="a-body"></div></div>
+      <div class="panel" id="ana" hidden><div class="ahead"><h3>Partie-Analyse</h3><button id="a-flip" aria-label="Brett drehen">⇅</button><button id="a-close">✕ Schließen</button></div><div id="a-body"></div></div>
     </div>
   </div>
-  <div class="promo" id="promo" hidden><div>Umwandeln in:<div class="pp" id="pp"></div></div></div>
 </section>
 
 
@@ -374,7 +403,10 @@ header.top .back{width:44px;padding:0;font-size:20px}
 .words button:disabled,.grid10 button:disabled,.ttt button:disabled,.c4 button:disabled{opacity:1;cursor:default}
 .words{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:900px;margin:0 auto}
 .words button{min-height:64px;padding:4px;font-size:clamp(11px,2.3vw,17px);font-weight:800;border-radius:10px;background:#efe6d2;color:#2b2416;border:3px solid transparent;overflow-wrap:anywhere;text-transform:uppercase}
-.words .k-red{border-color:#ff4d6d}.words .k-blue{border-color:#4d8bff}.words .k-n{border-color:#bfae8a}.words .k-x{border-color:#111;box-shadow:inset 0 0 0 3px #fff}
+.words .k-red,.wleg .k-red{background:#c9304c;border-color:#ff8da1;color:#fff}.words .k-blue,.wleg .k-blue{background:#2a5fd0;border-color:#9dc0ff;color:#fff}.words .k-n,.wleg .k-n{background:#d8c9a5;border-color:#efe6d2;color:#2b2416}
+.words .k-x,.wleg .k-x{background:#000;border-color:#fff;color:#fff}.words .k-x{box-shadow:0 0 0 3px #ff3b2f,0 0 22px #ff3b2f}.words .k-x i{font-style:normal;display:block;font-size:1.3em;line-height:1}
+.words .done{opacity:.42!important;text-decoration:line-through;filter:saturate(.8)}
+.wleg{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:12px 0 0}.wleg span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;border:1px solid}
 .words .r-red{background:#ff4d6d;color:#fff}.words .r-blue{background:#4d8bff;color:#fff}.words .r-n{background:#bfae8a;color:#2b2416}.words .r-x{background:#111;color:#fff}
 .words .pend{outline:4px solid var(--yel)}
 .wbar{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:10px;font-weight:800}
@@ -412,6 +444,21 @@ header.top .back{width:44px;padding:0;font-size:20px}
 .dcard .da i{color:var(--mute);font-weight:500}
 .dcard .dauthor{font-size:13px;color:var(--mute);font-weight:600}
 .dcards.reveal .dcard{opacity:1}
+.dumm.wide{max-width:1180px}.dcard{font:inherit;color:var(--ink);background:rgba(10,8,20,.72)!important;border:1px solid #ffffff1f!important;gap:8px;white-space:normal}.dcard:disabled{opacity:1}
+.dcard:not(:disabled):is(button){border-color:#ffb15a66!important}.dcard.picked{border-color:#ffb15a!important;box-shadow:0 0 0 2px #ffb15a,0 0 26px #ff7a2f66}.dcard.loser{border-color:#e0413a!important;box-shadow:0 0 0 2px #e0413a,0 0 26px #e0413a66}
+.dhead{display:flex;justify-content:space-between;gap:8px;align-items:center;padding-bottom:8px;border-bottom:1px solid #ffffff17}.dhead b{font-size:18px;color:#ffe2c0;overflow-wrap:anywhere}.dhead span{font-size:13px;white-space:nowrap}
+.dqa{display:flex;flex-direction:column;gap:6px}.dqa+.dqa{border-top:1px dashed #ffffff22;padding-top:10px}.dqa em,.dscr em{font-style:normal;font-size:12px;letter-spacing:.06em;color:#ffb15a;font-weight:700}
+.dqa p{margin:0;font-size:15px;line-height:1.35;overflow-wrap:anywhere}.dqa small{display:block;font-size:12px;color:var(--mute);font-weight:600}.dqa .an{font-size:18px;font-weight:800}.dqa .an small{font-weight:600}.dqa i{color:var(--mute);font-weight:500}.dqa .so{color:#8fe3b0}
+.dfoot{font-weight:800;color:#ffc27a;font-size:14px}.dcards.duo{grid-template-columns:1fr 1fr;max-width:860px}.dyou{color:#ffe2c0!important;font-weight:700}
+.dwait{text-align:center;padding:14px 0}.dwait b{font-size:22px}.dwait p{color:var(--mute);margin:6px auto 0;max-width:420px}
+.dorb{display:block;width:74px;height:74px;margin:0 auto 14px;border-radius:50%;background:#000;box-shadow:0 0 0 3px #ffd9a8,0 0 24px 6px #ff7a2f,0 0 60px 10px #ff7a2f55;animation:dorb 1.8s ease-in-out infinite alternate}@keyframes dorb{to{box-shadow:0 0 0 3px #fff1dc,0 0 34px 10px #ff9a4a,0 0 80px 18px #ff7a2f77}}
+.dsplit{display:grid;gap:12px;grid-template-columns:1fr 1fr}.dsplit.n5{grid-template-columns:repeat(3,1fr)}
+.dscr{border:2px solid #ffffff24;border-radius:18px;background:#05040c;overflow:hidden;display:flex;flex-direction:column;min-height:190px}.dscr.on{border-color:#ffb15a;box-shadow:0 0 28px #ff7a2f55}
+.dshead{display:flex;justify-content:space-between;gap:6px;padding:7px 11px;background:#ffffff0f;font-size:13px}.dshead b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dsbody{flex:1;padding:12px;display:flex;flex-direction:column;justify-content:center;gap:8px;text-align:center}.sq1{font-weight:800;font-size:clamp(14px,2vw,18px);line-height:1.3}
+.sinp{min-height:46px;border-radius:12px;border:1px solid #ffffff2b;background:#0d0a1a;padding:10px;text-align:left;font-size:15px;overflow-wrap:anywhere;white-space:pre-wrap}.sinp .cur{display:inline-block;width:2px;height:1.1em;background:#ffb15a;vertical-align:text-bottom;margin-left:1px;animation:dcur 1s steps(2) infinite}@keyframes dcur{50%{opacity:0}}
+.sbtn{border-radius:10px;padding:8px;font-size:13px;font-weight:800;background:var(--hot);color:#1d0700;opacity:.8}.swait{color:var(--mute);font-weight:700}.sdone small{display:block;color:var(--mute);font-size:12px}.sdone b{overflow-wrap:anywhere}
+@media(max-width:700px){.dsplit.n5{grid-template-columns:1fr 1fr}.dcards.duo{gap:8px}.dcards.duo .dcard{padding:10px}.dcards.duo .dqa p{font-size:13.5px}.dcards.duo .dqa .an{font-size:15px}}
 </style>
 <section class="view" id="vonline" hidden>
   <header class="top"><button class="menu" aria-label="Menü öffnen">☰</button><button class="back" aria-label="Zurück">←</button><h1>Online Games</h1><span class="conn" title="Verbindung zum Server"></span></header>
@@ -480,7 +527,9 @@ header.top .back{width:44px;padding:0;font-size:20px}
   <div id="ch-comp" class="chcomp" hidden><button id="ch-stkbtn" aria-label="Sticker">🖼️</button><textarea id="ch-text" rows="1" maxlength="1000" placeholder="Nachricht …"></textarea><button id="ch-send" class="p" aria-label="Senden">➤</button></div>
 </section>
 <section class="view" id="vdiag" hidden>
-  <header class="top"><button class="menu" aria-label="Menü öffnen">☰</button><button class="back" aria-label="Zurück">←</button><h1>Verbindungstest</h1><span class="conn" title="Verbindung zum Server"></span></header>
+  <header class="top"><button class="menu" aria-label="Menü öffnen">☰</button><button class="back" aria-label="Zurück">←</button><h1>Verbindung &amp; Mikrofon</h1><span class="conn" title="Verbindung zum Server"></span></header>
+  <div class="lob" style="padding-bottom:0"><div class="card" id="mic" style="margin:0"><h3>🎙️ Mikrofon-Test</h3><p class="hint" id="mic-t" style="margin:0 0 10px">Prüft, ob dein Gerät für das Synchronsprecher-Spiel aufnehmen darf. Die Aufnahme bleibt auf deinem Gerät und wird nicht gesendet.</p>
+    <div class="aprog" style="margin-bottom:10px"><i id="mic-l" style="transition:none"></i></div><button class="p" id="mic-go" style="width:100%">3 Sekunden aufnehmen</button><audio id="mic-a" controls hidden style="width:100%;margin-top:12px"></audio></div></div>
   <div class="lob" id="dg-body"></div>
 </section>
 <section class="view" id="vkonto" hidden>
@@ -658,6 +707,7 @@ body.hasbar #toast{bottom:calc(76px + env(safe-area-inset-bottom))}
 #o-lvl{display:grid;grid-template-columns:repeat(3,1fr)}#o-lvl button{min-width:0;padding:0 4px}
 .uidc{flex:1;font-size:12px;background:var(--bg);padding:8px;border-radius:8px;overflow-wrap:anywhere;color:var(--mute)}
 </style>
+<div class="promo" id="promo" hidden><div><span>Umwandeln in:</span><div class="pp" id="pp"></div></div></div>
 <div id="invpop" hidden></div>
 <nav id="tabbar" aria-label="Hauptnavigation">
   <button data-tab="home" aria-label="Start"><svg viewBox="0 0 24 24"><path class="o" d="M3.5 10.2 12 3.2l8.5 7V20a1 1 0 0 1-1 1H15v-6.2H9V21H4.5a1 1 0 0 1-1-1z"/></svg></button>
@@ -678,7 +728,7 @@ body.hasbar #toast{bottom:calc(76px + env(safe-area-inset-bottom))}
   <button data-go="freunde">Freunde <em class="sbadge" hidden></em></button>
   <button data-go="suche">Leute suchen</button>
   <button data-go="einst">Einstellungen</button>
-  <button data-go="diagnose">Verbindungstest</button>
+  <button data-go="diagnose">Verbindungs- &amp; Mikrofon-Test</button>
   <h2>ANDERE SEITEN</h2>
   <a href="../Julius-Utilities/">← Julius Class Utilities</a>
 </nav></div>
@@ -1017,7 +1067,8 @@ function oldThink(fen,id,ms){const w=getWorker(),olvl={1:1,2:1,3:2,4:3,5:4,6:4}[
     w.addEventListener('message',h);w.addEventListener('error',err);w.postMessage({id,fen,lvl:olvl,ms})})}
 
 const sqName=(r,f)=>'abcdefgh'[f]+(8-r);
-function paintBoard(B,C,bottom,sel,targets){B.innerHTML='';const bd=C.board(),hist=C.history({verbose:true}),last=hist[hist.length-1];
+function paintBoard(B,C,bottom,sel,targets){const pv=B._pv||{},sg=C.fen()+bottom+sel+targets+C.history().length;if(B._sig===sg&&B.firstChild)return;B._sig=sg;B.innerHTML='';const bd=C.board(),hist=C.history({verbose:true}),last=hist[hist.length-1];
+  B._pv={n:hist.length,b:bottom,l:last};setTimeout(()=>slidePc(B,pv,hist.length,last,bottom),0);
   for(let i=0;i<8;i++)for(let j=0;j<8;j++){const r=bottom==='w'?i:7-i,f=bottom==='w'?j:7-j,name=sqName(r,f),p=bd[r][f];
     const d=document.createElement('div');d.className='sq '+((r+f)%2?'d':'l');d.dataset.sq=name;d.setAttribute('role','gridcell');
     if(last&&(last.from===name||last.to===name))d.classList.add('last');
@@ -1029,11 +1080,43 @@ function paintBoard(B,C,bottom,sel,targets){B.innerHTML='';const bd=C.board(),hi
     if(j===7){const c=document.createElement('span');c.className='co r';c.textContent=8-r;d.appendChild(c)}
     if(i===7){const c=document.createElement('span');c.className='co f';c.textContent='abcdefgh'[f];d.appendChild(c)}
     B.appendChild(d)}}
-function renderBoard(){const bottom=flip?(me==='w'?'b':'w'):me;paintBoard($('#board'),C,bottom,sel,targets);
+/* Figur gleitet vom Start- zum Zielfeld */
+function slidePc(B,pv,n,last,bottom){if(B._noanim){B._noanim=false;return}if(pv.b!==bottom||Math.abs((pv.n??-9)-n)!==1)return;const fw=n>pv.n,m=fw?last:pv.l;if(!m)return;
+  const go=(from,to)=>{const s=B.querySelector(`[data-sq="${to}"]`),f=B.querySelector(`[data-sq="${from}"]`),p=s&&s.querySelector('.pc');if(!p||!f||!p.animate)return;const a=f.getBoundingClientRect(),b=s.getBoundingClientRect();s.style.overflow='visible';s.style.zIndex=5;
+    const an=p.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px)`},{transform:'none'}],{duration:170,easing:'ease-out'});an.onfinish=an.oncancel=()=>{s.style.overflow='';s.style.zIndex=''}};
+  fw?go(m.from,m.to):go(m.to,m.from);if(m.flags&&/[kq]/.test(m.flags)){const r=m.from[1],k=m.flags.includes('k'),a=(k?'h':'a')+r,b=(k?'f':'d')+r;fw?go(a,b):go(b,a)}}
+/* Geschlagene Figuren und Materialvorsprung */
+function capHtml(C,col){const st={p:8,n:2,b:2,r:2,q:1},v={p:1,n:3,b:3,r:5,q:9},cnt={w:{},b:{}};let d=0;C.board().flat().forEach(p=>{if(p&&p.type!=='k'){cnt[p.color][p.type]=(cnt[p.color][p.type]||0)+1;d+=(p.color===col?1:-1)*v[p.type]}});
+  const o=col==='w'?'b':'w';let s='';for(const t of['p','n','b','r','q']){const k=Math.max(0,st[t]-(cnt[o][t]||0));if(k)s+=`<i class="cp ${o}">${(GLYPH[t]+'\uFE0E').repeat(k)}</i>`}return s+(d>0?`<em>+${d}</em>`:'')}
+/* Zugliste zum Antippen */
+function movesHtml(h,cur){let s='';for(let i=0;i<h.length;i+=2){s+=`<span class="mn">${i/2+1}.</span>`;for(const k of[i,i+1])s+=h[k]?`<button data-ply="${k+1}" class="${cur===k+1?'on':''}">${deSAN(h[k])}</button>`:'<span></span>'}return s}
+function scrollMove(box){const o=box.querySelector('.on');if(o)box.scrollTop=o.offsetTop-box.offsetTop-box.clientHeight/2+20}
+const navHtml='<button data-nav="first" aria-label="Zum Anfang">⏮</button><button data-nav="prev" aria-label="Zug zurück">◀</button><button data-nav="next" aria-label="Zug vor">▶</button><button data-nav="last" aria-label="Zur aktuellen Stellung">⏭</button>';
+const navTo=(k,vp,n)=>{const c=vp==null?n:vp,x=k==='first'?0:k==='prev'?c-1:k==='next'?c+1:n;return x>=n?null:Math.max(0,x)};
+function atPly(C,k){const h=C.history({verbose:true}),g=new Chess(h.length?h[0].before:C.fen());for(let i=0;i<k;i++)g.move(h[i].san);return g}
+/* Bedienung für beide Bretter: antippen oder ziehen, inkl. Umwandlung */
+let dragJustEnded=false;
+function boardInput(B,api){let ds=null;const tg=s=>api.C().moves({square:s,verbose:true}).map(m=>m.to),mine=n=>{const p=api.C().get(n);return p&&p.color===api.col()?p:null};
+  const play=(from,to,drag)=>{const mv=api.C().moves({square:from,verbose:true}).filter(m=>m.to===to);if(!mv.length)return;if(drag)B._noanim=true;
+    if(mv.some(m=>m.promotion)){askPromo(api.col(),B,to).then(pr=>{if(pr&&api.can())api.move(from,to,pr);else{B._noanim=false;api.sel(null,[])}});return}api.move(from,to)};
+  B.addEventListener('click',e=>{if(dragJustEnded||!api.can())return;const d=e.target.closest('.sq');if(!d)return;const n=d.dataset.sq,[s,t]=api.get();
+    if(s&&t.includes(n))return play(s,n);if(mine(n)&&s!==n)api.sel(n,tg(n));else api.sel(null,[])});
+  B.addEventListener('pointerdown',e=>{if(!api.can()||e.button>0)return;const d=e.target.closest('.sq');if(!d)return;const p=mine(d.dataset.sq);if(!p)return;ds={from:d.dataset.sq,x:e.clientX,y:e.clientY,id:e.pointerId,on:false,fs:getComputedStyle(d).fontSize,p}});
+  const at=e=>{const t=document.elementFromPoint(e.clientX,e.clientY),s=t&&t.closest&&t.closest('.sq');return s&&B.contains(s)?s:null};
+  B.addEventListener('pointermove',e=>{if(!ds||e.pointerId!==ds.id)return;
+    if(!ds.on){if(Math.hypot(e.clientX-ds.x,e.clientY-ds.y)<7)return;ds.on=true;try{B.setPointerCapture(e.pointerId)}catch(_){}api.sel(ds.from,tg(ds.from));ds.g=document.createElement('span');ds.g.className='dragpc pc '+ds.p.color;ds.g.style.fontSize=ds.fs;ds.g.textContent=GLYPH[ds.p.type]+'\uFE0E';document.body.appendChild(ds.g)}
+    e.preventDefault();ds.g.style.left=e.clientX+'px';ds.g.style.top=e.clientY+'px';const f=B.querySelector(`[data-sq="${ds.from}"]`);if(f)f.classList.add('dragfrom');
+    const s=at(e);B.querySelectorAll('.sq.over').forEach(x=>x.classList.remove('over'));if(s&&api.get()[1].includes(s.dataset.sq))s.classList.add('over')});
+  const end=e=>{if(!ds||e.pointerId!==ds.id)return;const s=ds;ds=null;if(!s.on)return;dragJustEnded=true;setTimeout(()=>dragJustEnded=false,60);s.g.remove();B.querySelectorAll('.dragfrom,.over').forEach(x=>x.classList.remove('dragfrom','over'));const q=at(e),to=q&&q.dataset.sq;
+    if(e.type==='pointerup'&&api.can()&&to&&to!==s.from&&tg(s.from).includes(to)){play(s.from,to,true);return}if(to===s.from)api.sel(s.from,tg(s.from));else api.sel(null,[])};
+  B.addEventListener('pointerup',end);B.addEventListener('pointercancel',end);B.style.touchAction='none'}
+let vPly=null;$('#c-nav').innerHTML=navHtml;
+function renderBoard(){const bottom=flip?(me==='w'?'b':'w'):me;const VC=vPly==null?C:atPly(C,vPly);paintBoard($('#board'),VC,bottom,vPly==null?sel:null,vPly==null?targets:[]);
   const top=bottom==='w'?'b':'w';
   $('#nameT').textContent=top===me?'Du':'Computer';$('#nameB').textContent=bottom===me?'Du':'Computer';
-  $('#clkT').dataset.c=top;$('#clkB').dataset.c=bottom;renderClock();renderMoves();renderStatus()}
-function renderMoves(){const h=C.history();let s='';for(let i=0;i<h.length;i+=2)s+=`<span>${i/2+1}.</span><span>${deSAN(h[i])}</span><span>${deSAN(h[i+1]||'')}</span>`;const m=$('#moves');m.innerHTML=s;m.scrollTop=m.scrollHeight}
+  $('#capT').innerHTML=capHtml(VC,top);$('#capB').innerHTML=capHtml(VC,bottom);$('#clkT').dataset.c=top;$('#clkB').dataset.c=bottom;renderClock();renderMoves();renderStatus()}
+function renderMoves(){const l=C.history(),m=$('#moves');m.innerHTML=movesHtml(l,vPly==null?l.length:vPly);scrollMove(m);const n=$('#c-nav');n.hidden=!l.length;n.querySelectorAll('button').forEach((b,i)=>b.disabled=i<2?(vPly==null?!l.length:vPly===0):vPly==null)}
+$('#play').addEventListener('click',e=>{const b=e.target.closest('[data-ply],[data-nav]');if(!b)return;const n=C.history().length;vPly=b.dataset.ply?(+b.dataset.ply>=n?null:+b.dataset.ply):navTo(b.dataset.nav,vPly,n);renderBoard()});
 const fmt=ms=>{ms=Math.max(0,ms);const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function renderClock(){for(const id of['#clkT','#clkB']){const el=$(id),c=el.dataset.c;el.classList.toggle('on',running&&!over&&C.turn()===c);
   const t=clock?clock[c]:null;el.querySelector('b').textContent=t==null?'–':fmt(t);el.classList.toggle('low',t!=null&&t<20000)}}
@@ -1047,7 +1130,7 @@ function saveChess(){store('arc.chess.game',running?{pgn:C.pgn(),me,lvl,clock,ov
 function startClock(){stopClock();if(!clock)return;lastTick=performance.now();tick=setInterval(()=>{const now=performance.now(),dt=now-lastTick;lastTick=now;
   if(!running||over||$('#vschach').hidden)return;const c=C.turn();clock[c]-=dt;if(clock[c]<=0){clock[c]=0;over=c===me?'Zeit abgelaufen – der Computer gewinnt.':'Zeit abgelaufen – du gewinnst! 🎉';stopClock();thinking=false;renderStatus();saveChess()}renderClock()},200)}
 function stopClock(){clearInterval(tick);tick=null}
-function doMove(m){try{C.move(m)}catch(e){return false}sel=null;targets=[];checkOver();saveChess();renderBoard();if(!over&&C.turn()!==me)engineMove();return true}
+function doMove(m){try{C.move(m)}catch(e){return false}vPly=null;sel=null;targets=[];checkOver();saveChess();renderBoard();if(!over&&C.turn()!==me)engineMove();return true}
 /* Bedenkzeit wie bei Bots auf chess.com: schnell bei Eröffnung, erzwungenen Zügen und Zurückschlagen,
    länger in komplizierten Stellungen, und mit Uhr passend zur Restzeit */
 function planTime(){const ms=C.moves({verbose:true}),hist=C.history({verbose:true}),n=hist.length,last=hist[n-1],r=Math.random();
@@ -1066,38 +1149,17 @@ async function engineMove(){thinking=true;renderStatus();const id=++reqId,fen=C.
     const rest=plan-(performance.now()-t0);if(rest>0)await wait(rest);
     if(id!==reqId||over||C.fen()!==fen)return;thinking=false;if(res)doMove({from:res.from,to:res.to,promotion:res.promotion||'q'})}
   catch(e){thinking=false;toast('Computer-Fehler: '+e.message);renderStatus()}}
-$('#board').addEventListener('click',e=>{if(anaOn||dragJustEnded)return;const d=e.target.closest('.sq');if(!d||!running||over||thinking||C.turn()!==me)return;const name=d.dataset.sq,p=C.get(name);
-  if(sel&&targets.includes(name)){const mv=C.moves({square:sel,verbose:true}).filter(m=>m.to===name);
-    if(mv.some(m=>m.promotion)){const from=sel;askPromo(me).then(pr=>{if(pr)doMove({from,to:name,promotion:pr})});return}
-    doMove({from:sel,to:name});return}
-  if(p&&p.color===me){sel=sel===name?null:name;targets=sel?C.moves({square:sel,verbose:true}).map(m=>m.to):[]}else{sel=null;targets=[]}
-  renderBoard()});
-let dragJustEnded=false;
-{let ds=null;const B=$('#board');
-  B.addEventListener('pointerdown',e=>{if(anaOn||!running||over||thinking||C.turn()!==me||e.button>0)return;const d=e.target.closest('.sq');if(!d)return;const p=C.get(d.dataset.sq);if(!p||p.color!==me)return;
-    ds={from:d.dataset.sq,x:e.clientX,y:e.clientY,id:e.pointerId,on:false,g:null,fs:getComputedStyle(d).fontSize,col:p.color,t:p.type}});
-  B.addEventListener('pointermove',e=>{if(!ds||e.pointerId!==ds.id)return;
-    if(!ds.on){if(Math.hypot(e.clientX-ds.x,e.clientY-ds.y)<7)return;ds.on=true;try{B.setPointerCapture(e.pointerId)}catch(_){}sel=ds.from;targets=C.moves({square:sel,verbose:true}).map(m=>m.to);renderBoard();
-      const f=B.querySelector(`[data-sq="${ds.from}"]`);if(f)f.classList.add('dragfrom');ds.g=document.createElement('span');ds.g.className='dragpc pc '+ds.col;ds.g.style.fontSize=ds.fs;ds.g.textContent=GLYPH[ds.t]+'︎';document.body.appendChild(ds.g)}
-    e.preventDefault();ds.g.style.left=e.clientX+'px';ds.g.style.top=e.clientY+'px';
-    const t=document.elementFromPoint(e.clientX,e.clientY),sq=t&&t.closest&&t.closest('#board .sq');B.querySelectorAll('.sq.over').forEach(x=>x.classList.remove('over'));if(sq&&targets.includes(sq.dataset.sq))sq.classList.add('over')});
-  const end=e=>{if(!ds||e.pointerId!==ds.id)return;const s=ds;ds=null;if(!s.on)return;dragJustEnded=true;setTimeout(()=>dragJustEnded=false,60);if(s.g)s.g.remove();
-    const t=document.elementFromPoint(e.clientX,e.clientY),sq=t&&t.closest&&t.closest('#board .sq'),to=sq&&sq.dataset.sq;
-    if(e.type==='pointerup'&&to&&to!==s.from&&targets.includes(to)){const mv=C.moves({square:s.from,verbose:true}).filter(m=>m.to===to);
-      if(mv.some(m=>m.promotion)){renderBoard();askPromo(me).then(pr=>{if(pr)doMove({from:s.from,to,promotion:pr});else{sel=null;targets=[];renderBoard()}});return}
-      doMove({from:s.from,to});return}
-    if(to===s.from){renderBoard();return}sel=null;targets=[];renderBoard()};
-  B.addEventListener('pointerup',end);B.addEventListener('pointercancel',end);B.style.touchAction='none'}
-function askPromo(col){return new Promise(res=>{const pp=$('#pp');pp.innerHTML='';
-  for(const t of['q','r','b','n']){const b=document.createElement('button');b.textContent=GLYPH[t]+'︎';b.setAttribute('aria-label',{q:'Dame',r:'Turm',b:'Läufer',n:'Springer'}[t]);
-    if(col==='w'){b.style.color='#fff';b.style.webkitTextStroke='1.5px #1a1530'}b.onclick=()=>{$('#promo').hidden=true;res(t)};pp.appendChild(b)}
-  $('#promo').hidden=false;$('#promo').onclick=e=>{if(e.target.id==='promo'){$('#promo').hidden=true;res(null)}}})}
-function newGame(){if(anaOn)anaClose();reqId++;sfStop();if(sf)sf.postMessage('ucinewgame');stopClock();C=new Chess();me=CS.col==='r'?(Math.random()<.5?'w':'b'):CS.col;lvl=+CS.lvl;flip=false;sel=null;targets=[];over=null;thinking=false;
+boardInput($('#board'),{C:()=>C,col:()=>me,can:()=>!anaOn&&running&&!over&&!thinking&&vPly==null&&C.turn()===me,get:()=>[sel,targets],sel:(s,t)=>{sel=s;targets=t;renderBoard()},move:(from,to,promotion)=>doMove({from,to,promotion})});
+function askPromo(col,B,to){return new Promise(res=>{const P=$('#promo'),pp=$('#pp'),box=P.firstElementChild;pp.innerHTML='';const fin=t=>{P.hidden=true;res(t)};let order=['q','n','r','b'];
+  const r=B&&to&&B.querySelector(`[data-sq="${to}"]`)?.getBoundingClientRect(),up=r&&r.top>B.getBoundingClientRect().top+r.height;P.classList.toggle('col',!!r);if(up)order.reverse();
+  for(const t of order){const b=document.createElement('button');b.className='pc '+col;b.textContent=GLYPH[t]+'\uFE0E';b.setAttribute('aria-label',{q:'Dame',r:'Turm',b:'Läufer',n:'Springer'}[t]);if(r){b.style.width=b.style.height=r.width+'px';b.style.fontSize=getComputedStyle(B.querySelector('.sq')).fontSize}b.onclick=()=>fin(t);pp.appendChild(b)}
+  box.style.left=r?r.left+'px':'';box.style.top=r?(up?r.bottom-r.width*4:r.top)+'px':'';P.hidden=false;P.onclick=e=>{if(e.target===P)fin(null)}})}
+function newGame(){if(anaOn)anaClose();reqId++;sfStop();if(sf)sf.postMessage('ucinewgame');stopClock();C=new Chess();me=CS.col==='r'?(Math.random()<.5?'w':'b'):CS.col;lvl=+CS.lvl;flip=false;vPly=null;sel=null;targets=[];over=null;thinking=false;
   const mins=+CS.clk;clock=mins?{w:mins*60000,b:mins*60000}:null;running=true;$('#setup').hidden=true;$('#play').hidden=false;saveChess();renderBoard();startClock();if(C.turn()!==me)engineMove()}
 $('#c-start').onclick=newGame;
-$('#c-new').onclick=()=>{reqId++;stopClock();running=false;over=null;thinking=false;sel=null;targets=[];saveChess();$('#setup').hidden=false;$('#play').hidden=true;C=new Chess();clock=null;renderBoard()};
+$('#c-new').onclick=()=>{vPly=null;reqId++;stopClock();running=false;over=null;thinking=false;sel=null;targets=[];saveChess();$('#setup').hidden=false;$('#play').hidden=true;C=new Chess();clock=null;renderBoard()};
 $('#c-flip').onclick=()=>{flip=!flip;renderBoard()};
-$('#c-undo').onclick=()=>{if(thinking||over)return;reqId++;let m;while((m=C.undo())&&m.color!==me);sel=null;targets=[];saveChess();renderBoard();if(C.turn()!==me)engineMove()};
+$('#c-undo').onclick=()=>{if(thinking||over)return;vPly=null;reqId++;let m;while((m=C.undo())&&m.color!==me);sel=null;targets=[];saveChess();renderBoard();if(C.turn()!==me)engineMove()};
 $('#c-resign').onclick=()=>{if(over||!running)return;reqId++;thinking=false;over='Aufgegeben – der Computer gewinnt.';stopClock();saveChess();renderBoard()};
 
 const saved=load('arc.chess.game',null);
@@ -1107,10 +1169,15 @@ if(saved&&typeof saved.pgn==='string'){try{C=new Chess();if(saved.pgn.trim())C.l
 /* ---------- Partie-Analyse mit Stockfish (wie „Game Review“) ---------- */
 const CLS={
   brill:{n:'Brillant',i:'!!',c:'#1fb5ad'},great:{n:'Großartig',i:'!',c:'#5b8fd6'},best:{n:'Bester Zug',i:'★',c:'#7fb83a'},
-  exc:{n:'Exzellent',i:'👍',c:'#7fb83a'},good:{n:'Gut',i:'✓',c:'#8ea883'},book:{n:'Buchzug',i:'📖',c:'#b08a62'},
+  exc:{n:'Exzellent',i:'✔',c:'#7fb83a'},good:{n:'Gut',i:'●',c:'#8ea883'},book:{n:'Buchzug',i:'B',c:'#b08a62'},
+  forced:{n:'Erzwungen',i:'➔',c:'#8d86a3'},
   inacc:{n:'Ungenauigkeit',i:'?!',c:'#f2bd3c'},mist:{n:'Fehler',i:'?',c:'#ec8b2c'},miss:{n:'Verpasst',i:'✕',c:'#ff6b6b'},blund:{n:'Patzer',i:'??',c:'#d63a3a'}};
-const CLS_ORDER=['brill','great','best','exc','good','book','inacc','mist','miss','blund'];
+const CLS_ORDER=['brill','great','best','exc','good','book','forced','inacc','mist','miss','blund'];
 function deSAN(x){return x.replace(/[QRBN]/g,c=>({Q:'D',R:'T',B:'L',N:'S'})[c])}
+/* Bekannte Eröffnungen (Zugfolge -> Name) */
+const OPEN=`e4=Königsbauernspiel;d4=Damenbauernspiel;c4=Englische Eröffnung;Nf3=Réti-Eröffnung;f4=Bird-Eröffnung;b3=Larsen-Eröffnung;e4 e5=Offenes Spiel;e4 e5 Nf3 Nc6=Offenes Spiel;e4 e5 Nf3 Nc6 Bb5=Spanische Partie;e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O=Spanische Partie, Morphy-Verteidigung;e4 e5 Nf3 Nc6 Bb5 a6 Bxc6=Spanische Partie, Abtauschvariante;e4 e5 Nf3 Nc6 Bb5 Nf6=Spanische Partie, Berliner Verteidigung;e4 e5 Nf3 Nc6 Bc4=Italienische Partie;e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4=Italienische Partie, Giuoco Piano;e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6=Italienische Partie, Giuoco Pianissimo;e4 e5 Nf3 Nc6 Bc4 Bc5 b4=Evans-Gambit;e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5=Zweispringerspiel im Nachzuge;e4 e5 Nf3 Nc6 Bc4 Nd4=Blackburne-Shilling-Gambit;e4 e5 Nf3 Nc6 d4 exd4 Nxd4=Schottische Partie;e4 e5 Nf3 Nc6 Nc3 Nf6=Vierspringerspiel;e4 e5 Nf3 Nf6=Russische Verteidigung;e4 e5 Nf3 d6=Philidor-Verteidigung;e4 e5 Nc3=Wiener Partie;e4 e5 Bc4=Läuferspiel;e4 e5 Qh5=Parham-Angriff;e4 e5 d4 exd4=Mittelgambit;e4 e5 f4=Königsgambit;e4 e5 f4 exf4 Nf3=Angenommenes Königsgambit;e4 c5=Sizilianische Verteidigung;e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6=Sizilianisch, Najdorf-Variante;e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6=Sizilianisch, Drachenvariante;e4 c5 Nf3 Nc6 d4 cxd4 Nxd4=Offenes Sizilianisch;e4 c5 Nf3 e6 d4 cxd4 Nxd4=Offenes Sizilianisch;e4 c5 Nc3=Geschlossenes Sizilianisch;e4 c5 c3=Sizilianisch, Alapin-Variante;e4 e6=Französische Verteidigung;e4 e6 d4 d5 Nc3=Französische Verteidigung;e4 e6 d4 d5 e5 c5=Französisch, Vorstoßvariante;e4 e6 d4 d5 exd5 exd5=Französisch, Abtauschvariante;e4 c6=Caro-Kann-Verteidigung;e4 c6 d4 d5 Nc3 dxe4 Nxe4=Caro-Kann, klassisch;e4 c6 d4 d5 e5 Bf5=Caro-Kann, Vorstoßvariante;e4 d5=Skandinavische Verteidigung;e4 d5 exd5 Qxd5 Nc3 Qa5=Skandinavische Verteidigung;e4 d5 exd5 Nf6=Skandinavisch, moderne Variante;e4 d6 d4 Nf6 Nc3 g6=Pirc-Verteidigung;e4 g6=Moderne Verteidigung;e4 Nf6=Aljechin-Verteidigung;e4 b6=Owen-Verteidigung;d4 d5=Geschlossenes Spiel;d4 d5 c4=Damengambit;d4 d5 c4 e6 Nc3 Nf6=Abgelehntes Damengambit;d4 d5 c4 dxc4=Angenommenes Damengambit;d4 d5 c4 c6 Nf3 Nf6=Slawische Verteidigung;d4 d5 Bf4 Nf6 e3=Londoner System;d4 d5 Nf3 Nf6 Bf4=Londoner System;d4 Nf6 Bf4=Londoner System;d4 Nf6=Indische Verteidigung;d4 Nf6 c4 g6 Nc3 Bg7 e4 d6=Königsindische Verteidigung;d4 Nf6 c4 g6 Nc3 d5=Grünfeld-Indisch;d4 Nf6 c4 e6 Nc3 Bb4=Nimzo-Indische Verteidigung;d4 Nf6 c4 e6 Nf3 b6=Damenindische Verteidigung;d4 Nf6 c4 c5 d5=Benoni-Verteidigung;d4 Nf6 c4 e5=Budapester Gambit;d4 f5=Holländische Verteidigung;d4 Nf6 Bg5=Trompowsky-Angriff;c4 e5 Nc3=Englisch, umgekehrtes Sizilianisch;Nf3 d5 g3=Königsindischer Angriff;Nf3 d5 c4=Réti-Eröffnung`.split(';').map(x=>x.split('='));
+function opening(H){const p=H.slice(0,12).map(m=>m.san.replace(/[+#]/g,'')).join(' ')+' ';let n='',b=0;for(const[l,t]of OPEN){if(p.startsWith(l+' ')&&l.length>b){b=l.length;n=t}}
+  let k=0;for(const[l]of OPEN){const a=l.split(' ');let i=0;while(i<a.length&&H[i]&&H[i].san.replace(/[+#]/g,'')===a[i])i++;k=Math.max(k,i)}return{name:n,ply:k}}
 const PV={p:1,n:3,b:3,r:5,q:9,k:0};
 const winP=cp=>50+50*(2/(1+Math.exp(-0.00368208*cp))-1);
 let AN=null,anaOn=false,anaIdx=0,anaW=null,anaJob=0;
@@ -1120,7 +1187,7 @@ function anaEngine(){if(anaW)return Promise.resolve(anaW);
       else if(l==='readyok'){clearTimeout(to);anaW=w;w.onerror=()=>{anaW=null};ok(w)}};w.postMessage('uci')})}
 function anaPos(w,fen,ms){return new Promise(ok=>{const pv={};let done=false;const fin=r=>{if(done)return;done=true;clearTimeout(to);ok(r)},to=setTimeout(()=>{w.postMessage('stop')},ms+4000);
   w.onmessage=e=>{const l=String(e.data);
-    if(l.startsWith('info')&&l.includes(' pv ')){const m=l.match(/multipv (\d+)/),k=m?+m[1]:1,s=l.match(/score (cp|mate) (-?\d+)/),p=l.match(/ pv (\S+)/);if(s&&p)pv[k]={t:s[1],v:+s[2],m:p[1]}}
+    if(l.startsWith('info')&&l.includes(' pv ')){const m=l.match(/multipv (\d+)/),k=m?+m[1]:1,s=l.match(/score (cp|mate) (-?\d+)/),p=l.match(/ pv (.+)/);if(s&&p){const L=p[1].trim().split(' ');pv[k]={t:s[1],v:+s[2],m:L[0],l:L.slice(0,7)}}}
     else if(l.startsWith('bestmove')){const b=l.split(' ')[1];fin({best:pv[1]?pv[1].m:b,s1:pv[1]||null,s2:pv[2]||null})}};
   w.postMessage('position fen '+fen);w.postMessage('go depth 14 movetime '+ms)})}
 /* Bewertung in Centipawns aus Sicht von Weiß */
@@ -1132,61 +1199,87 @@ function isSac(mv){if(mv.piece==='p'||mv.piece==='k')return false;const after=ne
   const take=atk.find(m=>PV[m.piece]===a);let defended=false;try{after.move({from:take.from,to:take.to,promotion:'q'});defended=after.moves({verbose:true}).some(m=>m.to===mv.to)}catch(_){}
   const net=(defended?Math.max(0,v-a):v)-cap;return net>=2}
 async function analyseGame(){const hist=C.history({verbose:true});if(hist.length<2)return toast('Zu wenige Züge zum Analysieren');
-  const job=++anaJob;anaOn=true;sel=null;targets=[];AN={hist,me,ev:[],best:[],second:[],cls:[],loss:[],acc:[],ready:false};anaIdx=hist.length;
-  $('#play').hidden=true;$('#ana').hidden=false;$('#evbar').hidden=false;anaRender();
+  const job=++anaJob;anaOn=true;sel=null;targets=[];AN={hist,me,ev:[],best:[],second:[],line:[],cls:[],loss:[],acc:[],ready:false};anaIdx=hist.length;
+  vPly=null;$('#play').hidden=true;$('#ana').hidden=false;$('#evbar').hidden=false;anaRender();
   const w=await anaEngine();if(job!==anaJob)return;if(!w){$('#a-body').innerHTML='<p class="hint">Stockfish konnte nicht geladen werden. Prüf deine Verbindung und versuch es nochmal.</p>';return}
   const fens=hist.map(m=>m.before).concat(hist[hist.length-1].after),n=fens.length,ms=n>90?220:n>50?300:380;
   for(let i=0;i<n;i++){if(job!==anaJob)return;const g=new Chess(fens[i]),turn=g.turn();
     if(g.isGameOver()){AN.ev[i]=g.isCheckmate()?(turn==='w'?-100000:100000):0;AN.best[i]=null;AN.second[i]=null}
-    else{const r=await anaPos(w,fens[i],ms);if(job!==anaJob)return;AN.ev[i]=sc2cp(r.s1,turn);AN.best[i]=r.best;AN.second[i]=r.s2?sc2cp(r.s2,turn):null}
+    else{const r=await anaPos(w,fens[i],ms);if(job!==anaJob)return;AN.ev[i]=sc2cp(r.s1,turn);AN.best[i]=r.best;AN.line[i]=r.s1?r.s1.l:[];AN.second[i]=r.s2?sc2cp(r.s2,turn):null}
     const pr=$('#a-prog');if(pr){pr.firstElementChild.style.width=Math.round((i+1)/n*100)+'%';$('#a-progt').textContent='Analysiere Stellung '+(i+1)+' von '+n+' …'}}
-  classify();AN.ready=true;anaIdx=0;anaRender();saveAna()}
+  AN.open=opening(hist);classify();AN.ready=true;AN.tab='rep';anaIdx=hist.length;anaRender()}
 function classify(){const H=AN.hist,prev={w:null,b:null};
   H.forEach((mv,i)=>{const col=mv.color,uci=mv.from+mv.to+(mv.promotion||''),wb=povWin(AN.ev[i],col),wa=povWin(AN.ev[i+1],col),isBest=AN.best[i]===uci;
     let loss=isBest?0:Math.max(0,wb-wa);const mAfter=(col==='w'?-AN.ev[i+1]:AN.ev[i+1])>=90000,mBefore=(col==='w'?-AN.ev[i]:AN.ev[i])>=90000;if(!isBest&&mAfter&&!mBefore)loss=Math.max(loss,25);const second=AN.second[i]!=null?povWin(AN.second[i],col):null;let c;
-    if(i<6&&loss<2)c='book';
+    if(i<AN.open.ply&&loss<8)c='book';else if(new Chess(mv.before).moves().length===1)c='forced';
     else if((isBest||loss<1.5)&&wb<97&&wa>=35&&isSac(mv))c='brill';
     else if(isBest&&second!=null&&wb-second>=18&&wb<97&&!(mv.captured&&H[i-1]&&H[i-1].captured&&H[i-1].to===mv.to))c='great';
     else if(isBest||loss<=1)c='best';else if(loss<2.5)c='exc';else if(loss<5)c='good';else if(loss<10)c='inacc';
     else{const op=AN.cls[i-1];c=(op==='mist'||op==='blund'||op==='miss')&&wb>=55?'miss':loss<20?'mist':'blund'}
-    AN.cls[i]=c;AN.loss[i]=loss;AN.acc[i]=c==='book'?100:Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*loss)-3.1669))})}
+    AN.cls[i]=c;AN.loss[i]=loss;AN.acc[i]=c==='book'||c==='forced'?100:Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*loss)-3.1669))})}
 function accOf(col){const a=AN.acc.filter((_,i)=>AN.hist[i].color===col);return a.length?a.reduce((s,x)=>s+x,0)/a.length:0}
 const nameOf=col=>AN.names?AN.names[col]:col===AN.me?'Du':'Computer';let anaBak=null;
 function openAnalysis(pgn,col,names){if(anaOn)anaClose();anaBak={C,me,over,running,clock,flip};reqId++;stopClock();thinking=false;C=new Chess();try{C.loadPgn(pgn)}catch(e){anaBak=null;return toast('Partie konnte nicht geladen werden')}
-  me=col;flip=false;over='Analyse';running=true;$('#setup').hidden=true;$('#play').hidden=false;location.hash='schach';setTimeout(()=>{analyseGame().then(()=>{if(AN)AN.names=names;anaRender()});if(AN)AN.names=names},50)}
-function anaRender(){const box=$('#a-body');if(!AN||!box)return;
+  me=col;flip=false;over='Analyse';running=true;$('#setup').hidden=true;$('#play').hidden=false;location.hash='schach';setTimeout(()=>{analyseGame().then(()=>{if(AN)AN.names=names;anaRender()});if(AN){AN.names=names;anaBoard()}},50)}
+const ico=k=>`<span class="ic" style="background:${CLS[k].c}">${CLS[k].i}</span>`;
+/* Spielphasen: Eröffnung, Mittelspiel, Endspiel */
+function phaseOf(i){if(i<Math.max(16,AN.open.ply))return 0;const n=(AN.hist[i].before.split(' ')[0].match(/[qrbn]/gi)||[]).length;return n<=6?2:1}
+function phGrade(col,ph){const a=AN.loss.filter((_,i)=>AN.hist[i].color===col&&phaseOf(i)===ph);if(!a.length)return'<span class="v">–</span>';const m=a.reduce((x,y)=>x+y,0)/a.length;return`<span class="ph">${ico(m<1.2?'best':m<2.6?'exc':m<4.5?'good':m<8?'inacc':m<14?'mist':'blund')}</span>`}
+function coachSum(){const a=accOf(AN.me),n=k=>AN.hist.filter((m,i)=>m.color===AN.me&&AN.cls[i]===k).length,b=n('brill'),g=n('great'),p=n('blund');
+  return(a>=90?'Richtig stark gespielt!':a>=78?'Gute Partie!':a>=62?'Solide, aber da geht noch mehr.':'Da war einiges los – schau dir die Fehler an.')+(b?` ${b===1?'Ein brillanter Zug':b+' brillante Züge'} dabei.`:g?` ${g===1?'Ein großartiger Zug':g+' großartige Züge'} dabei.`:'')+(p?` ${p===1?'Ein Patzer hat':p+' Patzer haben'} dich Punkte gekostet.`:' Kein einziger Patzer!')}
+/* Bewertungskurve, antippen oder ziehen springt zur Stellung */
+function anaGraph(){const n=AN.ev.length-1,W=600,HH=92,y=k=>HH-povWin(AN.ev[k],'w')/100*HH,x=k=>n?k/n*W:0;let d=`M0 ${HH}`;for(let k=0;k<=n;k++)d+=`L${x(k).toFixed(1)} ${y(k).toFixed(1)}`;
+  const dots=AN.cls.map((c,i)=>['brill','great','miss','mist','blund'].includes(c)?`<circle cx="${x(i+1).toFixed(1)}" cy="${Math.min(HH-5,Math.max(5,y(i+1))).toFixed(1)}" r="4.5" fill="${CLS[c].c}" stroke="#fff" stroke-width="1"/>`:'').join('');
+  return`<svg class="agraph" id="a-graph" viewBox="0 0 ${W} ${HH}" preserveAspectRatio="none" role="img" aria-label="Bewertungsverlauf"><path d="${d}L${W} ${HH}Z" fill="#f7f2ea"/><line x1="0" x2="${W}" y1="${HH/2}" y2="${HH/2}" stroke="#8d86a3" stroke-width="1"/>${dots}<line id="a-cur" x1="0" x2="0" y1="0" y2="${HH}" stroke="#ff7a2f" stroke-width="3"/></svg>`}
+function anaRender(){const box=$('#a-body');if(!AN||!box)return;anaStop();
   if(!AN.ready){box.innerHTML='<div id="a-prog" class="aprog"><i></i></div><p class="hint" id="a-progt" style="margin:8px 0 0">Stockfish wird gestartet …</p>';anaBoard();return}
-  const cols=AN.me==='w'?['w','b']:['b','w'],cnt=col=>{const o={};AN.hist.forEach((m,i)=>{if(m.color===col)o[AN.cls[i]]=(o[AN.cls[i]]||0)+1});return o},c1=cnt(cols[0]),c2=cnt(cols[1]);
-  box.innerHTML=`<div class="aacc">${cols.map(c=>`<div><small>${nameOf(c)} (${c==='w'?'Weiß':'Schwarz'})</small><b>${accOf(c).toFixed(1).replace('.',',')}</b><small>Genauigkeit</small></div>`).join('')}</div>
-    <div class="atab">${CLS_ORDER.map(k=>`<span>${c1[k]||0}</span><span class="acl"><i style="background:${CLS[k].c}">${CLS[k].i}</i>${CLS[k].n}</span><span>${c2[k]||0}</span>`).join('')}</div>
-    <div class="anav"><button data-an="0" aria-label="Zum Anfang">⏮</button><button data-an="-1" aria-label="Zug zurück">◀</button><button data-an="1" aria-label="Nächster Zug">▶</button><button data-an="9999" aria-label="Zum Ende">⏭</button></div>
-    <div id="a-desc" class="adesc"></div><div id="a-moves" class="amoves"></div>`;
-  $('#a-moves').innerHTML=AN.hist.map((m,i)=>(i%2===0?`<span class="mn">${i/2+1}.</span>`:'')+`<button data-ai="${i+1}" class="am"><i style="background:${CLS[AN.cls[i]].c}">${CLS[AN.cls[i]].i}</i>${deSAN(m.san)}</button>`).join('');
-  anaGo(anaIdx)}
+  const op=AN.open.name?`<p class="aopen">Eröffnung: ${AN.open.name}</p>`:'';
+  if(AN.tab==='rep'){const cols=AN.me==='w'?['w','b']:['b','w'],cnt=(c,k)=>AN.hist.filter((m,i)=>m.color===c&&AN.cls[i]===k).length;
+    box.innerHTML=`<div class="coach"><span class="ci" style="background:#ff7a2f">♞</span><div class="ct"><b>Dein Bericht</b><span>${coachSum()}</span></div></div>${anaGraph()}${op}
+      <div class="atbl"><span></span><span class="nm">${esc(nameOf(cols[0]))}</span><span></span><span class="nm">${esc(nameOf(cols[1]))}</span>
+      <span class="lb">Genauigkeit</span>${cols.map((c,i)=>`${i?'<span></span>':''}<span class="v ac ${c==='b'?'bl':''}">${accOf(c).toFixed(1).replace('.',',')}</span>`).join('')}<hr>
+      ${CLS_ORDER.map(k=>`<span class="lb">${CLS[k].n}</span><span class="v" style="color:${CLS[k].c}">${cnt(cols[0],k)}</span>${ico(k)}<span class="v" style="color:${CLS[k].c}">${cnt(cols[1],k)}</span>`).join('')}<hr>
+      ${['Eröffnung','Mittelspiel','Endspiel'].map((n,p)=>`<span class="lb">${n}</span>${phGrade(cols[0],p)}<span></span>${phGrade(cols[1],p)}`).join('')}</div>
+      <button class="p" data-tab="rev" style="width:100%;min-height:54px;font-size:18px">Züge durchgehen</button>`}
+  else{box.innerHTML=`<div id="a-desc"></div><div class="aline" id="a-line"></div><div id="a-moves" class="amoves">${AN.hist.map((m,i)=>(i%2===0?`<span class="mn">${i/2+1}.</span>`:'')+`<button data-ai="${i+1}" class="am"><i style="background:${CLS[AN.cls[i]].c}">${CLS[AN.cls[i]].i}</i>${deSAN(m.san)}</button>`).join('')}</div>
+      <div style="height:12px"></div>${anaGraph()}${op}<div class="anav"><button data-an="0" aria-label="Zum Anfang">⏮</button><button data-an="-1" aria-label="Zug zurück">◀</button><button class="pl2" id="a-play" aria-label="Partie automatisch abspielen">▶ Abspielen</button><button data-an="1" aria-label="Nächster Zug">▶</button><button data-an="9999" aria-label="Zum Ende">⏭</button></div>
+      <div class="row"><button data-tab="rep">← Bericht</button><button class="grow" id="a-key">Nächster wichtiger Zug</button></div>`}
+  const gr=$('#a-graph'),seek=e=>{const r=gr.getBoundingClientRect(),k=Math.round((e.clientX-r.left)/r.width*AN.hist.length);if(AN.tab==='rep'){AN.tab='rev';anaIdx=k;anaRender()}else{anaStop();anaGo(k)}};
+  gr.onpointerdown=seek;gr.onpointermove=e=>{if(e.buttons)seek(e)};anaGo(anaIdx)}
+let anaTm=0;function anaStop(){clearInterval(anaTm);anaTm=0;const b=$('#a-play');if(b)b.textContent='▶ Abspielen'}
+function anaPlay(){if(anaTm)return anaStop();if(anaIdx>=AN.hist.length)anaGo(0);$('#a-play').textContent='⏸ Pause';anaTm=setInterval(()=>{if(!AN||anaIdx>=AN.hist.length)return anaStop();anaGo(anaIdx+1)},1100)}
+function lineTxt(fen,uci){const g=new Chess(fen);let s='',n=+fen.split(' ')[5];for(const u of uci){const w=g.turn()==='w';let r;try{r=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'})}catch(_){break}s+=(w?n+'. ':s?'':n+'… ')+deSAN(r.san)+' ';if(!w)n++}return s.trim()}
+const GOOD=['book','best','brill','great','forced'];
 function anaGo(k){if(!AN)return;anaIdx=Math.max(0,Math.min(AN.hist.length,k));anaBoard();if(!AN.ready)return;
-  document.querySelectorAll('#a-moves .am').forEach(b=>b.classList.toggle('on',+b.dataset.ai===anaIdx));const on=document.querySelector('#a-moves .am.on');if(on)on.scrollIntoView({block:'nearest'});
-  const d=$('#a-desc');if(anaIdx===0){d.innerHTML='<b>Startstellung</b><span>Tippe auf ▶ oder einen Zug, um die Partie durchzugehen.</span>';return}
-  const i=anaIdx-1,m=AN.hist[i],c=CLS[AN.cls[i]],b=AN.best[i],uci=m.from+m.to+(m.promotion||'');let tip='';
-  if(b&&b!==uci&&!['book','best','brill','great'].includes(AN.cls[i])){try{const g=new Chess(m.before),r=g.move({from:b.slice(0,2),to:b.slice(2,4),promotion:b[4]||'q'});tip=`<span>Bester Zug war <b>${deSAN(r.san)}</b> (grüner Pfeil).</span>`}catch(_){}}
-  const txt={brill:'ist brillant – ein starkes Opfer!',great:'ist großartig – der einzige wirklich gute Zug.',best:'ist der beste Zug.',exc:'ist exzellent.',good:'ist gut.',book:'ist ein bekannter Eröffnungszug.',inacc:'ist ungenau.',mist:'ist ein Fehler.',miss:'verpasst die Chance, den Fehler des Gegners auszunutzen.',blund:'ist ein Patzer.'}[AN.cls[i]];
-  d.innerHTML=`<b><i style="background:${c.c}">${c.i}</i>${nameOf(m.color)}: ${deSAN(m.san)} ${txt}</b>${tip}<span class="aev">Bewertung: ${evTxt(AN.ev[anaIdx])}</span>`}
-function anaBoard(){if(!AN)return;const g=new Chess(AN.hist[0].before);for(let i=0;i<anaIdx;i++)g.move(AN.hist[i].san);
-  const bottom=flip?(AN.me==='w'?'b':'w'):AN.me;paintBoard($('#board'),g,bottom,null,[]);
+  const cu=$('#a-cur'),x=anaIdx/AN.hist.length*600;if(cu){cu.setAttribute('x1',x);cu.setAttribute('x2',x)}if(AN.tab==='rep')return;
+  document.querySelectorAll('#a-moves .am').forEach(b=>b.classList.toggle('on',+b.dataset.ai===anaIdx));const mb=$('#a-moves'),on=mb.querySelector('.am.on');mb.scrollTop=on?on.offsetTop-mb.offsetTop-mb.clientHeight/2+20:0;
+  const d=$('#a-desc'),ev=AN.ev[anaIdx],pill=`<span class="ev ${ev<0?'bl':''}">${evTxt(ev)}</span>`,nl=AN.line[anaIdx];$('#a-line').innerHTML=nl&&nl.length?`Beste Fortsetzung: <b>${lineTxt(anaIdx<AN.hist.length?AN.hist[anaIdx].before:AN.hist[anaIdx-1].after,nl)}</b>`:'';
+  if(anaIdx===0){d.innerHTML=`<div class="coach"><span class="ci" style="background:#ff7a2f">♞</span><div class="ct"><b>Startstellung</b><span>Tippe auf ▶ oder einen Zug.</span></div>${pill}</div>`;return}
+  const i=anaIdx-1,m=AN.hist[i],c=CLS[AN.cls[i]],b=AN.best[i];let tip='';
+  if(b&&b!==m.from+m.to+(m.promotion||'')&&!GOOD.includes(AN.cls[i]))tip=`<span>Besser war <b>${lineTxt(m.before,[b]).replace(/^\d+(\.|…) /,'')}</b>.</span>`;
+  const txt={brill:'ist brillant!',great:'ist ein großartiger Zug.',best:'ist der beste Zug.',exc:'ist exzellent.',good:'ist gut.',book:'ist ein Buchzug.',forced:'ist erzwungen – der einzige erlaubte Zug.',inacc:'ist eine Ungenauigkeit.',mist:'ist ein Fehler.',miss:'verpasst eine Chance.',blund:'ist ein Patzer.'}[AN.cls[i]],
+    why={brill:'Du gibst Material und stehst trotzdem stark.',great:'Nur dieser Zug hält die gute Stellung.',miss:'Der Fehler davor hätte bestraft werden können.',blund:'Das verschenkt sehr viel.'}[AN.cls[i]];
+  d.innerHTML=`<div class="coach"><span class="ci" style="background:${c.c}">${c.i}</span><div class="ct"><b>${deSAN(m.san)} ${txt}</b>${why&&(m.color===AN.me||AN.cls[i]!=='brill')?`<span>${why}</span>`:''}${tip}</div>${pill}</div>`}
+function anaBoard(){if(!AN)return;const g=new Chess(AN.hist[0].before);for(let i=0;i<anaIdx;i++)g.move(AN.hist[i].san);const B=$('#board');B._sig=null;
+  const bottom=flip?(AN.me==='w'?'b':'w'):AN.me,top=bottom==='w'?'b':'w';paintBoard(B,g,bottom,null,[]);
+  $('#nameT').textContent=nameOf(top);$('#nameB').textContent=nameOf(bottom);$('#capT').innerHTML=capHtml(g,top);$('#capB').innerHTML=capHtml(g,bottom);
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 8 8');svg.setAttribute('class','arrows');
   const xy=sq=>{let f='abcdefgh'.indexOf(sq[0]),r=8-+sq[1];if(bottom==='b'){f=7-f;r=7-r}return[f+.5,r+.5]};
-  if(AN.ready&&anaIdx>0){const i=anaIdx-1,m=AN.hist[i],c=CLS[AN.cls[i]],b=AN.best[i],uci=m.from+m.to+(m.promotion||'');
-    const sq=document.querySelector(`#board [data-sq="${m.to}"]`);if(sq){const t=document.createElement('span');t.className='abadge';t.style.background=c.c;t.textContent=c.i;sq.appendChild(t);sq.style.boxShadow=`inset 0 0 0 100vmax ${c.c}55`}
-    if(b&&b!==uci&&!['book','best','brill','great'].includes(AN.cls[i])){const[a1,a2]=xy(b.slice(0,2)),[b1,b2]=xy(b.slice(2,4)),dx=b1-a1,dy=b2-a2,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,ex=b1-ux*.32,ey=b2-uy*.32;
-      svg.innerHTML=`<line x1="${a1}" y1="${a2}" x2="${ex-ux*.18}" y2="${ey-uy*.18}" stroke="#7fb83add" stroke-width=".2" stroke-linecap="round"/><polygon points="${ex+ux*.25},${ey+uy*.25} ${ex-ux*.2-uy*.28},${ey-uy*.2+ux*.28} ${ex-ux*.2+uy*.28},${ey-uy*.2-ux*.28}" fill="#7fb83add"/>`}}
-  $('#board').appendChild(svg);
-  const cp=AN.ready||AN.ev[anaIdx]!=null?(AN.ev[anaIdx]||0):0,wp=Math.abs(cp)>=90000?(cp>0?100:0):winP(Math.max(-1500,Math.min(1500,cp))),eb=$('#evbar');
-  eb.firstElementChild.style.width=wp+'%';eb.lastElementChild.textContent=AN.ready?evTxt(cp):'…';eb.classList.toggle('flip',bottom==='b')}
-function anaClose(){anaJob++;anaOn=false;AN=null;$('#ana').hidden=true;$('#evbar').hidden=true;$('#play').hidden=false;if(anaW){anaW.postMessage('stop')}
+  if(AN.ready&&anaIdx>0){const i=anaIdx-1,m=AN.hist[i],c=CLS[AN.cls[i]],b=AN.best[i];
+    for(const q of[m.from,m.to]){const e=B.querySelector(`[data-sq="${q}"]`);if(e)e.style.setProperty('background',`color-mix(in srgb,${c.c} 62%,${e.classList.contains('l')?'#ecdfcb':'#9a6644'})`,'important')}
+    const[bx,by]=xy(m.to),t=document.createElement('span');t.className='abadge';t.style.cssText=`background:${c.c};left:${(bx+.5)*12.5}%;top:${(by-.5)*12.5}%${by<1?';transform:translate(-100%,2px)':bx>7?';transform:translate(-100%,-28%)':''}`;t.textContent=c.i;B.appendChild(t);
+    if(b&&b!==m.from+m.to+(m.promotion||'')&&!GOOD.includes(AN.cls[i])){const[a1,a2]=xy(b.slice(0,2)),[b1,b2]=xy(b.slice(2,4)),dx=b1-a1,dy=b2-a2,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,ex=b1-ux*.32,ey=b2-uy*.32;
+      svg.innerHTML=`<g fill="#5fae2e" stroke="#5fae2e" opacity=".85"><line x1="${a1+ux*.3}" y1="${a2+uy*.3}" x2="${ex-ux*.1}" y2="${ey-uy*.1}" stroke-width=".18"/><polygon stroke="none" points="${ex+ux*.3},${ey+uy*.3} ${ex-ux*.15-uy*.27},${ey-uy*.15+ux*.27} ${ex-ux*.15+uy*.27},${ey-uy*.15-ux*.27}"/></g>`}}
+  B.appendChild(svg);
+  const cp=AN.ev[anaIdx]||0,wp=povWin(cp,'w'),eb=$('#evbar'),fl=bottom==='b';eb.firstElementChild.style.height=wp+'%';eb.lastElementChild.textContent=AN.ready?evTxt(cp).replace(/^[+-]/,''):'';eb.classList.toggle('flip',fl);
+  const wl=cp>=0;eb.classList.toggle('up',wl===fl);eb.classList.toggle('dk',wl)}
+function anaClose(){anaStop();anaJob++;$('#board')._sig=null;anaOn=false;AN=null;$('#ana').hidden=true;$('#evbar').hidden=true;$('#play').hidden=false;if(anaW){anaW.postMessage('stop')}
   if(anaBak){const b=anaBak;anaBak=null;C=b.C;me=b.me;over=b.over;running=b.running;clock=b.clock;flip=b.flip;if(!running){$('#setup').hidden=false;$('#play').hidden=true}else if(!over){startClock();if(C.turn()!==me)engineMove()}history.back()}renderBoard()}
-function saveAna(){}
-$('#ana').addEventListener('click',e=>{const b=e.target.closest('[data-an],[data-ai]');if(e.target.closest('#a-close'))return anaClose();if(!b||!AN)return;
-  if(b.dataset.ai)return anaGo(+b.dataset.ai);const v=+b.dataset.an;anaGo(v===0?0:v===9999?AN.hist.length:anaIdx+v)});
-document.addEventListener('keydown',e=>{if(!anaOn||!AN||!AN.ready||$('#vschach').hidden)return;if(e.key==='ArrowRight'){anaGo(anaIdx+1);e.preventDefault()}if(e.key==='ArrowLeft'){anaGo(anaIdx-1);e.preventDefault()}});
+$('#ana').addEventListener('click',e=>{if(e.target.closest('#a-close'))return anaClose();if(e.target.closest('#a-flip')){flip=!flip;return anaBoard()}const b=e.target.closest('button');if(!b||!AN||!AN.ready)return;
+  if(b.dataset.tab){AN.tab=b.dataset.tab;if(AN.tab==='rev')anaIdx=0;return anaRender()}if(b.id==='a-play')return anaPlay();anaStop();
+  if(b.id==='a-key'){let k=anaIdx;while(k<AN.hist.length&&!['brill','great','miss','mist','blund'].includes(AN.cls[k]))k++;return k<AN.hist.length?anaGo(k+1):toast('Keine weiteren wichtigen Züge')}
+  if(b.dataset.ai)return anaGo(+b.dataset.ai);if(b.dataset.an===undefined)return;const v=+b.dataset.an;anaGo(v===0?0:v===9999?AN.hist.length:anaIdx+v)});
+document.addEventListener('keydown',e=>{if(!anaOn||!AN||!AN.ready||$('#vschach').hidden)return;if(!['ArrowLeft','ArrowRight'].includes(e.key))return;anaStop();if(e.key==='ArrowRight'){anaGo(anaIdx+1);e.preventDefault()}if(e.key==='ArrowLeft'){anaGo(anaIdx-1);e.preventDefault()}});
 $('#c-ana').onclick=()=>analyseGame();
 
 /* ---------- Online Games: Lobbys (Firebase) ---------- */
@@ -1313,7 +1406,7 @@ function subsHidden(){const m=LB.match;const want={};
   if(m&&m.game==='words'&&m.w&&m.w.roles&&m.w.roles[UID]&&m.w.roles[UID].role==='s')want.key=1;
   for(const k of Object.keys(LB.sub))if(!want[k]||LB.subId!==(m&&m.id)){LB.sub[k]();delete LB.sub[k]}
   LB.subId=m&&m.id;
-  for(const k of Object.keys(want))if(!LB.sub[k]){const code=LB.code;LB.sub[k]=NET.on(`hidden/${code}/${k}`,v=>{if(!LB||LB.code!==code)return;if(k==='key')LB.key=v;else LB.ships=v;renderLB()})}
+  for(const k of Object.keys(want))if(!LB.sub[k]){const code=LB.code;LB.sub[k]=NET.on(`hidden/${code}/${k}`,(v,err)=>{if(!LB||LB.code!==code)return;if(err){setTimeout(()=>{if(LB&&LB.code===code&&LB.sub[k]){delete LB.sub[k];subsHidden()}},1200);return}if(k==='key')LB.key=v;else LB.ships=v;renderLB()})}
   if(!want.key)LB.key=null;if(!Object.keys(want).some(k=>k.startsWith('ships')))LB.ships=null}
 const isHost=()=>LB&&LB.lobby&&LB.lobby.host===UID;
 function hostSync(){const L=LB.lobby,M=LB.members||{};if(!L)return;
@@ -1338,18 +1431,19 @@ function renderLobbyPanel(){const L=LB.lobby,M=LB.members,host=isHost(),g=L.game
       <div><label>Leben pro Spieler</label><div class="seg">${[1,2,3,4,5].map(t=>`<button data-dl="${t}" aria-pressed="${(L.dl||3)===t}">${t}</button>`).join('')}</div></div>
       <div><label>Zeit zum Antworten</label><div class="seg">${[15,30,45,60,90].map(t=>`<button data-dta="${t}" aria-pressed="${(L.dta||30)===t}">${t}s</button>`).join('')}</div></div>
       <div><label>Zeit zum Abstimmen</label><div class="seg">${[15,20,30,45].map(t=>`<button data-dtv="${t}" aria-pressed="${(L.dtv||20)===t}">${t}s</button>`).join('')}</div></div>
+      <div><label>Fragen pro Spieler im Finale</label><div class="seg">${[1,2,3,4,5,7,10].map(t=>`<button data-dfq="${t}" aria-pressed="${(L.dfq||3)===t}">${t}</button>`).join('')}</div></div>
       <div><label>Sich selbst wählen</label><div class="seg">${[['Aus',0],['Erlaubt',1]].map(([n,v])=>`<button data-dself="${v}" aria-pressed="${(L.dself?1:0)===v}">${n}</button>`).join('')}</div></div>
     </div>`:''}</div>`;
   h+=`<div class="card"><h3>In der Lobby · ${ids.length}/${MAXN}</h3>
     ${two?`<p class="hint" style="margin:0 0 10px">${host?'Tippe bei zwei Leuten auf „Spieler 1“ bzw. „Spieler 2“. Alle anderen schauen zu.':'Der OP wählt, wer spielt. Alle anderen schauen zu.'}</p>`
       :g==='dumm'?`<p class="hint" style="margin:0 0 10px">Alle in der Lobby spielen mit (mindestens 3). Der OP startet das Spiel und führt durch die Runden.</p>`
-      :`<p class="hint" style="margin:0 0 10px">Jeder wählt selbst Team und Rolle. Pro Team genau ein Chef (gibt Hinweise) und mindestens ein Agent (rät). Mindestens 4 Spieler.</p>`}
+      :`<p class="hint" style="margin:0 0 10px">${host?'Du verteilst Teams und Rollen.':'Der OP verteilt Teams und Rollen.'} Pro Team genau ein Chef (gibt Hinweise) und mindestens ein Agent (rät). Mindestens 4 Spieler.</p>${host?'<button id="l-rand" style="width:100%;margin-bottom:10px">🎲 Zufällig verteilen</button>':''}`}
     <div class="mems">${ids.map(id=>{const x=M[id],me=id===UID,isOp=id===L.host;let tags='',ctl='';
       if(two){if(id===pa)tags+=`<span class="badge" style="color:var(--pink)">Spieler 1</span>`;if(id===pb)tags+=`<span class="badge" style="color:var(--cyan)">Spieler 2</span>`;
         if(host)ctl+=`<button data-pa="${id}" aria-pressed="${id===pa}">Spieler 1</button><button data-pb="${id}" aria-pressed="${id===pb}">Spieler 2</button>`}
       else if(g==='dumm'){tags+=`<span class="badge" style="color:var(--vio)">spielt mit</span>`}
       else{if(x.team)tags+=`<span class="badge" style="color:${x.team==='red'?'#ff6d86':'#6d9fff'}">${tname(x.team)} · ${x.role==='s'?'Chef':'Agent'}</span>`;else tags+=`<span class="badge">schaut zu</span>`;
-        if(me)ctl+=`<button data-team="red" aria-pressed="${x.team==='red'}">Rot</button><button data-team="blue" aria-pressed="${x.team==='blue'}">Blau</button><button data-role="a" aria-pressed="${x.role==='a'}">Agent</button><button data-role="s" aria-pressed="${x.role==='s'}">Chef</button>${x.team?'<button data-team="">Zuschauen</button>':''}`}
+        if(host)ctl+=`<button data-u="${id}" data-team="red" aria-pressed="${x.team==='red'}">Rot</button><button data-u="${id}" data-team="blue" aria-pressed="${x.team==='blue'}">Blau</button><button data-u="${id}" data-role="a" aria-pressed="${x.role==='a'}">Agent</button><button data-u="${id}" data-role="s" aria-pressed="${x.role==='s'}">Chef</button>${x.team?'<button data-u="${id}" data-team="">Zuschauen</button>':''}`}
       if(host&&!me)ctl+=`<button data-kick="${id}" style="color:var(--pink)">Entfernen</button>`;
       return`<div class="mem ${me?'me':''} ${!two&&x.team?x.team:''}"><div class="nm"><span class="dot ${x.on===false?'off':''}"></span>${isOp?'👑 ':''}${esc(x.name)}${me?' (du)':''}</div>${tags?`<div>${tags}</div>`:''}${ctl?`<div class="ctl">${ctl}</div>`:''}</div>`}).join('')}</div></div>`;
   h+=`<div class="card"><div class="row" style="margin-top:0;align-items:center"><span style="flex:1">Code: <b class="big-code" style="font-size:26px">${LB.code}</b><br><small class="hint">${L.fr?'Nur Freunde von '+esc(L.hostName)+' können beitreten.':L.priv?'Privat – zum Beitreten braucht man Code und Passwort'+(L.fa?' (Freunde des OP nicht).':'.'):'Öffentlich – steht auch unter „Räume ansehen“.'}</small></span><button id="l-copy">Code kopieren</button></div>${ME?'<button id="l-inv" style="width:100%;margin-top:10px">👥 Freunde einladen</button>':''}
@@ -1371,8 +1465,10 @@ $('#l-lobby').onclick=async e=>{const t=e.target.closest('button');if(!t||!LB)re
   if(d.dself!==undefined&&isHost())return NET.update({[`lobbies/${c}/dself`]:d.dself==='1'}).catch(()=>{});
   if(d.pa&&isHost()){const p={[`lobbies/${c}/pa`]:d.pa};if(LB.lobby.pb===d.pa)p[`lobbies/${c}/pb`]=effPlayers()[0]===d.pa?(Object.keys(LB.members).find(i=>i!==d.pa)):effPlayers()[0];return NET.update(p).catch(()=>{})}
   if(d.pb&&isHost()){const p={[`lobbies/${c}/pb`]:d.pb};if(effPlayers()[0]===d.pb)p[`lobbies/${c}/pa`]=Object.keys(LB.members).find(i=>i!==d.pb);return NET.update(p).catch(()=>{})}
-  if(d.team!==undefined){const me=LB.members[UID];const p=d.team?{team:d.team,role:me.role||'a'}:{team:null,role:null};return NET.update({[`members/${c}/${UID}/team`]:p.team,[`members/${c}/${UID}/role`]:p.role}).catch(()=>{})}
-  if(d.role){const me=LB.members[UID];return NET.update({[`members/${c}/${UID}/role`]:d.role,[`members/${c}/${UID}/team`]:me.team||'red'}).catch(()=>{})}
+  if(d.u&&isHost()){const x=LB.members[d.u]||{},b=`members/${c}/${d.u}/`;
+    const p=d.role?{[b+'role']:d.role,[b+'team']:x.team||'red'}:d.team?{[b+'team']:d.team,[b+'role']:x.role||'a'}:{[b+'team']:null,[b+'role']:null};return NET.update(p).catch(()=>toast('Ging nicht – fehlen die neuen Regeln in Firebase?'))}
+  if(t.id==='l-rand'&&isHost()){const ids=shuffle(Object.keys(LB.members)),p={};ids.forEach((id,i)=>{p[`members/${c}/${id}/team`]=i%2?'blue':'red';p[`members/${c}/${id}/role`]=i<2?'s':'a'});return NET.update(p).catch(()=>toast('Ging nicht – fehlen die neuen Regeln in Firebase?'))}
+  if(d.dfq&&isHost())return NET.update({[`lobbies/${c}/dfq`]:+d.dfq}).catch(()=>{});
   if(d.kick&&isHost()){const ok=await choose('Entfernen?',`${LB.members[d.kick]?.name||'Diese Person'} fliegt aus der Lobby und kann nicht wieder beitreten.`,[['Abbrechen',false],['Entfernen',true,1]]);
     if(ok)NET.update({[`members/${c}/${d.kick}`]:null,[`lobbies/${c}/ban/${d.kick}`]:true}).catch(()=>toast('Ging nicht'));return}
   if(t.id==='l-copy')return navigator.clipboard.writeText(c).then(()=>toast('Code kopiert'),()=>toast('Code: '+c));
@@ -1391,15 +1487,13 @@ $('#l-back').onclick=()=>leaveLobby();
 const WORDS=('Apfel Bank Berg Birne Blatt Blitz Boot Brief Brille Brücke Buch Burg Dach Drache Eis Ente Erde Feder Fenster Feuer Fisch Flasche Flugzeug Fuchs Gabel Garten Geist Gitarre Glas Glocke Gold Gras Hafen Hahn Hammer Hand Hase Haus Herz Himmel Hut Igel Insel Jacke Kaffee Kamm Karte Käse Katze Kerze Kette Kino Kirche Kiwi Knopf Koch Koffer König Krone Kuchen Kuh Lampe Land Laser Laub Löwe Luft Mantel Maske Maus Meer Messer Mond Motor Mühle Musik Nadel Nase Nest Netz Nuss Ofen Ohr Pferd Pilot Pinsel Pirat Planet Puppe Rad Rakete Raum Ring Ritter Rock Rose Sand Schal Schiff Schloss Schnee Schule Schuh Schwan Seil Sonne Spiegel Spinne Stadt Stern Stift Strand Stuhl Sturm Tafel Tanne Taube Teller Tiger Tisch Tor Turm Uhr Vogel Wal Wald Wand Wasser Welle Wolke Wurm Zahn Zaun Zebra Zelt Zug Zwerg Anker Ball Band Bär Baum Bett Biene Bogen Bombe Brot Bus Dino Dose Ei Elch Engel Fahne Farbe Film Gürtel Hai Heft Honig Horn Hund Kamel Kanu Keks Kissen Koala Korb Kran Krebs Kugel Lift Löffel Magnet Mais Melone Milch Mütze Note Oper Palme Panda Papier Park Pass Pizza Post Quelle Radio Regen Robbe Roboter Salat Schatz Schere Schlange Seife Socke Sofa Spiel Stein Tal Tasche Tee Teppich Tunnel Vase Wagen Wolf Würfel Zirkus Zucker').split(' ');
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 async function startGame(){if(!isHost())return;const why=startProblem();if(why)return toast(why);const L=LB.lobby,M=LB.members,c=LB.code,g=L.game;
-  const m={id:NET.key(),game:g,start:NET.TS};
+  const m={id:NET.key(),game:g,start:NET.TS};let hid=null;
   if(g==='words'){const roles={};for(const[id,x]of Object.entries(M))if(x.team&&x.role)roles[id]={team:x.team,role:x.role,name:x.name};
-    const first=Math.random()<.5?'red':'blue';m.w={first,turn:first,left:0,words:shuffle([...new Set(WORDS)]).slice(0,25),roles}}
-  else if(g==='dumm'){const ids=Object.keys(M).sort((x,y)=>(M[x].t||0)-(M[y].t||0)),dl=L.dl||3,lives={},names={};
-    ids.forEach(id=>{lives[id]=dl;names[id]=M[id].name});
-    const qorder=shuffle([...Array(DQ.length).keys()]);
-    m.d={phase:'answer',round:1,fin:false,qorder,qp:0,qi:qorder[0],lives,order:ids,names,self:!!L.dself,deadline:NET.now()+(L.dta||30)*1000}}
+    const first=Math.random()<.5?'red':'blue';m.w={first,turn:first,left:0,words:shuffle([...new Set(WORDS)]).slice(0,25),roles};
+    hid={key:shuffle([...'r'.repeat(first==='red'?9:8),...'b'.repeat(first==='blue'?9:8),...'nnnnnnn','x']).join('')}}
+  else if(g==='dumm')m.d=dummStart(M,L);
   else{const[a,b]=effPlayers();m.players={a:{uid:a,name:M[a].name},b:{uid:b,name:M[b].name}};m.turn='a';if(g==='ships')m.phase='setup';if(g==='chess')m.tc=L.tc||0}
-  try{await NET.update({['match/'+c]:m,['hidden/'+c]:null,[`lobbies/${c}/status`]:'playing'})}catch(e){toast('Start ging nicht: '+e.message)}}
+  try{await NET.update({['match/'+c]:m,['hidden/'+c]:hid,[`lobbies/${c}/status`]:'playing'})}catch(e){toast(/PERMISSION/i.test(e.message+e.code)?'Start ging nicht: In Firebase fehlen noch die neuen Regeln':'Start ging nicht: '+e.message)}}
 function resultLine(m){if(m.game==='dumm'){const D=m.d;if(!D||D.phase!=='over')return'';const w=D.winner;
     return w?(w===UID?'🏆 Du hast gewonnen! Du bist der Schlauste.':`🏆 ${esc(D.names[w]||'?')} gewinnt „Der Dümmste fliegt“!`):'Spiel beendet.'}
   const r=m.result;if(!r)return'';const col=myCol();
@@ -1409,8 +1503,8 @@ function resultLine(m){if(m.game==='dumm'){const D=m.d;if(!D||D.phase!=='over')r
   return why+(col?(col===r.winner?'Du gewinnst! 🎉':`${wn} gewinnt.`):`${wn} gewinnt!`)}
 function renderRes(){const m=LB.match,box=$('#l-res');const over=m&&(m.result||(m.game==='dumm'&&m.d&&m.d.phase==='over'));
   if(!over){box.hidden=!isHost();box.innerHTML=isHost()?`<div class="row" style="justify-content:center;margin:0 16px 12px"><button id="l-abort">Spiel abbrechen</button></div>`:'';return}
-  box.hidden=false;box.innerHTML=`<div class="resbar"><span>${resultLine(m)}</span>${m.game==='chess'&&G.ch&&G.ch.history().length>=2?'<button id="l-ana">🔍 Analysieren</button>':''}${isHost()?'<button class="p" id="l-again">Nochmal</button><button id="l-tolobby">Zur Lobby</button>':'<small class="hint" style="margin:0">Der OP entscheidet, wie es weitergeht.</small>'}</div>`}
-$('#l-res').onclick=async e=>{const t=e.target.closest('button');if(t&&t.id==='l-ana'&&G.ch&&LB.match){const P=LB.match.players,col=myCol();return openAnalysis(G.ch.pgn(),col==='b'?'b':'w',{w:col==='a'?'Du':P.a.name,b:col==='b'?'Du':P.b.name})}if(!t||!LB||!isHost())return;const c=LB.code;
+  box.hidden=false;box.innerHTML=`<div class="resbar"><span>${resultLine(m)}</span>${m.game==='chess'&&LB.g.ch&&LB.g.ch.history().length>=2?'<button id="l-ana">🔍 Analysieren</button>':''}${isHost()?'<button class="p" id="l-again">Nochmal</button><button id="l-tolobby">Zur Lobby</button>':'<small class="hint" style="margin:0">Der OP entscheidet, wie es weitergeht.</small>'}</div>`}
+$('#l-res').onclick=async e=>{const t=e.target.closest('button');if(t&&t.id==='l-ana'&&LB.g.ch&&LB.match){const G=LB.g;const P=LB.match.players,col=myCol();return openAnalysis(G.ch.pgn(),col==='b'?'b':'w',{w:col==='a'?'Du':P.a.name,b:col==='b'?'Du':P.b.name})}if(!t||!LB||!isHost())return;const c=LB.code;
   if(t.id==='l-again')return startGame();
   if(t.id==='l-tolobby')return NET.update({[`lobbies/${c}/status`]:'lobby'}).catch(()=>{});
   if(t.id==='l-abort'){const ok=await choose('Spiel abbrechen?','Alle kommen zurück in die Lobby.',[['Weiterspielen',false],['Abbrechen',true,1]]);if(ok)NET.update({[`lobbies/${c}/status`]:'lobby'}).catch(()=>{})}};
@@ -1419,7 +1513,7 @@ const sortedMoves=m=>Object.keys(m.moves||{}).sort().map(k=>m.moves[k]);
 function vsBar(m,turnCol,labels){const P=m.players;return`<div class="vs"><span class="${turnCol==='a'&&!m.result?'on':''}">${labels[0]} ${esc(P.a.name)}${P.a.uid===UID?' (du)':''}</span><span>vs</span><span class="${turnCol==='b'&&!m.result?'on':''}">${labels[1]} ${esc(P.b.name)}${P.b.uid===UID?' (du)':''}</span></div>`}
 function turnText(m,turn){const col=myCol();if(m.result)return'';return col?(turn===col?'Du bist dran!':'Gegner ist dran …'):esc(m.players[turn].name)+' ist dran'}
 async function sendMove(m,mv,extra){const c=LB.code,col=myCol(),k=NET.key();const p={[`match/${c}/moves/${k}`]:Object.assign({c:col,ts:NET.TS},mv),[`match/${c}/turn`]:other(col)};
-  if(m.draw)p[`match/${c}/draw`]=null;if(extra)Object.assign(p,extra);try{await NET.update(p)}catch(e){toast('Zug wurde nicht angenommen')}}
+  if(m.draw)p[`match/${c}/draw`]=null;if(extra)Object.assign(p,extra);try{await NET.update(p)}catch(e){toast('Zug wurde nicht angenommen');if(LB){LB.g.n=-1;renderLB()}}}
 const winRes=(type,winner)=>({[`match/${LB.code}/result`]:winner?{type,winner,ts:NET.TS}:{type,ts:NET.TS}});
 
 /* Tic-Tac-Toe */
@@ -1444,33 +1538,31 @@ function c4View(m){const{g,last,win}=c4State(m),col=myCol(),can=col&&!m.result&&
 
 /* Schach online */
 function chessRebuild(m){const G=LB.g;if(G.n===Object.keys(m.moves||{}).length&&G.ch)return;const ch=new Chess();G.ts=[];G.bad=false;
-  for(const x of sortedMoves(m)){try{ch.move({from:x.f,to:x.t,promotion:x.p||'q'})}catch(e){G.bad=true;break}G.ts.push(x.ts)}G.ch=ch;G.n=Object.keys(m.moves||{}).length;G.sel=null;G.targets=[]}
+  for(const x of sortedMoves(m)){try{ch.move({from:x.f,to:x.t,promotion:x.p||'q'})}catch(e){G.bad=true;break}G.ts.push(x.ts)}G.ch=ch;G.n=Object.keys(m.moves||{}).length;G.sel=null;G.targets=[];G.vp=null}
 function chessClocks(m){if(!m.tc||!m.start)return null;const G=LB.g,used={a:0,b:0};let t0=m.start;G.ts.forEach((t,i)=>{used[i%2?'b':'a']+=Math.max(0,t-t0);t0=t});
   const end=m.result?m.result.ts:NET.now();used[G.ch.turn()==='w'?'a':'b']+=Math.max(0,end-t0);return{a:m.tc*6e4-used.a,b:m.tc*6e4-used.b}}
 function chessView(m){chessRebuild(m);const G=LB.g,col=myCol(),bottom=G.flip?other(col||'a'):(col||'a'),top=other(bottom);
-  if(!G.built){$('#l-game').innerHTML=`<div class="ch" style="padding-top:0"><div class="bwrap"><div class="clock" id="oclT"><span></span><b>–</b></div><div id="gboard" class="board" role="grid"></div><div class="clock" id="oclB"><span></span><b>–</b></div></div>
-    <div><div class="panel"><div class="offer" id="g-offer" hidden>Dein Gegner bietet Remis an.<button id="g-acc">Annehmen</button><button id="g-dec">Ablehnen</button></div><div class="status" id="gstatus"></div><div class="mlist" id="gmoves"></div>
+  if(!G.built){$('#l-game').innerHTML=`<div class="ch" style="padding-top:0"><div class="bwrap"><div class="clock" id="oclT"><span class="pl"></span><b>–</b></div><div id="gboard" class="board" role="grid"></div><div class="clock" id="oclB"><span class="pl"></span><b>–</b></div></div>
+    <div><div class="panel"><div class="offer" id="g-offer" hidden>Dein Gegner bietet Remis an.<button id="g-acc">Annehmen</button><button id="g-dec">Ablehnen</button></div><div class="status" id="gstatus"></div><div class="mlist" id="gmoves"></div><div class="anav" id="g-nav">${navHtml}</div>
     <div class="row" id="g-acts"><button id="g-draw">½ Remis anbieten</button><button id="g-resign">Aufgeben</button><button id="g-flip">⇅ Drehen</button></div><p class="spec" id="g-spec"></p></div></div></div>`;G.built=true;bindChess()}
   const P=m.players,nm=c=>(c==='a'?'♔ ':'♚ ')+esc(P[c].name)+(P[c].uid===UID?' (du)':'');
-  $('#oclT span').innerHTML=nm(top);$('#oclB span').innerHTML=nm(bottom);$('#oclT').dataset.c=top;$('#oclB').dataset.c=bottom;
+  const VC=G.vp==null?G.ch:atPly(G.ch,G.vp),cw=c=>c==='a'?'w':'b';for(const[id,c]of[['#oclT',top],['#oclB',bottom]])$(id+' .pl').innerHTML=`<span>${nm(c)}</span><small class="cap">${capHtml(VC,cw(c))}</small>`;$('#oclT').dataset.c=top;$('#oclB').dataset.c=bottom;
   const turn=G.ch.turn()==='w'?'a':'b';let st=m.result?resultLine(m):G.bad?'Fehler: ungültiger Zug empfangen.':col?(turn===col?(G.ch.inCheck()?'Schach! Du bist am Zug':'Du bist am Zug'):'Gegner ist am Zug'):esc(P[turn].name)+' ist am Zug';
-  $('#gstatus').innerHTML=st;const h=G.ch.history();let s='';for(let i=0;i<h.length;i+=2)s+=`<span>${i/2+1}.</span><span>${h[i]}</span><span>${h[i+1]||''}</span>`;$('#gmoves').innerHTML=s;$('#gmoves').scrollTop=1e6;
+  $('#gstatus').innerHTML=st;const h=G.ch.history();$('#gmoves').innerHTML=movesHtml(h,G.vp==null?h.length:G.vp);scrollMove($('#gmoves'));$('#g-nav').hidden=!h.length;
   $('#g-acts').hidden=!col||!!m.result;$('#g-draw').disabled=m.draw===col;$('#g-draw').textContent=m.draw===col?'Remis angeboten …':'½ Remis anbieten';
   $('#g-offer').hidden=!(col&&!m.result&&m.draw===other(col));$('#g-spec').textContent=col?'':'Du schaust zu.';
-  paintBoard($('#gboard'),G.ch,bottom==='a'?'w':'b',G.sel,G.targets);chessTick(true)}
+  paintBoard($('#gboard'),VC,bottom==='a'?'w':'b',G.vp==null?G.sel:null,G.vp==null?G.targets:[]);chessTick(true)}
 function chessTick(noFlag){if(!LB||!LB.match||!LB.g.ch||!$('#oclT'))return;const m=LB.match,cl=chessClocks(m),G=LB.g,turn=G.ch.turn()==='w'?'a':'b';
   for(const id of['#oclT','#oclB']){const el=$(id),c=el.dataset.c,t=cl?cl[c]:null;el.querySelector('b').textContent=t==null?'–':fmt(t);el.classList.toggle('low',t!=null&&t<20000);el.classList.toggle('on',!m.result&&turn===c)}
   if(noFlag!==true&&cl&&!m.result&&myCol()&&!G.flagged&&cl[turn]<=0){G.flagged=true;NET.update(winRes('timeout',other(turn))).catch(()=>{})}}
 function bindChess(){
-  $('#gboard').addEventListener('click',e=>{const d=e.target.closest('.sq'),m=LB&&LB.match,G=LB&&LB.g,col=myCol();if(!d||!m||!col||m.result||G.bad)return;
-    const turn=G.ch.turn()==='w'?'a':'b',pc=col==='a'?'w':'b';if(turn!==col)return;const name=d.dataset.sq,p=G.ch.get(name);
-    if(G.sel&&G.targets.includes(name)){const from=G.sel,mv=G.ch.moves({square:from,verbose:true}).filter(x=>x.to===name);
-      const go=pr=>{let r;const ch=G.ch;try{r=ch.move({from,to:name,promotion:pr})}catch(e){return}const mvd={f:from,t:name};if(r.promotion)mvd.p=r.promotion;
-        let res=null;if(ch.isCheckmate())res=winRes('mate',col);else if(ch.isStalemate())res=winRes('stalemate');else if(ch.isInsufficientMaterial())res=winRes('insufficient');else if(ch.isThreefoldRepetition())res=winRes('threefold');else if(ch.isDraw())res=winRes('fifty');
-        G.n=-1;G.sel=null;G.targets=[];sendMove(m,mvd,res)};
-      if(mv.some(x=>x.promotion)){askPromo(pc).then(pr=>{if(pr)go(pr)});return}go();return}
-    if(p&&p.color===pc){G.sel=G.sel===name?null:name;G.targets=G.sel?G.ch.moves({square:G.sel,verbose:true}).map(x=>x.to):[]}else{G.sel=null;G.targets=[]}
-    paintBoard($('#gboard'),G.ch,(G.flip?other(col):col)==='a'?'w':'b',G.sel,G.targets)});
+  const G=LB.g,cw=()=>myCol()==='a'?'w':'b',live=()=>LB&&LB.g===G&&LB.match;
+  boardInput($('#gboard'),{C:()=>G.ch,col:cw,can:()=>!!(live()&&myCol()&&!LB.match.result&&!G.bad&&G.vp==null&&G.ch.turn()===cw()),get:()=>[G.sel,G.targets||[]],
+    sel:(s,t)=>{G.sel=s;G.targets=t;if(live())chessView(LB.match)},
+    move:(from,to,promotion)=>{const col=myCol(),ch=G.ch;let r;try{r=ch.move({from,to,promotion})}catch(e){return}const mv={f:from,t:to};if(r.promotion)mv.p=r.promotion;
+      let res=null;if(ch.isCheckmate())res=winRes('mate',col);else if(ch.isStalemate())res=winRes('stalemate');else if(ch.isInsufficientMaterial())res=winRes('insufficient');else if(ch.isThreefoldRepetition())res=winRes('threefold');else if(ch.isDraw())res=winRes('fifty');
+      G.n=-1;G.sel=null;G.targets=[];sendMove(LB.match,mv,res)}});
+  $('#l-game').querySelector('.ch').addEventListener('click',e=>{const b=e.target.closest('[data-ply],[data-nav]');if(!b||!live())return;const n=G.ch.history().length;G.vp=b.dataset.ply?(+b.dataset.ply>=n?null:+b.dataset.ply):navTo(b.dataset.nav,G.vp,n);chessView(LB.match)});
   $('#g-flip').onclick=()=>{LB.g.flip=!LB.g.flip;renderLB()};
   $('#g-draw').onclick=()=>{const col=myCol();if(col)NET.update({[`match/${LB.code}/draw`]:col}).then(()=>toast('Remis angeboten')).catch(()=>{})};
   $('#g-acc').onclick=()=>NET.update(Object.assign(winRes('draw'),{[`match/${LB.code}/draw`]:null})).catch(()=>{});
@@ -1519,9 +1611,6 @@ function shipsAuto(m,shots,my){const col=myCol(),c=LB.code,op=other(col);
 /* Agentenwörter */
 const KC={r:'red',b:'blue',n:'n',x:'x'};
 function wordsView(m){const W=m.w,me=W.roles[UID],spy=me&&me.role==='s',key=spy?LB.key:null,rev=W.rev||{},show=W.keyReveal||key;
-  if(spy&&me.team===W.first&&!LB.key&&!LB.done.has('kg')){LB.done.add('kg');const k=shuffle([...'r'.repeat(W.first==='red'?9:8),...'b'.repeat(W.first==='blue'?9:8),...'nnnnnnn','x']).join('');
-    NET.update({[`hidden/${LB.code}/key`]:k}).catch(()=>{})}
-  if(spy&&m.result&&LB.key&&!W.keyReveal&&!LB.done.has('kr')){LB.done.add('kr');NET.update({[`match/${LB.code}/w/keyReveal`]:LB.key}).catch(()=>{})}
   const total={red:W.first==='red'?9:8,blue:W.first==='blue'?9:8},found={red:0,blue:0};Object.values(rev).forEach(v=>{if(found[v]!=null)found[v]++});
   const myTurn=me&&me.team===W.turn&&!m.result,clue=W.clue,pend=W.guess;
   let st='';if(!m.result){if(!clue)st=myTurn&&spy?'Du bist Chef: Gib deinem Team einen Hinweis!':`Chef von Team ${tname(W.turn)} überlegt sich einen Hinweis …`;
@@ -1529,10 +1618,13 @@ function wordsView(m){const W=m.w,me=W.roles[UID],spy=me&&me.role==='s',key=spy?
   const roleTxt=me?`Du: Team ${tname(me.team)} · ${spy?'Chef':'Agent'}`:'Du schaust zu';
   let h=`<div class="gpanel"><div class="wbar"><span class="red">Rot: ${total.red-found.red} übrig</span>${m.result?'':`<span>Am Zug: <span class="${W.turn}">${tname(W.turn)}</span></span>`}<span class="blue">Blau: ${total.blue-found.blue} übrig</span></div>
     <div class="gstat" style="font-size:17px">${st}</div><p class="hint" style="text-align:center;margin:-8px 0 10px">${roleTxt}${spy&&!key&&!m.result?' · Schlüssel wird geladen …':''}</p>
-    <div class="words" id="wgrid">${W.words.map((w,i)=>{const r=rev[i],k=show?KC[show[i]]:null;return`<button data-i="${i}" class="${r?'r-'+r:k?'k-'+k:''} ${pend&&pend.i===i?'pend':''}" ${myTurn&&!spy&&clue&&!pend&&!r?'':'disabled'}>${esc(w)}</button>`}).join('')}</div>`;
+    <div class="words" id="wgrid">${W.words.map((w,i)=>{const r=rev[i],k=show?KC[show[i]]:null;return`<button data-i="${i}" class="${r?'done r-'+r:k?'k-'+k:''} ${pend&&pend.i===i?'pend':''}" ${myTurn&&!spy&&clue&&!pend&&!r?'':'disabled'}>${!r&&k==='x'?'<i>☠</i>':''}${esc(w)}</button>`}).join('')}</div>`;
+  if(show)h+='<div class="wleg"><span class="k-red">Rot</span><span class="k-blue">Blau</span><span class="k-n">Neutral</span><span class="k-x">☠ Schwarz – sofort verloren</span></div>';
   if(myTurn&&spy&&!clue)h+=`<div class="clue"><input class="inp" id="w-word" maxlength="24" placeholder="Ein Wort als Hinweis" autocomplete="off"><select id="w-n">${[1,2,3,4,5,6,7,8,9,0].map(n=>`<option value="${n}">${n===0?'0 (∞)':n}</option>`).join('')}</select><button class="p" id="w-give">Hinweis geben</button></div>`;
   if(myTurn&&!spy&&clue&&!pend)h+=`<div class="row" style="justify-content:center"><button id="w-end">Zug beenden</button></div>`;
+  const ow=$('#w-word'),keep=ow?[ow.value,$('#w-n').value,document.activeElement===ow]:null;
   $('#l-game').innerHTML=h+'</div>';
+  if(keep&&$('#w-word')){$('#w-word').value=keep[0];$('#w-n').value=keep[1];if(keep[2])$('#w-word').focus()}
   const give=$('#w-give');if(give)give.onclick=()=>{const word=$('#w-word').value.trim(),n=+$('#w-n').value;
     if(!word||/\s/.test(word))return toast('Der Hinweis muss genau ein Wort sein');if(badWord(word))return toast('Bitte ein anderes Wort');
     if(W.words.some((x,i)=>!rev[i]&&(x.toLowerCase().includes(word.toLowerCase())||word.toLowerCase().includes(x.toLowerCase()))))return toast('Der Hinweis darf kein Wort vom Spielfeld enthalten');
@@ -1540,6 +1632,7 @@ function wordsView(m){const W=m.w,me=W.roles[UID],spy=me&&me.role==='s',key=spy?
   const end=$('#w-end');if(end)end.onclick=()=>NET.update({[`match/${LB.code}/w/turn`]:oteam(W.turn),[`match/${LB.code}/w/clue`]:null,[`match/${LB.code}/w/left`]:0}).catch(()=>{});
   $('#wgrid').onclick=e=>{const t=e.target.closest('[data-i]');if(!t||t.disabled)return;t.classList.add('pend');t.disabled=true;
     NET.update({[`match/${LB.code}/w/guess`]:{i:+t.dataset.i,by:UID,ts:NET.TS}}).catch(()=>toast('Ging nicht'))};
+  if(spy&&m.result&&LB.key&&!W.keyReveal&&!LB.done.has('kr')){LB.done.add('kr');return NET.update({[`match/${LB.code}/w/keyReveal`]:LB.key}).catch(()=>{})}
   wordsResolve()}
 function wordsResolve(){const m=LB&&LB.match;if(!m||m.game!=='words'||m.result||!LB.key)return;const W=m.w,g=W.guess,me=W.roles[UID];if(!g||!me||me.role!=='s')return;
   const age=NET.now()-(g.ts||0);if(me.team!==W.turn&&age<2500)return;const tag='g'+g.i+'_'+g.ts;if(LB.done.has(tag))return;LB.done.add(tag);
@@ -1553,81 +1646,91 @@ function wordsResolve(){const m=LB&&LB.match;if(!m||m.game!=='words'||m.result||
   NET.update(p).catch(()=>{})}
 
 /* ---------- Der Dümmste fliegt ---------- */
-const DQ=['Wie heißt die Hauptstadt von Australien?','Wie viele Beine hat eine Spinne?','In welchem Land steht der Eiffelturm?','Welches ist das größte Säugetier der Welt?','Wie viele Tage hat ein Schaltjahr?','Woraus besteht Wasser chemisch?','Wie heißt der größte Planet unseres Sonnensystems?','Welche Farbe entsteht, wenn man Blau und Gelb mischt?','Wie viele Kontinente gibt es?','Wer malte die Mona Lisa?','Wie viele Minuten hat ein Fußballspiel regulär?','Welches Tier ist das schnellste an Land?','Wie heißt der längste Fluss der Welt?','In welchem Jahr fiel die Berliner Mauer?','Wie viele Zähne hat ein erwachsener Mensch normalerweise?','Welches Gas atmen Pflanzen tagsüber ein?','Wie heißt die Währung in Japan?','Welcher Planet ist der Sonne am nächsten?','Wie viele Saiten hat eine normale Gitarre?','Welches Organ pumpt das Blut durch den Körper?','Wie heißt das höchste Gebirge der Welt?','Wie viele Bundesländer hat Deutschland?','Welches Element hat das Kürzel O?','Wie nennt man ein Dreieck mit drei gleich langen Seiten?','Wer schrieb „Faust“?','Wie viele Farben hat ein Regenbogen?','Welches Tier legt die größten Eier?','Wie heißt die Hauptstadt von Italien?','Wie viele Sekunden hat eine Stunde?','Welcher Ozean ist der größte?','Wie viele Spieler stehen bei einer Fußballmannschaft auf dem Feld?','Was misst man mit einem Thermometer?','Wie heißt der kleinste Planet unseres Sonnensystems?','Welches Metall ist bei Zimmertemperatur flüssig?','Wie viele Ecken hat ein Würfel?','In welchem Erdteil liegt Ägypten?','Wie nennt man ein Baby-Hund?','Welche Blutgruppe ist der Universalspender?','Wie viele Buchstaben hat das deutsche Alphabet?','Wer hat die Relativitätstheorie aufgestellt?','Wie heißt die Hauptstadt von Spanien?','Welches Tier wird König der Tiere genannt?','Wie viele Herzen hat ein Oktopus?','Welcher Monat hat nur 28 oder 29 Tage?','Wie nennt man gefrorenes Wasser?','Wie viele Planeten hat unser Sonnensystem?','Welche Sportart spielt man in Wimbledon?','Wie heißt das Fabelwesen mit einem Horn auf der Stirn?','Welches Vitamin steckt vor allem in Zitronen?','Wie viele Streifen hat die US-Flagge?','Was ist schwerer: ein Kilo Federn oder ein Kilo Steine?','Wie nennt man einen Arzt für Tiere?','Welcher Vogel kann nicht fliegen, aber gut schwimmen?','Wie heißt die längste Mauer der Welt?','Welches Land hat die meisten Einwohner?','Wie viele Beine hat ein Insekt?','Welcher Fluss fließt durch Paris?','Was ist der höchste Berg Deutschlands?','Wie nennt man die Lehre von den Sternen?','Welche Zahl kommt nach 999?','Wie viele Räder hat ein normales Motorrad?','Welches Tier ist bekannt für sein gutes Gedächtnis?','In welchem Land wurde die Pizza erfunden?','Wie heißt das Gegenteil von „Tag“?','Welcher Stoff macht Blätter grün?','Wie viele Karten hat ein Skatblatt?','Wer war der erste Mensch auf dem Mond?','Wie viele Grad hat ein rechter Winkel?','Welches Tier hat einen Rüssel?','Wie heißt die Hauptstadt von Griechenland?','Was passiert mit Wasser bei 100 Grad Celsius?','Wie viele Zwerge hatte Schneewittchen?','Welches Instrument hat schwarze und weiße Tasten?','Wie nennt man einen Wissenschaftler, der Dinosaurier erforscht?','Welche Farbe hat Chlorophyll?','Wie heißt der nächste Stern zur Erde?','Wie viele Ringe hat das olympische Symbol?','Welches Land ist für seine Pyramiden berühmt?','Wie nennt man ein Wort, das vorwärts und rückwärts gleich ist?','Wie viele Beine hat ein Tausendfüßler ungefähr – rate einfach!','Welches Tier würdest du mitnehmen, wenn du eine einsame Insel hättest, und warum?','Wenn du einen Tag unsichtbar wärst – was wäre das Erste, das du tust?','Erfinde eine neue Pizza-Sorte und gib ihr einen Namen.','Welches Schulfach würdest du abschaffen und wodurch ersetzen?','Wofür würdest du eine Zeitmaschine benutzen?','Welcher Superheld wärst du am liebsten und warum?','Wie würdest du einem Außerirdischen ein Butterbrot erklären?','Was wäre ein richtig schlechter Name für ein Haustier?','Welche Erfindung fehlt der Welt noch dringend?'];
+const DQ=[["Wie heißt die Hauptstadt von Australien?","Canberra"],["Wie heißt die Hauptstadt von Italien?","Rom"],["Wie heißt die Hauptstadt von Spanien?","Madrid"],["Wie heißt die Hauptstadt von Griechenland?","Athen"],["Wie heißt die Hauptstadt von Frankreich?","Paris"],["Wie heißt die Hauptstadt von Österreich?","Wien"],["Wie heißt die Hauptstadt der Schweiz?","Bern (Bundesstadt)"],["Wie heißt die Hauptstadt von Polen?","Warschau"],["Wie heißt die Hauptstadt von Portugal?","Lissabon"],["Wie heißt die Hauptstadt von Schweden?","Stockholm"],["Wie heißt die Hauptstadt von Norwegen?","Oslo"],["Wie heißt die Hauptstadt von Dänemark?","Kopenhagen"],["Wie heißt die Hauptstadt von Finnland?","Helsinki"],["Wie heißt die Hauptstadt der Türkei?","Ankara"],["Wie heißt die Hauptstadt von Kanada?","Ottawa"],["Wie heißt die Hauptstadt von Brasilien?","Brasília"],["Wie heißt die Hauptstadt der USA?","Washington, D.C."],["Wie heißt die Hauptstadt von Japan?","Tokio"],["Wie heißt die Hauptstadt von China?","Peking"],["Wie heißt die Hauptstadt von Russland?","Moskau"],["Wie heißt die Hauptstadt von Ägypten?","Kairo"],["Wie heißt die Hauptstadt von Tschechien?","Prag"],["Wie heißt die Hauptstadt von Ungarn?","Budapest"],["Wie heißt die Hauptstadt von Irland?","Dublin"],["Wie heißt die Hauptstadt von Island?","Reykjavík"],["Wie heißt die Hauptstadt von Argentinien?","Buenos Aires"],["Wie heißt die Hauptstadt von Südkorea?","Seoul"],["Wie heißt die Hauptstadt von Thailand?","Bangkok"],["Wie heißt die Hauptstadt von Kroatien?","Zagreb"],["Wie heißt die Hauptstadt der Ukraine?","Kiew"],["Wie heißt die Hauptstadt von Belgien?","Brüssel"],["Wie heißt die Hauptstadt der Niederlande?","Amsterdam"],["Wie heißt die Hauptstadt von Bayern?","München"],["Wie heißt die Hauptstadt von Hessen?","Wiesbaden"],["Wie heißt die Hauptstadt von Niedersachsen?","Hannover"],["Wie heißt die Hauptstadt von Baden-Württemberg?","Stuttgart"],["Wie heißt die Hauptstadt von Nordrhein-Westfalen?","Düsseldorf"],["Wie heißt die Hauptstadt von Sachsen?","Dresden"],["Wie heißt die Hauptstadt von Brandenburg?","Potsdam"],["In welchem Land steht der Eiffelturm?","Frankreich"],["In welchem Land steht der Schiefe Turm von Pisa?","Italien"],["In welcher Stadt steht das Kolosseum?","Rom"],["In welcher Stadt steht das Brandenburger Tor?","Berlin"],["In welcher Stadt steht der Big Ben?","London"],["In welcher Stadt steht die Freiheitsstatue?","New York"],["In welchem Land steht das Taj Mahal?","Indien"],["In welchem Land liegt Machu Picchu?","Peru"],["In welchem Land wurde die Pizza erfunden?","Italien"],["Welches Land ist für die Pyramiden von Gizeh berühmt?","Ägypten"],["Auf welchem Kontinent liegt Ägypten?","Afrika"],["Auf welchem Kontinent liegt Brasilien?","Südamerika"],["Auf welchem Kontinent liegt Indien?","Asien"],["Wie viele Kontinente gibt es nach dem üblichen Modell?","7"],["Welcher Kontinent ist der größte?","Asien"],["Welcher Kontinent ist der kleinste?","Australien"],["Welcher Ozean ist der größte?","Der Pazifik"],["Welcher Ozean liegt zwischen Europa und Amerika?","Der Atlantik"],["Welches Land hat die größte Fläche der Welt?","Russland"],["Welches ist das kleinste Land der Welt?","Vatikanstadt"],["Welcher Fluss fließt durch Paris?","Die Seine"],["Welcher Fluss fließt durch London?","Die Themse"],["Welcher Fluss fließt durch Köln?","Der Rhein"],["Welcher Fluss fließt durch Hamburg?","Die Elbe"],["Welcher Fluss fließt durch Wien?","Die Donau"],["Welcher Fluss fließt durch München?","Die Isar"],["Was ist der höchste Berg der Welt?","Mount Everest"],["Was ist der höchste Berg Deutschlands?","Die Zugspitze"],["In welchem Gebirge liegt der Mount Everest?","Im Himalaya"],["Welches Gebirge liegt zwischen Deutschland und Italien?","Die Alpen"],["Welche Wüste ist die größte heiße Wüste der Welt?","Die Sahara"],["Wie viele Bundesländer hat Deutschland?","16"],["Wie viele Nachbarländer hat Deutschland?","9"],["Welches Bundesland ist flächenmäßig das größte?","Bayern"],["Welches Bundesland ist flächenmäßig das kleinste?","Bremen"],["Welche Farben hat die deutsche Flagge?","Schwarz, Rot, Gold"],["Welche Farben hat die französische Flagge?","Blau, Weiß, Rot"],["Welche Farben hat die italienische Flagge?","Grün, Weiß, Rot"],["Welches Land hat ein rotes Ahornblatt auf der Flagge?","Kanada"],["Welches Land hat einen roten Punkt auf weißem Grund als Flagge?","Japan"],["Wie viele Streifen hat die Flagge der USA?","13"],["Wie viele Sterne hat die Flagge der USA?","50"],["Wie viele Sterne hat die Flagge der Europäischen Union?","12"],["Welches Land sieht auf der Karte wie ein Stiefel aus?","Italien"],["Welche Stadt nennt man „Big Apple“?","New York"],["Zu welchem Land gehört die Insel Mallorca?","Spanien"],["Zu welchem Land gehört die Insel Kreta?","Griechenland"],["Zu welchem Land gehört Grönland?","Dänemark"],["An welchen zwei Meeren liegt Deutschland?","Nordsee und Ostsee"],["Wie heißt der größte See, der ganz oder teilweise in Deutschland liegt?","Der Bodensee"],["Wie heißt die lange historische Mauer in China?","Die Chinesische Mauer"],["In welchem Land liegt die Stadt Istanbul?","Türkei"],["In welchem Land liegt die Stadt Barcelona?","Spanien"],["In welchem Land liegt die Stadt Dubai?","Vereinigte Arabische Emirate"],["In welchem Land liegt die Stadt Sydney?","Australien"],["In welchem Land liegt die Stadt Toronto?","Kanada"],["Welche Sprache spricht man in Brasilien?","Portugiesisch"],["Welche Sprache spricht man in Mexiko hauptsächlich?","Spanisch"],["Welche Sprache spricht man in Österreich?","Deutsch"],["Wie heißt die Währung in Japan?","Yen"],["Wie heißt die Währung in den USA?","US-Dollar"],["Wie heißt die Währung in Großbritannien?","Pfund"],["Wie heißt die Währung in der Schweiz?","Franken"],["Welche Währung hatte Deutschland vor dem Euro?","D-Mark"],["Wie viele Cent sind ein Euro?","100"],["Wie viele Beine hat eine Spinne?","8"],["Wie viele Beine hat ein Insekt?","6"],["Wie viele Beine hat eine Biene?","6"],["Wie viele Arme hat ein Oktopus?","8"],["Wie viele Herzen hat ein Oktopus?","3"],["Was ist das größte Säugetier der Welt?","Der Blauwal"],["Was ist das größte Landtier der Welt?","Der Afrikanische Elefant"],["Welches Tier ist das schnellste an Land?","Der Gepard"],["Welches Tier ist das höchste der Welt?","Die Giraffe"],["Welches Tier legt die größten Eier?","Der Strauß"],["Welcher Vogel ist der größte der Welt?","Der Strauß"],["Welches Tier wird „König der Tiere“ genannt?","Der Löwe"],["Welches Tier hat einen Rüssel und Stoßzähne?","Der Elefant"],["Welches schwarz-weiße Tier frisst fast nur Bambus?","Der Große Panda"],["Welcher Vogel kann nicht fliegen, aber sehr gut schwimmen?","Der Pinguin"],["Welche Tiere machen Honig?","Bienen"],["Welches Tier baut Dämme in Flüssen?","Der Biber"],["Welches Tier trägt sein Junges in einem Beutel und hüpft?","Das Känguru"],["Welches Tier kann seine Hautfarbe wechseln und hat eine lange Klebezunge?","Das Chamäleon"],["Aus welchem Tier wird ein Schmetterling?","Aus einer Raupe"],["Aus welchem Tier wird ein Frosch?","Aus einer Kaulquappe"],["Wie nennt man ein Hundebaby?","Welpe"],["Wie nennt man ein Katzenbaby?","Kätzchen (Kitten)"],["Wie nennt man ein Schafbaby?","Lamm"],["Wie nennt man ein Pferdebaby?","Fohlen"],["Wie nennt man ein Kuhbaby?","Kalb"],["Wie nennt man ein Schweinebaby?","Ferkel"],["Wie nennt man ein Hühnerbaby?","Küken"],["Wie nennt man ein männliches Huhn?","Hahn"],["Wie nennt man ein weibliches Pferd?","Stute"],["Wie nennt man ein männliches Schwein?","Eber"],["Wie nennt man ein männliches Schaf?","Widder (Bock)"],["Wie nennt man eine Gruppe von Wölfen?","Rudel"],["Wie nennt man eine Gruppe von Fischen?","Schwarm"],["Wie nennt man das Haus eines Vogels?","Nest"],["Wie nennt man Tiere, die nur Pflanzen fressen?","Pflanzenfresser (Herbivoren)"],["Wie nennt man Tiere, die nur Fleisch fressen?","Fleischfresser (Karnivoren)"],["Ist ein Wal ein Fisch oder ein Säugetier?","Ein Säugetier"],["Ist eine Spinne ein Insekt?","Nein, ein Spinnentier"],["Womit atmen Fische?","Mit Kiemen"],["Welches Tier macht „Muh“?","Die Kuh"],["Wie viele Höcker hat ein Dromedar?","1"],["Wie viele Höcker hat ein Trampeltier?","2"],["Was fressen Koalas hauptsächlich?","Eukalyptusblätter"],["Auf welchem Kontinent leben Kängurus in freier Wildbahn?","Australien"],["Leben Pinguine am Nordpol?","Nein, auf der Südhalbkugel"],["Leben Eisbären am Nordpol oder am Südpol?","Am Nordpol (Arktis)"],["Welches Tier schläft kopfüber und nutzt Ultraschall?","Die Fledermaus"],["Welches Tier hat Stacheln und rollt sich zur Kugel ein?","Der Igel"],["Welches Tier trägt sein Haus auf dem Rücken und schleimt?","Die Schnecke"],["Welcher Fisch hat mehrere Zahnreihen, die ständig nachwachsen?","Der Hai"],["Welche Farbe hat ein Flamingo meistens?","Rosa"],["Warum sind Flamingos rosa?","Wegen ihrer Nahrung (Krebse und Algen mit Carotinoiden)"],["Welches Tier ist mit dem Menschen am nächsten verwandt?","Der Schimpanse (und Bonobo)"],["Wie heißt der männliche Hirsch mit dem großen Kopfschmuck?","Hirsch – der Kopfschmuck heißt Geweih"],["Wie nennt man einen Arzt für Tiere?","Tierarzt"],["Woraus besteht Wasser chemisch?","Wasserstoff und Sauerstoff (H₂O)"],["Welches chemische Element hat das Symbol O?","Sauerstoff"],["Welches chemische Element hat das Symbol H?","Wasserstoff"],["Welches chemische Element hat das Symbol C?","Kohlenstoff"],["Welches chemische Element hat das Symbol Fe?","Eisen"],["Welches chemische Element hat das Symbol Au?","Gold"],["Welches chemische Element hat das Symbol Ag?","Silber"],["Welches chemische Element hat das Symbol Na?","Natrium"],["Welches Metall ist bei Zimmertemperatur flüssig?","Quecksilber"],["Welches Gas nehmen Pflanzen für die Fotosynthese auf?","Kohlenstoffdioxid (CO₂)"],["Welches Gas brauchen Menschen zum Atmen?","Sauerstoff"],["Aus welchem Gas besteht die Luft hauptsächlich?","Stickstoff"],["Welcher Stoff macht Blätter grün?","Chlorophyll"],["Bei wie viel Grad Celsius gefriert Wasser?","0 °C"],["Bei wie viel Grad Celsius kocht Wasser auf Meereshöhe?","100 °C"],["Wie nennt man gefrorenes Wasser?","Eis"],["Wie nennt man gasförmiges Wasser?","Wasserdampf"],["Schwimmt Eis auf Wasser?","Ja, es hat eine geringere Dichte"],["Wie heißt der größte Planet unseres Sonnensystems?","Jupiter"],["Wie heißt der kleinste Planet unseres Sonnensystems?","Merkur"],["Welcher Planet ist der Sonne am nächsten?","Merkur"],["Welcher Planet wird „Roter Planet“ genannt?","Mars"],["Welcher Planet ist für seine großen Ringe bekannt?","Saturn"],["Welcher Planet ist am weitesten von der Sonne entfernt?","Neptun"],["Wie viele Planeten hat unser Sonnensystem?","8"],["Ist Pluto noch ein Planet?","Nein, seit 2006 ein Zwergplanet"],["Wie viele Monde hat die Erde?","1"],["Ist die Sonne ein Planet oder ein Stern?","Ein Stern"],["Wie heißt unsere Galaxie?","Milchstraße"],["Wer war der erste Mensch auf dem Mond?","Neil Armstrong"],["In welchem Jahr landeten die ersten Menschen auf dem Mond?","1969"],["Wie lange braucht die Erde für eine Runde um die Sonne?","Ein Jahr (rund 365 Tage)"],["Wie lange braucht die Erde für eine Drehung um sich selbst?","Etwa 24 Stunden (ein Tag)"],["Dreht sich die Sonne um die Erde oder die Erde um die Sonne?","Die Erde um die Sonne"],["Wie nennt man die Wissenschaft von den Sternen und Planeten?","Astronomie"],["Was ist schneller: Licht oder Schall?","Licht"],["Wie schnell ist das Licht ungefähr (in km pro Sekunde)?","Rund 300.000 km/s"],["Was sieht man bei einem Gewitter zuerst: Blitz oder Donner?","Den Blitz"],["Was misst man mit einem Thermometer?","Die Temperatur"],["Was misst man mit einem Kompass?","Die Himmelsrichtung"],["Was misst man mit einer Waage?","Das Gewicht (die Masse)"],["In welcher Einheit misst man elektrische Spannung?","Volt"],["In welcher Einheit misst man elektrische Stromstärke?","Ampere"],["In welcher Einheit misst man Leistung?","Watt"],["In welcher Einheit misst man Kraft?","Newton"],["Wie heißt die Kraft, die uns auf der Erde hält?","Schwerkraft (Gravitation)"],["Wer stellte die Relativitätstheorie auf?","Albert Einstein"],["Welcher Forscher ist für die Geschichte mit dem fallenden Apfel bekannt?","Isaac Newton"],["Welche Farbe haben Wolken bei schönem Wetter?","Weiß"],["Welche Farbe hat der Himmel tagsüber bei klarem Wetter?","Blau"],["Welche Farbe entsteht aus Blau und Gelb?","Grün"],["Welche Farbe entsteht aus Rot und Gelb?","Orange"],["Welche Farbe entsteht aus Rot und Blau?","Lila (Violett)"],["Welche Farbe entsteht aus Schwarz und Weiß?","Grau"],["Welche Farbe entsteht aus Rot und Weiß?","Rosa"],["Was sind die drei Grundfarben in der Malerei?","Rot, Blau, Gelb"],["Wie viele Farben zählt man üblicherweise im Regenbogen?","7"],["Welche Farbe hat Schnee?","Weiß"],["Welche Farbe hat eine reife Banane?","Gelb"],["Welche Farbe hat ein Stoppschild?","Rot"],["Welche Farbe hat das Licht der Ampel, wenn man gehen darf?","Grün"],["Was ist härter: Diamant oder Eisen?","Diamant"],["Was ist schwerer: ein Kilo Federn oder ein Kilo Steine?","Beides gleich schwer"],["Welches Organ pumpt das Blut durch den Körper?","Das Herz"],["Mit welchem Organ denkt der Mensch?","Mit dem Gehirn"],["Mit welchem Organ atmet der Mensch?","Mit der Lunge"],["Welche Organe filtern das Blut und bilden Urin?","Die Nieren"],["Was ist das größte Organ des Menschen?","Die Haut"],["Wie viele Zähne hat ein Erwachsener mit Weisheitszähnen?","32"],["Wie viele Knochen hat ein erwachsener Mensch ungefähr?","Etwa 206"],["Wie viele Finger hat ein Mensch normalerweise (mit Daumen)?","10"],["Wie viele Herzkammern und Vorhöfe hat das menschliche Herz zusammen?","4"],["Wie viel Grad Celsius beträgt die normale Körpertemperatur?","Etwa 37 °C"],["Wie viele Sinne hat der Mensch nach klassischer Zählung?","5"],["Wie heißt der längste Knochen im menschlichen Körper?","Oberschenkelknochen"],["Welche Farbe hat Blut im menschlichen Körper?","Rot"],["Welches Vitamin steckt vor allem in Zitrusfrüchten?","Vitamin C"],["Welches Vitamin bildet der Körper mit Sonnenlicht?","Vitamin D"],["Welche Blutgruppe gilt als Universalspender?","0 negativ"],["Wie nennt man einen Arzt für Zähne?","Zahnarzt"],["Wie nennt man einen Arzt für Kinder?","Kinderarzt"],["Wie viele Tage hat ein Schaltjahr?","366"],["Wie viele Tage hat ein normales Jahr?","365"],["Wie viele Monate hat ein Jahr?","12"],["Wie viele Wochen hat ein Jahr ungefähr?","52"],["Wie viele Stunden hat ein Tag?","24"],["Wie viele Minuten hat eine Stunde?","60"],["Wie viele Sekunden hat eine Stunde?","3600"],["Wie viele Minuten hat ein Tag?","1440"],["Welcher Monat hat nur 28 oder 29 Tage?","Februar"],["Wie viele Tage hat der Juli?","31"],["Wie viele Tage hat der September?","30"],["Alle wie viele Jahre gibt es normalerweise ein Schaltjahr?","Alle 4 Jahre"],["Welcher Tag kommt nach Mittwoch?","Donnerstag"],["Welcher Monat kommt nach Mai?","Juni"],["In welchem Monat ist Halloween?","Oktober"],["An welchem Datum ist Heiligabend?","24. Dezember"],["An welchem Datum ist Silvester?","31. Dezember"],["An welchem Datum ist der Tag der Deutschen Einheit?","3. Oktober"],["Wie viele Jahre sind ein Jahrzehnt?","10"],["Wie viele Jahre sind ein Jahrhundert?","100"],["Wie viele Jahre sind ein Jahrtausend?","1000"],["Welche Jahreszeit kommt nach dem Herbst?","Winter"],["Wie viel ist 7 mal 8?","56"],["Wie viel ist 9 mal 6?","54"],["Wie viel ist 12 mal 12?","144"],["Wie viel ist 15 mal 3?","45"],["Wie viel ist 100 geteilt durch 4?","25"],["Wie viel ist 81 geteilt durch 9?","9"],["Wie viel ist 17 plus 26?","43"],["Wie viel ist 100 minus 37?","63"],["Wie viel ist 2 plus 2 mal 2?","6 (Punkt vor Strich)"],["Wie viel sind 10 Prozent von 250?","25"],["Wie viel sind 50 Prozent von 90?","45"],["Wie viel sind 25 Prozent von 80?","20"],["Was ist die Wurzel aus 64?","8"],["Was ist die Wurzel aus 144?","12"],["Was ist die Hälfte von 150?","75"],["Was ist das Doppelte von 75?","150"],["Welche Zahl kommt nach 999?","1000"],["Wie viele Nullen hat eine Million?","6"],["Wie viele Nullen hat eine Milliarde?","9"],["Was ist größer: ein halb oder ein Drittel?","Ein halb"],["Ist 0 eine gerade Zahl?","Ja"],["Was ist die kleinste Primzahl?","2"],["Ist 9 eine Primzahl?","Nein (3 mal 3)"],["Wie beginnt die Zahl Pi?","3,14"],["Wie viele Ecken hat ein Würfel?","8"],["Wie viele Flächen hat ein Würfel?","6"],["Wie viele Kanten hat ein Würfel?","12"],["Wie viele Ecken hat ein Sechseck?","6"],["Wie viele Ecken hat ein Kreis?","Keine"],["Wie viele Grad hat ein rechter Winkel?","90"],["Wie viele Grad hat ein Kreis?","360"],["Wie groß ist die Winkelsumme im Dreieck?","180 Grad"],["Wie nennt man ein Dreieck mit drei gleich langen Seiten?","Gleichseitig"],["Wie nennt man ein Viereck mit vier gleichen Seiten und rechten Winkeln?","Quadrat"],["Wie heißt die Regel a² + b² = c²?","Satz des Pythagoras"],["Wie viele Zentimeter hat ein Meter?","100"],["Wie viele Meter hat ein Kilometer?","1000"],["Wie viele Gramm hat ein Kilogramm?","1000"],["Wie viele Kilogramm hat eine Tonne?","1000"],["Wie viele Milliliter hat ein Liter?","1000"],["Wie viel ist ein Dutzend?","12"],["Welche Augenzahl ergeben gegenüberliegende Würfelseiten zusammen?","7"],["Welche Zahl steht für das römische V?","5"],["Welche Zahl steht für das römische X?","10"],["Welche Zahl steht für das römische L?","50"],["Welche Zahl steht für das römische C?","100"],["Wer malte die Mona Lisa?","Leonardo da Vinci"],["Wer malte „Die Sternennacht“?","Vincent van Gogh"],["Welcher Maler schnitt sich einen Teil seines Ohrs ab?","Vincent van Gogh"],["In welchem Museum hängt die Mona Lisa?","Im Louvre (Paris)"],["Wer schrieb „Faust“?","Johann Wolfgang von Goethe"],["Wer schrieb „Die Räuber“ und „Wilhelm Tell“?","Friedrich Schiller"],["Wer schrieb „Romeo und Julia“?","William Shakespeare"],["Wer schrieb „Pippi Langstrumpf“?","Astrid Lindgren"],["Wer schrieb „Die unendliche Geschichte“?","Michael Ende"],["Wer schrieb „Die Verwandlung“?","Franz Kafka"],["Welche Brüder sammelten berühmte deutsche Märchen?","Die Brüder Grimm"],["Wie viele Zwerge gibt es bei Schneewittchen?","7"],["Welches Märchenmädchen verliert einen Schuh auf dem Ball?","Aschenputtel"],["Welches Märchenmädchen hat extrem lange Haare?","Rapunzel"],["Wen will Rotkäppchen besuchen?","Ihre Großmutter"],["Woraus besteht das Hexenhaus bei Hänsel und Gretel?","Aus Lebkuchen (und Süßem)"],["Was muss die Prinzessin küssen, damit er zum Prinzen wird?","Einen Frosch"],["Wer schläft 100 Jahre lang?","Dornröschen"],["Welche Tiere sind die Bremer Stadtmusikanten?","Esel, Hund, Katze, Hahn"],["Wie heißt das Fabelwesen mit einem Horn auf der Stirn?","Einhorn"],["Wie heißt das Fabelwesen, das Feuer speit?","Drache"],["Welches Fabelwesen ist halb Mensch, halb Fisch?","Meerjungfrau"],["Wer ist in der griechischen Mythologie der oberste Gott?","Zeus"],["Wie heißt der griechische Gott des Meeres?","Poseidon"],["Welcher Komponist wurde fast taub und schrieb trotzdem weiter?","Ludwig van Beethoven"],["Wer komponierte „Die Zauberflöte“?","Wolfgang Amadeus Mozart"],["Wie viele Saiten hat eine normale Gitarre?","6"],["Wie viele Saiten hat eine Geige?","4"],["Wie viele Tasten hat ein normales Klavier?","88"],["Welches Instrument hat schwarze und weiße Tasten?","Klavier"],["Mit welchem Gegenstand streicht man eine Geige?","Mit einem Bogen"],["Zu welcher Instrumentengruppe gehört die Trompete?","Blechblasinstrumente"],["Zu welcher Instrumentengruppe gehört die Trommel?","Schlaginstrumente"],["Wie viele Musiker spielen in einem Quartett?","4"],["In welchem Jahr fiel die Berliner Mauer?","1989"],["In welchem Jahr war die deutsche Wiedervereinigung?","1990"],["In welchem Jahr begann der Erste Weltkrieg?","1914"],["In welchem Jahr endete der Erste Weltkrieg?","1918"],["In welchem Jahr begann der Zweite Weltkrieg?","1939"],["In welchem Jahr endete der Zweite Weltkrieg?","1945"],["In welchem Jahr erreichte Kolumbus Amerika?","1492"],["In welchem Jahr begann die Französische Revolution?","1789"],["In welchem Jahr sank die Titanic?","1912"],["Womit stieß die Titanic zusammen?","Mit einem Eisberg"],["Wer war der erste Bundeskanzler der Bundesrepublik Deutschland?","Konrad Adenauer"],["Wer war der erste Präsident der USA?","George Washington"],["Welche Frau war von 2005 bis 2021 deutsche Bundeskanzlerin?","Angela Merkel"],["Wer war der berühmte Kaiser der Franzosen, der bei Waterloo verlor?","Napoleon"],["Wie hieß die ägyptische Königin, die mit Caesar zusammen war?","Kleopatra"],["Wie nannte man die Könige im alten Ägypten?","Pharaonen"],["Wie nennt man die Schrift der alten Ägypter?","Hieroglyphen"],["Welche Sprache sprachen die alten Römer?","Latein"],["Wer erfand den Buchdruck mit beweglichen Lettern in Europa?","Johannes Gutenberg"],["Wer wurde durch seine praxistaugliche Glühbirne berühmt?","Thomas Edison"],["Wer baute das erste Auto mit Benzinmotor (1886)?","Carl Benz"],["Welche Brüder machten 1903 den ersten Motorflug?","Die Brüder Wright"],["Welche Stadt wurde 79 n. Chr. vom Vesuv verschüttet?","Pompeji"],["Wie nannte man die Kämpfer in römischen Arenen?","Gladiatoren"],["Mit welchem Trick kamen die Griechen nach Troja hinein?","Mit dem Trojanischen Pferd"],["Wie nennt man einen Wissenschaftler, der Dinosaurier erforscht?","Paläontologe"],["Starben die Dinosaurier vor oder nach den ersten Menschen aus?","Lange davor (vor etwa 66 Millionen Jahren)"],["War der Triceratops ein Pflanzen- oder ein Fleischfresser?","Pflanzenfresser"],["Wie viele Hörner hatte ein Triceratops?","3"],["Wie viele Spieler hat eine Fußballmannschaft auf dem Feld?","11"],["Wie viele Minuten dauert ein Fußballspiel regulär?","90"],["Welche Karte bekommt man beim Fußball für einen Platzverweis?","Rot"],["Alle wie viele Jahre findet die Fußball-WM der Männer statt?","Alle 4 Jahre"],["Welches Land gewann die Fußball-WM 2014?","Deutschland"],["Wie viele Punkte bekommt man in der Bundesliga für einen Sieg?","3"],["Wie viele Spieler hat ein Basketballteam auf dem Feld?","5"],["Wie viele Spieler hat ein Handballteam auf dem Feld (mit Torwart)?","7"],["Wie viele Spieler hat ein Hallen-Volleyballteam auf dem Feld?","6"],["Wie viele Ringe hat das olympische Symbol?","5"],["Alle wie viele Jahre finden Olympische Sommerspiele statt?","Alle 4 Jahre"],["Welche Medaille bekommt man für den zweiten Platz?","Silber"],["Wie lang ist ein Marathon ungefähr?","Rund 42 Kilometer"],["Welche Sportart spielt man in Wimbledon?","Tennis"],["In welcher Sportart gibt es einen „Slam Dunk“?","Basketball"],["In welcher Sportart benutzt man einen Puck?","Eishockey"],["In welcher Sportart gibt es einen „Homerun“?","Baseball"],["In welcher Sportart gibt es „Schachmatt“?","Schach"],["Wie viele Felder hat ein Schachbrett?","64"],["Wie viele Figuren hat jeder Spieler zu Beginn beim Schach?","16"],["Wie viele Bauern hat jeder Spieler zu Beginn beim Schach?","8"],["Welche Schachfigur springt über andere?","Der Springer"],["Welche Schachfigur ist die beweglichste?","Die Dame"],["Wie viele Karten hat ein Skatblatt?","32"],["Wie viele Würfel braucht man bei Kniffel?","5"],["Wie viele Kegel stehen beim Bowling?","10"],["Welche Farbe trägt der Führende der Tour de France?","Gelb"],["Wie viele Runden hat ein Profi-Boxkampf höchstens?","12"],["Wie viele Reifen hat ein normales Auto auf der Straße?","4"],["Wie viele Räder hat ein Fahrrad?","2"],["Wie viele Räder hat ein Einrad?","1"],["Aus welcher Frucht macht man Wein?","Weintrauben"],["Aus welcher Frucht macht man Apfelmus?","Äpfel"],["Aus welchem Gemüse macht man Pommes?","Kartoffeln"],["Aus welchem Gemüse macht man Sauerkraut?","Weißkohl"],["Aus welchem Gemüse macht man klassisches Ketchup?","Tomaten"],["Aus was macht man Popcorn?","Mais"],["Aus was macht man Schokolade?","Kakaobohnen"],["Aus was macht man Butter?","Milch (Sahne)"],["Aus was macht man Rosinen?","Getrocknete Weintrauben"],["Aus was macht man Mehl?","Getreide (z. B. Weizen)"],["Aus was macht man klassischen Hummus?","Kichererbsen"],["Aus was macht man Guacamole?","Avocados"],["Aus was macht man Tofu?","Sojabohnen"],["Aus welchem Land kommt Sushi?","Japan"],["Aus welchem Land kommt die Paella?","Spanien"],["Aus welchem Land kommen Tacos?","Mexiko"],["Aus welchem Land kommt Fondue?","Schweiz"],["Aus welchem Land kommt das Croissant in seiner heutigen Form?","Frankreich"],["Welcher Käse ist auf einer klassischen Pizza?","Mozzarella"],["Welche Zutat lässt einen Hefeteig aufgehen?","Hefe"],["Wachsen Erdbeeren am Boden oder am Baum?","Am Boden"],["Wachsen Kartoffeln über oder unter der Erde?","Unter der Erde"],["Wachsen Bananen in Deutschland normalerweise im Freien?","Nein, sie brauchen tropisches Klima"],["Welche Frucht hat ihre Kerne außen?","Die Erdbeere"],["Welches Gemüse bringt einen beim Schneiden zum Weinen?","Die Zwiebel"],["Welches Gemüse mögen Hasen angeblich am liebsten?","Karotten"],["Ist eine Tomate botanisch Obst oder Gemüse?","Eine Frucht (Beere)"],["Ist die Gurke botanisch eine Frucht?","Ja"],["Was wird beim Kochen hart, obwohl es vorher flüssig ist?","Ein Ei"],["Welche Nuss kommt aus Kalifornien oft als Milch-Alternative?","Mandel"],["Welches Gewürz ist das teuerste der Welt?","Safran"],["Wie heißt der Baum, an dem Eicheln wachsen?","Eiche"],["Wie heißt der Baum mit der weißen Rinde?","Birke"],["An welchem Baum wachsen Kastanien?","Kastanienbaum"],["Verliert eine Tanne im Winter ihre Nadeln?","Nein, sie ist immergrün"],["Welche Pflanze brennt auf der Haut, wenn man sie berührt?","Brennnessel"],["Welche Blume dreht sich jung nach der Sonne?","Sonnenblume"],["Welche Blume wird zur Pusteblume?","Löwenzahn"],["Wie viele Blätter hat ein Glücksklee?","4"],["Welche Pflanze wächst in der Wüste und hat Stacheln?","Kaktus"],["Woran erkennt man das Alter eines gefällten Baums?","An den Jahresringen"],["Wie viele Buchstaben hat das Alphabet (ohne Umlaute und ß)?","26"],["Welcher Buchstabe kommt nach P?","Q"],["Welcher Buchstabe kommt vor M?","L"],["Wie viele Vokale gibt es ohne Umlaute?","5 (a, e, i, o, u)"],["Wie nennt man ein Wort, das rückwärts gleich ist?","Palindrom"],["Wie nennt man Wörter mit gleicher Bedeutung?","Synonyme"],["Was ist das Gegenteil von „mutig“?","Feige (ängstlich)"],["Was ist das Gegenteil von „Norden“?","Süden"],["Wie heißt die Mehrzahl von „Kaktus“?","Kakteen"],["Wie heißt die Mehrzahl von „Atlas“?","Atlanten (oder Atlasse)"],["Wie heißt die Steigerung von „gut“?","Gut, besser, am besten"],["Was heißt „Apfel“ auf Englisch?","apple"],["Was heißt „Schmetterling“ auf Englisch?","butterfly"],["Was heißt „Regenschirm“ auf Englisch?","umbrella"],["Was heißt „Bibliothek“ auf Englisch?","library"],["Was heißt „Danke“ auf Spanisch?","Gracias"],["Was heißt „Danke“ auf Französisch?","Merci"],["Was heißt „Hallo“ auf Italienisch?","Ciao"],["Was heißt „Eins, zwei, drei“ auf Spanisch?","Uno, dos, tres"],["Wofür steht die Abkürzung „z. B.“?","Zum Beispiel"],["Wofür steht die Abkürzung „USA“?","United States of America"],["Wofür steht die Abkürzung „LKW“?","Lastkraftwagen"],["Wofür steht die Abkürzung „WWW“?","World Wide Web"],["Wofür steht die Abkürzung „KI“?","Künstliche Intelligenz"],["Wofür steht die Abkürzung „DNA“ (auf Deutsch auch DNS)?","Desoxyribonukleinsäure"],["Wofür steht die Abkürzung „GPS“?","Global Positioning System"],["Wofür steht die Abkürzung „EU“?","Europäische Union"],["Wofür steht die Abkürzung „ADAC“?","Allgemeiner Deutscher Automobil-Club"],["Welche Firma stellt das iPhone her?","Apple"],["Welche Firma entwickelt Windows?","Microsoft"],["Wer gründete Microsoft zusammen mit Paul Allen?","Bill Gates"],["Wer gründete Facebook?","Mark Zuckerberg"],["Welche Firma steckt hinter Mario und Zelda?","Nintendo"],["Welche Farbe hat die Mütze von Super Mario?","Rot"],["Wie heißt Marios Bruder?","Luigi"],["Welche Firma stellt die PlayStation her?","Sony"],["Aus was baut man in Minecraft zuerst eine Werkbank?","Aus Holzbrettern"],["Welches Minecraft-Monster explodiert neben dir?","Der Creeper"],["Wie heißt das Videospiel mit den fallenden Blöcken aus Russland?","Tetris"],["Aus wie vielen Bits besteht ein Byte?","8"],["Welche zwei Ziffern benutzt ein Computer im Binärsystem?","0 und 1"],["Welche Tastenkombination kopiert am Windows-PC Text?","Strg + C"],["Wie viele Ziffern hat eine deutsche Postleitzahl?","5"],["Welche Nummer wählt man in Deutschland für Feuerwehr und Rettungsdienst?","112"],["Welche Nummer wählt man in Deutschland für die Polizei?","110"],["Wie viele Stunden Zeitunterschied gibt es zwischen Sommer- und Winterzeit?","1 Stunde"],["In welcher Himmelsrichtung geht die Sonne auf?","Im Osten"],["In welcher Himmelsrichtung geht die Sonne unter?","Im Westen"],["Wie viele Himmelsrichtungen (Haupt) gibt es?","4"],["Wohin zeigt eine Kompassnadel?","Nach Norden"],["Wie nennt man die Linie, die die Erde in Nord- und Südhalbkugel teilt?","Äquator"],["Ist es in Australien im Dezember Sommer oder Winter?","Sommer"],["Wie nennt man eine Riesenwelle nach einem Seebeben?","Tsunami"],["Wie nennt man das flüssige Gestein, das aus Vulkanen fließt?","Lava"],["Mit welcher Skala wird die Stärke von Erdbeben oft angegeben?","Richterskala (heute Momenten-Magnitude)"],["Was entsteht, wenn es regnet und die Sonne scheint?","Ein Regenbogen"],["Warum ist das Meer salzig?","Flüsse spülen gelöste Salze aus Gestein hinein"],["Kann man im Weltall Geräusche hören?","Nein, dort fehlt die Luft"],["Woraus wird Papier hauptsächlich gemacht?","Aus Holz (Zellstoff)"],["Woraus wird Glas hauptsächlich gemacht?","Aus Quarzsand"],["Woraus wird Wolle gemacht?","Aus dem Fell von Schafen"],["Von welchem Tier kommt echte Seide?","Von der Seidenraupe"],["Womit löscht man brennendes Fett auf keinen Fall?","Mit Wasser"],["Was braucht Feuer zum Brennen außer Brennstoff und Hitze?","Sauerstoff"],["Welche Batterie-Pole gibt es?","Plus und Minus"],["Was passiert, wenn man zwei gleiche Magnetpole aneinanderhält?","Sie stoßen sich ab"],["Leitet Holz oder Kupfer besser Strom?","Kupfer"],["In welchen Müll gehört in Deutschland eine leere Weinflasche ohne Pfand?","In den Altglascontainer"],["Wer wählt in Deutschland den Bundeskanzler?","Der Bundestag"],["Ab wie viel Jahren darf man in Deutschland bei der Bundestagswahl wählen?","Ab 18"],["Wie heißt das deutsche Parlament?","Bundestag"],["In welchem Gebäude tagt der Bundestag?","Im Reichstagsgebäude (Berlin)"],["Wie heißt die deutsche Verfassung?","Grundgesetz"],["Wie heißt der Wohn- und Amtssitz des US-Präsidenten?","Das Weiße Haus"],["Welche Farbe hat der Panda-Bär?","Schwarz und Weiß"],["Wie viele Türchen hat ein klassischer Adventskalender?","24"],["Wie viele Kerzen hat ein Adventskranz?","4"],["Welches Tier zieht den Schlitten vom Weihnachtsmann?","Rentiere"],["Welche Farbe hat die Nase von Rudolph?","Rot"],["Welches Tier versteckt der Sage nach Ostereier?","Der Osterhase"],["Welches Gemüse höhlt man an Halloween aus?","Kürbis"],["Welches Obst soll täglich den Doktor fernhalten?","Ein Apfel"],["Welches Tier hat angeblich neun Leben (auf Deutsch sieben)?","Die Katze"]];
+const dD=()=>LB&&LB.match&&LB.match.d,dAlive=D=>D.order.filter(id=>D.lives[id]>0),dDead=D=>D.order.filter(id=>!(D.lives[id]>0));
+function dnames(id){const D=dD();return esc((D&&D.names&&D.names[id])||(LB.members&&LB.members[id]&&LB.members[id].name)||'?')}
+/* Fragen ziehen: der OP merkt sich, was schon dran war, damit sich nichts wiederholt */
+function dPick(n){let used=load('arc.dq.used',[]);if(!Array.isArray(used)||used.length+n>DQ.length)used=[];const u=new Set(used),free=shuffle(DQ.map((_,i)=>i).filter(i=>!u.has(i))).slice(0,n);store('arc.dq.used',used.concat(free));return free.map(i=>({q:DQ[i][0],a:DQ[i][1]}))}
+/* neue Runde: jeder bekommt andere Fragen, es ist immer nur einer dran */
+function dRound(o,fin,round){const L=LB.lobby||{},ids=shuffle(o.order.filter(id=>o.lives[id]>0)),nq=fin?(L.dfq||3):1,pool=dPick(ids.length*nq),qs={};
+  ids.forEach((id,i)=>{qs[id]={};for(let k=0;k<nq;k++)qs[id]['k'+k]=pool[i*nq+k]});
+  return{phase:fin?'fask':'ask',fin,round,nq,seq:ids,pos:0,cur:ids[0],ck:0,qs,ans:null,votes:null,tally:null,typ:null,deadline:NET.now()+(L.dta||30)*1000}}
+function dummStart(M,L){const ids=Object.keys(M).sort((x,y)=>(M[x].t||0)-(M[y].t||0)),lives={},names={};ids.forEach(id=>{lives[id]=L.dl||3;names[id]=M[id].name});
+  const b={order:ids,lives,names,self:!!L.dself};return Object.assign(b,dRound(b,false,1))}
+const dUpd=o=>{const p={};for(const k in o)p[`match/${LB.code}/d/${k}`]=o[k];return NET.update(p)};
 
-function dnames(id){const D=LB.match&&LB.match.d;return esc((D&&D.names&&D.names[id])||(LB.members&&LB.members[id]&&LB.members[id].name)||'?')}
-function dummClock(){const D=LB&&LB.match&&LB.match.d;const el=$('#d-clock');if(!D||!el)return;
-  if(['answer','vote','fanswer','fvote'].includes(D.phase)&&D.deadline){const s=Math.max(0,Math.ceil((D.deadline-NET.now())/1000));el.textContent='⏱ '+s+' s';el.classList.toggle('low',s<=5)}else el.textContent=''}
+function dummClock(){const D=dD();if(!D)return;const run=['ask','fask','vote','fvote'].includes(D.phase)&&D.deadline,s=run?Math.max(0,Math.ceil((D.deadline-NET.now())/1000)):0;
+  document.querySelectorAll('.dclock').forEach(el=>{el.textContent=run?'⏱ '+s+' s':'';el.classList.toggle('low',run&&s<=5)});
+  /* Zeit um: was schon getippt ist, wird abgegeben */
+  if(run&&s<=0&&(D.phase==='ask'||D.phase==='fask')&&D.cur===UID){const t='auto'+D.round+D.phase+D.pos;if(!LB.done.has(t)){LB.done.add(t);dSend(true)}}}
+function dSend(auto){const D=dD(),G=LB.g,k='k'+D.ck;if(D.cur!==UID||G.dBusy)return;const v=(G.dAns||'').trim();
+  if(!v&&!auto)return toast('Schreib zuerst eine Antwort');if(badWord(v)){if(auto)return;return toast('Bitte eine andere Antwort')}
+  G.dBusy=1;NET.update({[`match/${LB.code}/d/ans/${UID}/${k}`]:v.slice(0,200),[`match/${LB.code}/d/typ`]:null}).catch(()=>{if(!auto)toast('Ging nicht')}).finally(()=>{G.dBusy=0})}
+function dType(v){const G=LB.g;G.dAns=v;if(G.dT)return;G.dT=setTimeout(()=>{G.dT=0;const D=dD();if(!D||D.cur!==UID||(D.ans&&D.ans[UID]&&D.ans[UID]['k'+D.ck]!==undefined)||badWord(G.dAns||''))return;NET.update({[`match/${LB.code}/d/typ`]:(G.dAns||'').slice(0,200)}).catch(()=>{})},350)}
 
-function dummView(m){const D=m.d;if(!D){$('#l-game').innerHTML='';return}
-  const host=isHost(),me=UID,phase=D.phase;
-  const aliveIds=D.order.filter(id=>D.lives[id]>0),eliminated=D.order.filter(id=>D.lives[id]<=0);
-  const finalePhase=['fanswer','fvote','freveal'].includes(phase);
-  const answerers=finalePhase?(D.finalists||[]):aliveIds;
-  const voters=phase==='fvote'?eliminated:aliveIds;
-  const iAmAnswerer=answerers.includes(me),iAmVoter=voters.includes(me);
-  const ans=D.ans||{},votes=D.votes||{};
-  if(!(phase==='answer'||phase==='fanswer')||ans[me]!==undefined)LB.g.dAns='';
-  const strip=`<div class="dstrip">${D.order.map(id=>{const lv=D.lives[id],out=lv<=0,isF=finalePhase&&(D.finalists||[]).includes(id);
-    return`<div class="dp ${id===me?'me':''} ${out?'out':''} ${isF?'fin':''}"><span class="dn">${dnames(id)}${id===me?' (du)':''}</span><span class="dh">${out?'💀':'❤️'.repeat(Math.min(lv,6))}</span></div>`}).join('')}</div>`;
-  const q=DQ[D.qi]||'';
-  let h=`<div class="gpanel dumm"><div class="dtop"><span class="dround">${finalePhase?'🔥 FINALE':'Runde '+D.round}</span><span class="dclock" id="d-clock"></span></div>${strip}`;
-  if(phase==='answer'||phase==='fanswer'){h+=`<div class="dq">${esc(q)}</div>`;
-    if(iAmAnswerer){if(ans[me]!==undefined)h+=`<p class="dinfo">✓ Deine Antwort ist abgegeben. Warte auf die anderen …</p>`;
-      else h+=`<div class="dans"><textarea id="d-input" maxlength="200" rows="2" placeholder="Deine Antwort …"></textarea><button class="p" id="d-send">Antwort abgeben</button></div>`}
-    else h+=`<p class="dinfo">${finalePhase?'Die beiden Finalisten antworten …':'Du bist ausgeschieden – lehn dich zurück und schau zu.'}</p>`;
-    const done=answerers.filter(id=>ans[id]!==undefined).length;h+=`<p class="dcount">${done}/${answerers.length} haben geantwortet</p>`}
-  else if(phase==='vote'||phase==='fvote'){h+=`<div class="dq small">${esc(q)}</div><p class="dinfo">${phase==='fvote'?'Ausgeschiedene stimmen ab: Wer war dümmer?':'Wer hatte die dümmste Antwort? Tippe drauf!'}</p>`;
-    h+=`<div class="dcards">${answerers.map(id=>{const a=ans[id],mine=id===me,canVote=iAmVoter&&votes[me]===undefined&&(D.self||!mine),voted=votes[me]===id;
-      return`<button class="dcard ${voted?'picked':''}" data-vote="${id}" ${canVote?'':'disabled'}><span class="da">${a&&a.trim()?esc(a):'<i>— keine Antwort —</i>'}</span><span class="dauthor">${dnames(id)}${mine?' (du)':''}</span></button>`}).join('')}</div>`;
-    if(!iAmVoter)h+=`<p class="dinfo">${phase==='fvote'?'Du bist im Finale – die Ausgeschiedenen entscheiden.':'Du bist raus und stimmst diese Runde nicht mit ab.'}</p>`;
-    else if(votes[me]!==undefined)h+=`<p class="dinfo">✓ Deine Stimme ist abgegeben.</p>`;
-    const dv=voters.filter(id=>votes[id]!==undefined).length;h+=`<p class="dcount">${dv}/${voters.length} haben abgestimmt</p>`}
-  else if(phase==='reveal'||phase==='freveal'){const t=D.tally||{counts:{},losers:[]};h+=`<div class="dq small">${esc(q)}</div>`;
-    const revIds=D.order.filter(id=>t.counts&&t.counts[id]!==undefined);
-    h+=`<div class="dcards reveal">${revIds.map(id=>{const a=ans[id],n=(t.counts&&t.counts[id])||0,lost=(t.losers||[]).includes(id);
-      return`<div class="dcard ${lost?'loser':''}"><span class="da">${a&&a.trim()?esc(a):'<i>— keine Antwort —</i>'}</span><span class="dauthor">${dnames(id)} · ${n} Stimme${n===1?'':'n'}${lost?' · −1 ❤️':''}</span></div>`}).join('')}</div>`;
-    const lost=(t.losers||[]).map(id=>dnames(id)).join(', ');h+=`<p class="dinfo">${lost?lost+' verliert ein Leben.':'Niemand verliert ein Leben.'}</p>`;
-    if(host)h+=`<div class="row" style="justify-content:center"><button class="p" id="d-next">Weiter</button></div>`;else h+=`<p class="dcount">Der OP klickt auf „Weiter“ …</p>`}
-  else if(phase==='over'){h+=`<div class="dq">${resultLine(m)}</div>`}
-  $('#l-game').innerHTML=h+'</div>';
-  const inp=$('#d-input');if(inp){inp.value=LB.g.dAns||'';inp.oninput=()=>LB.g.dAns=inp.value;inp.onfocus=()=>LB.g.dFoc=1;inp.onblur=()=>LB.g.dFoc=0;
-    if(LB.g.dFoc){inp.focus();try{inp.setSelectionRange(inp.value.length,inp.value.length)}catch(_){}}}
-  const send=$('#d-send');if(send)send.onclick=()=>{const v=(LB.g.dAns||$('#d-input').value||'').trim();if(!v)return toast('Schreib zuerst eine Antwort');if(badWord(v))return toast('Bitte eine andere Antwort');
-    send.disabled=true;LB.g.dFoc=0;NET.update({[`match/${LB.code}/d/ans/${UID}`]:v.slice(0,200)}).then(()=>LB.g.dAns='').catch(()=>{toast('Ging nicht');send.disabled=false})};
-  $('#l-game').querySelectorAll('[data-vote]').forEach(b=>b.onclick=()=>{if(b.disabled)return;NET.update({[`match/${LB.code}/d/votes/${UID}`]:b.dataset.vote}).catch(()=>toast('Ging nicht'))});
-  const nx=$('#d-next');if(nx)nx.onclick=()=>{nx.disabled=true;dummNext()};
-  dummClock()}
+const dHearts=(D,id)=>D.lives[id]>0?'❤️'.repeat(Math.min(D.lives[id],6)):'💀';
+const dA=(D,id,k)=>D.ans&&D.ans[id]?D.ans[id]['k'+k]:undefined;
+const dAtxt=a=>a&&a.trim()?esc(a):'<i>keine Antwort</i>';
+/* Karte: Spieler, darunter je Frage: Frage / Antwort / Lösung */
+function dCard(D,id,o){let h='';for(let k=0;k<D.nq;k++){const q=D.qs&&D.qs[id]&&D.qs[id]['k'+k];if(!q)continue;
+    h+=`<div class="dqa">${D.nq>1?`<em>Frage ${k+1} von ${D.nq}</em>`:''}<p><small>Frage:</small>${esc(q.q)}</p><p class="an"><small>Antwort:</small>${dAtxt(dA(D,id,k))}</p><p class="so"><small>Lösung:</small>${esc(q.a)}</p></div>`}
+  const tag=o.vote!==undefined?'button':'div';
+  return`<${tag} class="dcard ${o.cls||''}" ${o.vote!==undefined?`data-vote="${id}" ${o.vote?'':'disabled'}`:''}><span class="dhead"><b>${dnames(id)}${id===UID?' (du)':''}</b><span>${o.right||dHearts(D,id)}</span></span>${h}${o.foot?`<span class="dfoot">${o.foot}</span>`:''}</${tag}>`}
+/* So sieht der Bildschirm eines Spielers gerade aus (für die Zuschauer) */
+function dScreen(D,id){const active=D.cur===id,i=D.seq.indexOf(id),ci=D.seq.indexOf(D.cur);let b;
+  if(active){const q=D.qs[id]['k'+D.ck];b=`${D.nq>1?`<em>Frage ${D.ck+1} von ${D.nq}</em>`:''}<div class="sq1">${esc(q.q)}</div><div class="sinp"><span class="dtyp"></span><i class="cur"></i></div><div class="sbtn">Antwort abgeben</div>`}
+  else if(i<ci){let l='';for(let k=0;k<D.nq;k++)l+=`<div class="sdone"><small>${esc(D.qs[id]['k'+k].q)}</small><b>${dAtxt(dA(D,id,k))}</b></div>`;b=`<div class="swait">✓ Antwort abgegeben</div>${l}`}
+  else b=`<div class="swait">⏳ Wartet …<br><small>${dnames(D.cur)} ist gerade dran</small></div>`;
+  return`<div class="dscr ${active?'on':''}"><div class="dshead"><b>${dnames(id)}</b><span>${active?'<span class="dclock"></span>':dHearts(D,id)}</span></div><div class="dsbody">${b}</div></div>`}
 
-function dummTick(){if(!LB||!isHost()||!LB.match||LB.match.game!=='dumm')return;const m=LB.match,D=m.d,c=LB.code;if(!D||D.phase==='over')return;
-  const now=NET.now(),L=LB.lobby||{},aliveIds=D.order.filter(id=>D.lives[id]>0);
-  if(D.phase==='answer'||D.phase==='fanswer'){const answerers=D.phase==='fanswer'?(D.finalists||[]):aliveIds,ans=D.ans||{};
-    if(answerers.length&&(answerers.every(id=>ans[id]!==undefined)||now>(D.deadline||0))){if(LB.dbusy)return;LB.dbusy=1;
-      NET.update({[`match/${c}/d/phase`]:D.phase==='fanswer'?'fvote':'vote',[`match/${c}/d/deadline`]:NET.now()+(L.dtv||20)*1000}).catch(()=>{}).finally(()=>LB.dbusy=0)}}
-  else if(D.phase==='vote'||D.phase==='fvote'){const voters=D.phase==='fvote'?D.order.filter(id=>D.lives[id]<=0):aliveIds,votes=D.votes||{};
-    if(now>(D.deadline||0)||(voters.length&&voters.every(id=>votes[id]!==undefined))){if(LB.dbusy)return;LB.dbusy=1;dummTally().catch(()=>{}).finally(()=>LB.dbusy=0)}}}
+function dummView(m){const D=m.d,G=LB.g;if(!D){$('#l-game').innerHTML='';return}
+  /* Tippen darf nicht neu zeichnen, sonst verschwindet die iPad-Tastatur */
+  const sig=JSON.stringify([D.phase,D.round,D.pos,D.ans,D.votes,D.lives,D.tally,D.winner,isHost()]);
+  if(G.dSig===sig&&$('#l-game .dumm')){document.querySelectorAll('.dtyp').forEach(e=>e.textContent=D.typ||'');return}
+  const turn=D.phase+D.round+'_'+D.pos;if(G.dTurn!==turn){G.dTurn=turn;G.dAns='';clearTimeout(G.dT);G.dT=0}
+  G.dSig=sig;
+  const me=UID,ph=D.phase,fin=!!D.fin,alive=dAlive(D),amIn=D.lives[me]>0,votes=D.votes||{};
+  let h=`<div class="gpanel dumm ${!amIn&&(ph==='ask'||ph==='fask')?'wide':''}"><div class="dtop"><span class="dround">${fin?'🔥 FINALE':'Runde '+D.round}</span>${ph==='over'?'':'<span class="dclock"></span>'}</div>
+    <div class="dstrip">${D.order.map(id=>{const out=!(D.lives[id]>0),ask=ph==='ask'||ph==='fask';return`<div class="dp ${id===me?'me':''} ${out?'out':''} ${ask&&D.cur===id?'fin':''}"><span class="dn">${dnames(id)}${id===me?' (du)':''}</span><span class="dh">${dHearts(D,id)}</span></div>`}).join('')}</div>`;
+  if(ph==='ask'||ph==='fask'){const total=D.seq.length*D.nq;
+    if(amIn&&D.cur===me){const q=D.qs[me]['k'+D.ck];
+      if(dA(D,me,D.ck)!==undefined)h+='<p class="dinfo">✓ Abgegeben!</p>';
+      else h+=`<p class="dinfo dyou">Du bist dran! ${D.nq>1?`Frage ${D.ck+1} von ${D.nq}`:'Nur du siehst diese Frage.'}</p><div class="dq">${esc(q.q)}</div><div class="dans"><textarea id="d-input" maxlength="200" rows="2" placeholder="Deine Antwort …"></textarea><button class="p" id="d-send">Antwort abgeben</button></div>`}
+    else if(amIn)h+=`<div class="dwait"><span class="dorb"></span><b>${dnames(D.cur)} ist dran</b><p>${D.seq.indexOf(me)<D.seq.indexOf(D.cur)?'Deine Antwort ist abgegeben. Gleich wird abgestimmt.':'Du bekommst deine eigene Frage, sobald du an der Reihe bist.'}</p></div>`;
+    else h+=`<p class="dinfo">👀 Du ${D.lives[me]===undefined?'schaust zu':'bist raus'} und siehst die Bildschirme aller Spieler, die noch drin sind.</p><div class="dsplit n${Math.min(alive.length,5)}">${alive.map(id=>dScreen(D,id)).join('')}</div>`;
+    h+=`<p class="dcount">${Math.min(D.pos,total)} von ${total} Antworten sind da</p>`}
+  else if(ph==='vote'||ph==='fvote'){const cand=fin?D.finalists||alive:alive,voters=fin?dDead(D):alive,can=voters.includes(me)&&votes[me]===undefined;
+    h+=`<p class="dinfo dyou">${fin?'Die Ausgeschiedenen entscheiden: Wer war dümmer und fliegt?':'Wer hatte die dümmste Antwort? Tippe auf den Spieler!'}</p>
+      <div class="dcards ${fin?'duo':''}">${cand.map(id=>dCard(D,id,{vote:can&&(D.self||id!==me),cls:votes[me]===id?'picked':'',foot:votes[me]===id?'✓ Deine Stimme':''})).join('')}</div>`;
+    h+=`<p class="dinfo">${votes[me]!==undefined?'✓ Deine Stimme ist abgegeben.':voters.includes(me)?'':fin&&amIn?'Du stehst im Finale und darfst nicht abstimmen.':'Du bist raus und kannst nicht abstimmen.'}</p><p class="dcount">${voters.filter(id=>votes[id]!==undefined).length} von ${voters.length} haben abgestimmt</p>`}
+  else{const t=D.tally||{},c=t.counts||{},lost=t.losers||[],ids=D.order.filter(id=>c['n'+id]!==undefined);
+    if(ph==='over')h+=`<div class="dq">${resultLine(m)}</div>`;
+    h+=`<div class="dcards reveal ${fin?'duo':''}">${ids.map(id=>dCard(D,id,{cls:lost.includes(id)?'loser':'',right:`${c['n'+id]} Stimme${c['n'+id]===1?'':'n'}`,foot:lost.includes(id)?(D.lives[id]>0?'−1 ❤️':'💀 fliegt raus!'):''})).join('')}</div>`;
+    if(ph!=='over'){h+=`<p class="dinfo">${lost.length?lost.map(dnames).join(', ')+(lost.length>1?' verlieren':' verliert')+' ein Leben.':'Gleichstand bei allen – niemand verliert ein Leben.'}</p>`;
+      h+=isHost()?`<div class="row" style="justify-content:center"><button class="p" id="d-next">${alive.length===2?'🔥 Zum Finale':'Nächste Runde'}</button></div>`:'<p class="dcount">Der OP startet gleich die nächste Runde …</p>'}}
+  $('#l-game').innerHTML=h+'</div>';document.querySelectorAll('.dtyp').forEach(e=>e.textContent=D.typ||'');
+  const inp=$('#d-input');if(inp){inp.value=G.dAns||'';inp.oninput=()=>dType(inp.value);inp.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();dSend()}};if(matchMedia('(pointer:fine)').matches)inp.focus();$('#d-send').onclick=()=>dSend()}
+  $('#l-game').querySelectorAll('[data-vote]').forEach(b=>b.onclick=()=>{if(!b.disabled)NET.update({[`match/${LB.code}/d/votes/${UID}`]:b.dataset.vote}).catch(()=>toast('Ging nicht'))});
+  const nx=$('#d-next');if(nx)nx.onclick=()=>{nx.disabled=true;dummNext()};dummClock()}
 
-function dummTally(){const m=LB.match,D=m.d,c=LB.code,finale=D.phase==='fvote';
-  const aliveIds=D.order.filter(id=>D.lives[id]>0),candidates=finale?(D.finalists||[]):aliveIds,voters=finale?D.order.filter(id=>D.lives[id]<=0):aliveIds,votes=D.votes||{};
-  const counts={};candidates.forEach(id=>counts[id]=0);
-  voters.forEach(v=>{const t=votes[v];if(t!=null&&counts[t]!=null&&(D.self||t!==v))counts[t]++});
-  let max=-1;candidates.forEach(id=>{if(counts[id]>max)max=counts[id]});
-  let losers=candidates.filter(id=>counts[id]===max&&max>0);
-  if(!losers.length&&candidates.length)losers=[candidates[Math.floor(Math.random()*candidates.length)]];
-  if(finale&&losers.length>1)losers=[losers[Math.floor(Math.random()*losers.length)]];
-  const lives=Object.assign({},D.lives);losers.forEach(id=>{lives[id]=Math.max(0,(lives[id]||0)-1)});
-  const stillAlive=D.order.filter(id=>lives[id]>0);
-  const p={[`match/${c}/d/lives`]:lives,[`match/${c}/d/tally`]:{counts,losers},[`match/${c}/d/phase`]:finale?'freveal':'reveal'};
-  if(stillAlive.length<=1){p[`match/${c}/d/phase`]='over';p[`match/${c}/d/winner`]=stillAlive[0]||null}
-  return NET.update(p)}
-
-function dummNext(){if(!isHost())return Promise.resolve();const m=LB.match,D=m.d,c=LB.code,L=LB.lobby||{};
-  const aliveIds=D.order.filter(id=>D.lives[id]>0),qp=(D.qp+1)%D.qorder.length;
-  const p={[`match/${c}/d/ans`]:null,[`match/${c}/d/votes`]:null,[`match/${c}/d/tally`]:null,[`match/${c}/d/qp`]:qp,[`match/${c}/d/qi`]:D.qorder[qp],[`match/${c}/d/deadline`]:NET.now()+(L.dta||30)*1000};
-  if(D.fin)p[`match/${c}/d/phase`]='fanswer';
-  else if(aliveIds.length<=2){p[`match/${c}/d/fin`]=true;p[`match/${c}/d/finalists`]=aliveIds;p[`match/${c}/d/phase`]='fanswer'}
-  else{p[`match/${c}/d/round`]=(D.round||1)+1;p[`match/${c}/d/phase`]='answer'}
-  return NET.update(p).catch(()=>{})}
+/* Der OP steuert den Ablauf */
+function dummTick(){const D=dD();if(!D||!isHost()||LB.match.game!=='dumm'||LB.dbusy||LB.lobby.status!=='playing')return;const now=NET.now(),L=LB.lobby,M=LB.members||{},busy=p=>{LB.dbusy=1;p.catch(()=>{}).finally(()=>{if(LB)LB.dbusy=0})};
+  if(D.phase==='ask'||D.phase==='fask'){const done=dA(D,D.cur,D.ck)!==undefined,gone=!M[D.cur],late=now>D.deadline+1800;if(!done&&!gone&&!late)return;
+    const u={typ:null};if(!done)u[`ans/${D.cur}/k${D.ck}`]=(D.typ||'').slice(0,200);
+    const pos=D.pos+1;if(pos<D.seq.length*D.nq)Object.assign(u,{pos,cur:D.seq[Math.floor(pos/D.nq)],ck:pos%D.nq,deadline:now+(L.dta||30)*1000});
+    else Object.assign(u,{pos,cur:null,phase:D.fin?'fvote':'vote',deadline:now+(L.dtv||20)*1000*(D.fin?1.5:1)});busy(dUpd(u))}
+  else if(D.phase==='vote'||D.phase==='fvote'){const voters=(D.fin?dDead(D):dAlive(D)).filter(id=>M[id]),v=D.votes||{};if(now>D.deadline+600||voters.every(id=>v[id]!==undefined))busy(dummTally(D))}}
+function dummTally(D){const cand=dAlive(D),voters=D.fin?dDead(D):cand,v=D.votes||{},n={};cand.forEach(id=>n[id]=0);
+  voters.forEach(x=>{const t=v[x];if(n[t]!==undefined&&(D.self||t!==x))n[t]++});const max=Math.max(...Object.values(n));
+  let losers=max>0?cand.filter(id=>n[id]===max):[cand[Math.floor(Math.random()*cand.length)]];
+  if(D.fin&&losers.length>1)losers=[losers[Math.floor(Math.random()*losers.length)]];
+  const lives=Object.assign({},D.lives);losers.forEach(id=>lives[id]=D.fin?0:lives[id]-1);
+  if(!D.fin&&!cand.some(id=>lives[id]>0)){losers.forEach(id=>lives[id]=D.lives[id]);losers=[]}
+  const left=D.order.filter(id=>lives[id]>0),counts={};cand.forEach(id=>counts['n'+id]=n[id]);
+  const u={lives,tally:{counts,losers},phase:D.fin?'freveal':'reveal'};if(left.length===1){u.phase='over';u.winner=left[0]}return dUpd(u)}
+function dummNext(){const D=dD(),M=LB.members||{};if(!isHost()||!D)return Promise.resolve();const lives=Object.assign({},D.lives);D.order.forEach(id=>{if(!M[id])lives[id]=0});
+  const left=D.order.filter(id=>lives[id]>0);if(left.length<2)return dUpd({lives,phase:'over',tally:null,winner:left[0]||null}).catch(()=>{});
+  const fin=left.length===2;return dUpd(Object.assign({lives},fin?{finalists:left}:{},dRound({order:D.order,lives},fin,(D.round||1)+1))).catch(()=>toast('Ging nicht'))}
 
 /* ---------- Verbindungstest ---------- */
 async function runDiag(){DIAG=true;const box=$('#dg-body'),host=new URL(FIREBASE_CONFIG.databaseURL).host,ns=host.split('.')[0];
@@ -2410,24 +2513,23 @@ void main(){vec2 fc=gl_FragCoord.xy;
   const tI=mkTex(0),tM=mkTex(1);gl.uniform1i(U.I,0);gl.uniform1i(U.M,1);
   const maxT=gl.getParameter(gl.MAX_TEXTURE_SIZE)||4096;
   const loadImg=(name,unit,tex,i=0)=>new Promise((ok,no)=>{if(i>=dirs.length)return no();const im=new Image();if(!name.startsWith('data:'))im.crossOrigin='anonymous';im.decoding='async';
-    im.onload=()=>{try{gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);if(gl.getError()!==gl.NO_ERROR)throw 0}catch(e){if(unit===0&&!loaded){dirs.splice(0,dirs.length,dirs[i]);fallback();ctl.on=false}return no()}ctl.kick();ok(dirs[i])};
+    im.onload=async()=>{try{await im.decode()}catch(_){}try{gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);if(gl.getError()!==gl.NO_ERROR)throw 0}catch(e){if(unit===0&&!loaded){dirs.splice(0,dirs.length,dirs[i]);fallback();ctl.on=false}return no()}ctl.kick();ok(dirs[i])};
     im.onerror=()=>{if(i===0&&im.crossOrigin){/* ohne CORS nochmal */}loadImg(name,unit,tex,i+1).then(ok,no)};im.src=(name.startsWith('data:')?'':dirs[i])+name});
   let loaded=false;setTimeout(()=>{if(!loaded&&ctl.on){fallback();ctl.on=false}},9000);
   loadImg(typeof BH_MASK!=='undefined'?BH_MASK:'bhmask.jpg',1,tM).catch(()=>{});
   loadImg(typeof BH_IMG!=='undefined'?BH_IMG:'bh2k.webp',0,tI).then(d=>{loaded=true;if(typeof BH_IMG!=='undefined')d=dirs[0];document.documentElement.style.setProperty('--bhimg',typeof BH_IMG!=='undefined'?`url("${BH_IMG}")`:`url("${d}bh2k.webp")`);const big=Math.max(screen.width,screen.height)*(devicePixelRatio||1);
     if(big>1900&&maxT>=4096)setTimeout(()=>loadImg('bh4k.webp',0,tI,0).catch(()=>{}),1200)}).catch(()=>{});
-  let scale=Math.min(devicePixelRatio||1,2),W=0,Hh=0,k=1,raf=0,last=0,t0=performance.now(),dts=[],px=.5,py=.5;
+  let scale=Math.min(devicePixelRatio||1,1.5),adapt=0,before=0,lsy=0,lsc=0,W=0,Hh=0,k=1,raf=0,last=0,t0=performance.now(),dts=[],px=.5,py=.5;
   const cur={x:0,y:0,s:80,d:0},rip={x:0,y:0,t:0,a:0};let first=true;
   function size(){k=scale;W=Math.max(2,Math.round(innerWidth*k));Hh=Math.max(2,Math.round(innerHeight*k));cv.width=W;cv.height=Hh;gl.viewport(0,0,W,Hh)}
   function frame(now){raf=0;if(!ctl.on||document.hidden)return;if(o.paused&&o.paused()){cv.style.visibility='hidden';return}cv.style.visibility='';
-    const tg=o.target(innerWidth,innerHeight,scrollY);const fps=tg.d>.3?20:30;
-    if(now-last<1000/fps-2){raf=requestAnimationFrame(frame);return}
-    const dt=Math.min(.1,(now-(last||now))/1000);if(last){dts.push(now-last);if(dts.length>40){const avg=dts.reduce((a,b)=>a+b,0)/dts.length;dts=[];
-        if(avg>1000/fps*1.45&&scale>.6){scale*=.85;size()}}}last=now;
+    const tg=o.target(innerWidth,innerHeight,scrollY);const dt=Math.min(.05,(now-(last||now))/1000);
+    /* volle Bildrate des Geräts; wird es zu langsam, sinkt nur die Auflösung (und nur, wenn das auch hilft) */
+    if(last&&now-last<250&&loaded){dts.push(now-last);if(dts.length>=50){const avg=dts.sort((a,b)=>a-b)[25];dts=[];if(adapt>=0){if(before&&avg>before*.9){scale=Math.min(scale/.75,1.5);adapt=-1;size()}else if(avg>21&&scale>.55){before=avg;scale*=.75;size()}else before=0}}}last=now;
     /* Bild muss die Breite abdecken, damit die Scheibe nicht abgeschnitten wird */
     const need=Math.max(tg.x,innerWidth-tg.x)*.0805/0.5;const tz=Math.max(tg.s,tg.d<.3?need:0);
     const tx=tg.x+(px-.5)*innerWidth*.03,ty=tg.y+(py-.5)*innerHeight*.025;
-    if(first){cur.x=tx;cur.y=ty;cur.s=tz;cur.d=tg.d;first=false}const f=Math.min(1,dt*2.4);cur.x+=(tx-cur.x)*f;cur.y+=(ty-cur.y)*f;cur.s+=(tz-cur.s)*f;cur.d+=(tg.d-cur.d)*f;
+    if(first){cur.x=tx;cur.y=ty;cur.s=tz;cur.d=tg.d;first=false}/* Scrollen sofort mitmachen, nur den Rest weich nachziehen */const sy=scrollY;if(tg.sc&&lsc)cur.y-=sy-lsy;lsy=sy;lsc=tg.sc;const f=1-Math.exp(-dt*3.2);cur.x+=(tx-cur.x)*f;cur.y+=(ty-cur.y)*f;cur.s+=(tz-cur.s)*f;cur.d+=(tg.d-cur.d)*f;
     const t=(now-t0)/1000;gl.uniform2f(U.R,W,Hh);gl.uniform1f(U.T,t);gl.uniform3f(U.C,cur.x*k,(innerHeight-cur.y)*k,cur.s*k);gl.uniform1f(U.D,loaded?cur.d:Math.max(cur.d,.0));gl.uniform1f(U.L,o.light()?1:0);gl.uniform1f(U.K,k);
     if(rip.a>0){const age=(now-rip.t)/1000;if(age>3)rip.a=0;gl.uniform4f(U.P,rip.x*k,(innerHeight-rip.y)*k,age,rip.a)}else gl.uniform4f(U.P,0,0,0,0);
     gl.drawArrays(gl.TRIANGLES,0,3);raf=requestAnimationFrame(frame)}
@@ -2442,7 +2544,7 @@ void main(){vec2 fc=gl_FragCoord.xy;
 {const vis=id=>{const e=document.getElementById(id);return e&&!e.hidden};
   FX.bh=BHinit({dirs:['bh/'],light:()=>false,paused:()=>!FX.on||vis('vsturm'),
     target:(w,h,sy)=>{const land=w>h*1.05,mn=Math.min(w,h);
-      if(vis('start')){const r=document.querySelector('#start .bhspace').getBoundingClientRect();return{x:w*.5,y:r.top+r.height*.5,s:Math.min(land?mn*.13:w*.22,r.height*.27),d:0}}
+      if(vis('start')){const r=document.querySelector('#start .bhspace').getBoundingClientRect();return{x:w*.5,y:r.top+r.height*.5,s:Math.min(land?mn*.13:w*.22,r.height*.27),d:0,sc:1}}
       if(vis('vonline'))return{x:w*.5,y:h*.62,s:mn*.13,d:.12};
       return{x:w*.86,y:h*.13,s:mn*.06,d:.62}}});
   FX.kick=()=>FX.bh.kick()}
@@ -2470,6 +2572,18 @@ document.querySelectorAll('#drawer nav>*').forEach((e,i)=>e.style.setProperty('-
 /* Karten erscheinen beim Scrollen */
 {const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.setProperty('--d',(e.target.parentNode?[...e.target.parentNode.children].indexOf(e.target)%6:0)*70+'ms');e.target.classList.add('seen');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
   const scan=()=>document.querySelectorAll('.game').forEach(c=>{if(!c.dataset.io){c.dataset.io=1;io.observe(c)}});scan();setInterval(scan,1500)}
+
+/* Mikrofon-Test (alles bleibt lokal) */
+{const t=$('#mic-t'),b=$('#mic-go'),l=$('#mic-l'),au=$('#mic-a');let url='';
+  b.onclick=async()=>{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){t.textContent='❌ Dieser Browser kann hier nicht aufnehmen.';return}
+    b.disabled=true;au.hidden=true;t.textContent='Bitte „Erlauben“ tippen, wenn der Browser fragt …';let st,ac,raf=0,peak=0;
+    try{st=await navigator.mediaDevices.getUserMedia({audio:true});ac=new(window.AudioContext||window.webkitAudioContext)();await ac.resume();const an=ac.createAnalyser();an.fftSize=1024;ac.createMediaStreamSource(st).connect(an);const d=new Uint8Array(1024);
+      const lv=()=>{an.getByteTimeDomainData(d);let m=0;for(const x of d)m=Math.max(m,Math.abs(x-128)/128);peak=Math.max(peak,m);l.style.width=Math.min(100,m*160)+'%';raf=requestAnimationFrame(lv)};lv();
+      const rec=new MediaRecorder(st),ch=[];rec.ondataavailable=e=>e.data.size&&ch.push(e.data);const end=new Promise(r=>rec.onstop=r);rec.start();for(let i=3;i>0;i--){t.textContent='🔴 Sag etwas! Noch '+i+' …';await wait(1000)}rec.stop();await end;
+      const bl=new Blob(ch,{type:rec.mimeType||'audio/mp4'});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(bl);au.src=url;au.hidden=false;
+      t.textContent=!bl.size?'❌ Es kam keine Aufnahme an.':peak<.02?'⚠️ Das Mikrofon ist erlaubt, aber es war fast nichts zu hören. Sprich lauter oder prüf, ob es stummgeschaltet ist.':'✅ Mikrofon klappt! Hör dir deine Aufnahme unten an.'}
+    catch(e){t.textContent=e.name==='NotAllowedError'?'❌ Das Mikrofon ist nicht erlaubt. Entweder wurde „Nicht erlauben“ getippt oder die Schule hat es gesperrt.':e.name==='NotFoundError'?'❌ Kein Mikrofon gefunden.':'❌ Ging nicht: '+(e.name||e.message)}
+    cancelAnimationFrame(raf);l.style.width=0;if(st)st.getTracks().forEach(x=>x.stop());if(ac)ac.close().catch(()=>{});b.disabled=false;b.textContent='Nochmal testen'}}
 
 route();
 }
